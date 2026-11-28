@@ -146,12 +146,12 @@ function Module:GetMon(MyLevel)
     }
   elseif MyLevel >= 300 then
     return {
-      QuestName = "",
+      QuestName = "MagmaQuest",
       QuestLevel = 1,
-      QuestTitle = "",
+      QuestTitle = "Defeat 7 Military Soldiers",
       QuestCFrame = CFrame.new(-5313.1416, 18.5422745, 8484.71875, 0.493041694, 3.00389313e-09, -0.870005667, 7.43131352e-08, 1, 4.5566793e-08, 0.870005667, -8.71191759e-08, 0.493041694),
       MonCFrame = CFrame.new(0, 0, 0),
-      MonName = ""
+      MonName = "Military Soldier"
     }
   end
 end
