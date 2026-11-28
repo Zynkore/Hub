@@ -144,7 +144,7 @@ function Module:GetMon(MyLevel)
       MonCFrame = CFrame.new(-1179.01538, 54.9697762, -3074.84888, 0.928976715, 6.60290951e-08, -0.370138079, -6.10441973e-08, 1, 2.51810093e-08, 0.370138079, -7.97789612e-10, 0.928976715),
       MonName = "Gladiator"
     }
-  elseif MyLevel >= 300 then
+  elseif MyLevel >= 300 and MyLevel <= 324 then
     return {
       QuestName = "MagmaQuest",
       QuestLevel = 1,
@@ -152,6 +152,15 @@ function Module:GetMon(MyLevel)
       QuestCFrame = CFrame.new(-5313.1416, 18.5422745, 8484.71875, 0.493041694, 3.00389313e-09, -0.870005667, 7.43131352e-08, 1, 4.5566793e-08, 0.870005667, -8.71191759e-08, 0.493041694),
       MonCFrame = CFrame.new(-5317.36572, 62.9792328, 8550.07422, 0.11366263, -6.56342181e-08, -0.993519425, 6.7992957e-08, 1, -5.82836748e-08, 0.993519425, -6.09276469e-08, 0.11366263),
       MonName = "Military Soldier"
+    }
+  elseif MyLevel >= 325 then
+    return {
+      QuestName = "MagmaQuest",
+      QuestLevel = 2,
+      QuestTitle = "Defeat 8 Military Spys",
+      QuestCFrame = CFrame.new(-5313.1416, 18.5422745, 8484.71875, 0.493041694, 3.00389313e-09, -0.870005667, 7.43131352e-08, 1, 4.5566793e-08, 0.870005667, -8.71191759e-08, 0.493041694),
+      MonCFrame = CFrame.new(-5789.0542, 83.8743057, 8881.47754, 0.915043652, -7.99663269e-08, -0.403354824, 9.83760344e-08, 1, 2.49210874e-08, 0.403354824, -6.24843324e-08, 0.915043652),
+      MonName = "Military Spy"
     }
   end
 end
