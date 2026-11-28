@@ -126,7 +126,7 @@ function Module:GetMon(MyLevel)
       MonCFrame = CFrame.new(5422.4248, 52.5919495, 1002.87952, 0.685022712, -2.83732216e-09, 0.728521705, -6.56876296e-08, 1, 6.56601458e-08, -0.728521705, -9.28335524e-08, 0.685022712),
       MonName = "Dangerous Prisoner"
     }
-  elseif MyLevel >= 250 then
+  elseif MyLevel >= 250 and MyLevel <= 274 then
     return {
       QuestName = "ColosseumQuest",
       QuestLevel = 1,
@@ -134,6 +134,15 @@ function Module:GetMon(MyLevel)
       QuestCFrame = CFrame.new(-1343.02209, 12.55336, -2924.4126, 0.97120893, -1.63282579e-08, -0.23822929, 3.20847882e-08, 1, 6.22626004e-08, 0.23822929, -6.8113529e-08, 0.97120893),
       MonCFrame = CFrame.new(-1708.90271, 21.6818638, -2814.16919, -0.999842107, 9.371945e-09, 0.0177696608, 9.98724303e-09, 1, 3.45375675e-08, -0.0177696608, 3.47095863e-08, -0.999842107),
       MonName = "Toga Warrior"
+    }
+  elseif MyLevel >= 275 then
+    return {
+      QuestName = "ColosseumQuest",
+      QuestLevel = 2,
+      QuestTitle = "Defeat 8 Gladiators",
+      QuestCFrame = CFrame.new(-1343.02209, 12.55336, -2924.4126, 0.97120893, -1.63282579e-08, -0.23822929, 3.20847882e-08, 1, 6.22626004e-08, 0.23822929, -6.8113529e-08, 0.97120893),
+      MonCFrame = CFrame.new(-1179.01538, 54.9697762, -3074.84888, 0.928976715, 6.60290951e-08, -0.370138079, -6.10441973e-08, 1, 2.51810093e-08, 0.370138079, -7.97789612e-10, 0.928976715),
+      MonName = "Gladiator"
     }
   end
 end
