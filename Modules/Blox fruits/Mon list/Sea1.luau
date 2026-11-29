@@ -189,7 +189,7 @@ function Module:GetMon(MyLevel)
       MonCFrame = CFrame.new(-4207.20117, 1174.04932, -372.480499, 0.511245847, -4.93244201e-08, 0.859434485, -4.91501879e-08, 1, 8.6629349e-08, -0.859434485, -8.65302638e-08, 0.511245847),
       MonName = "God's Guard"
     }
-  elseif MyLevel >= 475 then
+  elseif MyLevel >= 475 and MyLevel <= 524 then
     return {
       QuestName = "SkyExp1Quest",
       QuestLevel = 2,
@@ -197,6 +197,15 @@ function Module:GetMon(MyLevel)
       QuestCFrame = CFrame.new(-5952.54883, 5469.22607, 2086.68604, 0.125621438, 5.8674658e-08, -0.992078245, -4.98328419e-08, 1, 5.28331157e-08, 0.992078245, 4.28011049e-08, 0.125621438),
       MonCFrame = CFrame.new(-6047.46094, 5515.95557, 1822.03918, 0.299879938, 1.17618214e-07, -0.953976929, -4.56736515e-08, 1, 1.08935133e-07, 0.953976929, 1.09041496e-08, 0.299879938),
       MonName = "Shanda"
+    }
+  elseif MyLevel >= 525 then
+    return {
+      QuestName = "SkyExp2Quest",
+      QuestLevel = 1,
+      QuestTitle = "Defeat ",
+      QuestCFrame = CFrame.new(-5952.54883, 5469.22607, 2086.68604, 0.125621438, 5.8674658e-08, -0.992078245, -4.98328419e-08, 1, 5.28331157e-08, 0.992078245, 4.28011049e-08, 0.125621438),
+      MonCFrame = CFrame.new(-6047.46094, 5515.95557, 1822.03918, 0.299879938, 1.17618214e-07, -0.953976929, -4.56736515e-08, 1, 1.08935133e-07, 0.953976929, 1.09041496e-08, 0.299879938),
+      MonName = ""
     }
   end
 end
