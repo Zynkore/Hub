@@ -202,10 +202,10 @@ function Module:GetMon(MyLevel)
     return {
       QuestName = "SkyExp2Quest",
       QuestLevel = 1,
-      QuestTitle = "Defeat ",
+      QuestTitle = "Defeat 8 Royal Squads",
       QuestCFrame = CFrame.new(-7028.48584, 5591.97119, 1353.69995, 0.0682157874, 2.66301914e-09, 0.997670591, 3.55099061e-08, 1, -5.09722886e-09, -0.997670591, 3.57748995e-08, 0.0682157874),
       MonCFrame = CFrame.new(-6773.85645, 5616.37891, 1028.36292, -0.954446554, 2.85289801e-08, 0.298381925, 5.40416956e-08, 1, 7.72531052e-08, -0.298381925, 8.98590287e-08, -0.954446554),
-      MonName = ""
+      MonName = "Royal Squad"
     }
   end
 end
