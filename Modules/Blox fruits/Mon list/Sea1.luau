@@ -218,7 +218,10 @@ function Module:GetMon(MyLevel)
     }
   elseif MyLevel >= 625 then
     return {
-      
+      QuestName = "FountainQuest",
+      QuestLevel = 1,
+      QuestTitle = "Defeat 8 Galley Pirates",
+      MonName = "Galley Pirate"
     }
   end
 end
