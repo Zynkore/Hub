@@ -162,7 +162,7 @@ function Module:GetMon(MyLevel)
       MonCFrame = CFrame.new(-5787.94189, 100.981094, 8747.40332, -0.759232938, 5.84986033e-08, 0.650819004, -2.32886403e-08, 1, -1.17052679e-07, -0.650819004, -1.04026938e-07, -0.759232938),
       MonName = "Military Spy"
     }
-  elseif MyLevel >= 375 then
+  elseif MyLevel >= 375 and MyLevel <= 399 then
     return {
       QuestName = "FishmanQuest",
       QuestLevel = 1,
@@ -170,6 +170,15 @@ function Module:GetMon(MyLevel)
       QuestCFrame = CFrame.new(61402.957, 25.0056324, 1631.37268, 0.838616729, -3.76368661e-08, -0.544721901, -1.98249186e-08, 1, -9.9614816e-08, 0.544721901, 9.43377216e-08, 0.838616729),
       MonCFrame = CFrame.new(60848.1211, 82.9013596, 1590.26123, 0.9150455, 9.01949093e-08, -0.403350562, -6.90594177e-08, 1, 6.69452263e-08, 0.403350562, -3.34027739e-08, 0.9150455),
       MonName = "Fishman Warrior"
+    }
+  elseif MyLevel >= 400 then
+    return {
+      QuestName = "FishmanQuest",
+      QuestLevel = 2,
+      QuestTitle = "Defeat 7 Fishman Commandos",
+      QuestCFrame = CFrame.new(61402.957, 25.0056324, 1631.37268, 0.838616729, -3.76368661e-08, -0.544721901, -1.98249186e-08, 1, -9.9614816e-08, 0.544721901, 9.43377216e-08, 0.838616729),
+      MonCFrame = CFrame.new(60848.1211, 82.9013596, 1590.26123, 0.9150455, 9.01949093e-08, -0.403350562, -6.90594177e-08, 1, 6.69452263e-08, 0.403350562, -3.34027739e-08, 0.9150455),
+      MonName = "Fishman Commando"
     }
   end
 end
