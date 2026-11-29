@@ -1,59 +1,17 @@
-local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
-local Window = WindUI:CreateWindow({
+local repo = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/"
+local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()
+local ThemeManager = loadstring(game:HttpGet(repo .. "addons/ThemeManager.lua"))()
+local SaveManager = loadstring(game:HttpGet(repo .. "addons/SaveManager.lua"))()
+
+local Options = Library.Options
+local Toggles = Library.Toggles
+
+local Window = Library:CreateWindow({
   Title = "Zynkore Hub | Blox fruits",
-  Author = "By Zynkore",
-  Folder = "Zynkore Hub/Blox fruits/Sea1",
-  Size = UDim2.fromOffset(580, 460),
-  MinSize = Vector2.new(560, 350),
-  MaxSize = Vector2.new(850, 560),
-  ToggleKey = Enum.KeyCode.LeftShift,
-  Transparent = true,
-  Theme = "Dark",
-  Resizable = true,
-  SideBarWidth = 200,
-  BackgroundImageTransparency = 0.42,
-  HideSearchBar = true,
-  ScrollBarEnabled = false,
-  User = {
-    Enabled = true,
-    Anonymous = true,
-    Callback = function()
-    end
-  }
+  Footer = "by Zynkore | v1.0.0 BETA",
+  NotifySide = "Right",
+  ShowCustomCursor = false
 })
-Window:EditOpenButton({
-  Title = "Open Hub UI",
-  Icon = "monitor",
-  CornerRadius = UDim.new(0,16),
-  StrokeThickness = 2,
-  Color = ColorSequence.new(
-    Color3.fromHex("FF0F7B"), 
-    Color3.fromHex("F89B29")
-  ),
-  OnlyMobile = false,
-  Enabled = true,
-  Draggable = true
-})
-
-Window:Tag({
-  Title = "v1.0.0",
-  Icon = "github",
-  Color = Color3.fromHex("#30ff6a"),
-  Radius = 4
-})
-
-Window:Tag({
-  Title = "BETA",
-  Icon = "cat",
-  Color = Color3.fromHex("#30ff6a"),
-  Radius = 4
-})
-
-local TweenSpeed = 225
-local AttackDelay = 0.2
-local Bring_mons = false
-local BringDistance = 350
-
 function ccloneref(Ref)
   return (cloneref and cloneref(Ref) or Ref)
 end
@@ -61,16 +19,23 @@ local TweenModule = loadstring(game:HttpGet("https://raw.githubusercontent.com/Z
 local GeneralModule = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Blox%20fruits/General.luau"))()
 local Codes = ccloneref(game:GetService("HttpService")):JSONDecode(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Blox%20fruits/Codes.json"))
 local MonList = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Blox%20fruits/Mon%20list/Sea1.luau"))()
+task.spawn(function()
+  while not Library.Unloaded do
+    GeneralModule = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Blox%20fruits/General.luau"))()
+    Codes = ccloneref(game:GetService("HttpService")):JSONDecode(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Blox%20fruits/Codes.json"))
+    MonList = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Blox%20fruits/Mon%20list/Sea1"))()
+    task.wait(1.5)
+  end
+end)
 
 local Workspace = ccloneref(game:GetService("Workspace"))
 local Players = ccloneref(game:GetService("Players"))
 local ReplicatedStorage = ccloneref(game:GetService("ReplicatedStorage"))
-local RunService = ccloneref(game:GetService("RunService"))
 
 local LocalPlayer = Players.LocalPlayer
 local Character = LocalPlayer.Character
-local Humanoid = Character:WaitForChild("Humanoid")
-local HumanoidRootPart = Character:WaitForChild("HumanoidRootPart")
+local Humanoid = Character and Character:FindFirstChild("Humanoid")
+local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
 LocalPlayer.CharacterAdded:Connect(function(Char)
   Character = Char
   Humanoid = Character:WaitForChild("Humanoid")
@@ -80,30 +45,27 @@ end)
 
 local Data = LocalPlayer:WaitForChild("Data")
 local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
-
 local Enemies = Workspace:WaitForChild("Enemies")
-
 local CommF_ = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("CommF_")
 
 local Net = ReplicatedStorage:WaitForChild("Modules"):WaitForChild("Net")
 local RegisterAttack = Net:WaitForChild("RE/RegisterAttack")
 local RegisterHit = Net:WaitForChild("RE/RegisterHit")
-
-local AttackCombo = 1
-local LastAttack = 0
 function GetNearestMon(MonName)
   local MinDist = math.huge
   local Nearest = nil
+  if not (Humanoid and Humanoid.Health > 0 and HumanoidRootPart) then
+    return nil
+  end
   for _, Mon in pairs(Enemies:GetChildren()) do
-    if Mon.Name:find(MonName, 1, true) and Mon:FindFirstChild("Humanoid") then
-      if Mon.Humanoid.Health > 0 then
-        if Mon:FindFirstChild("HumanoidRootPart") then
-          if Humanoid and Humanoid.Health > 0 and HumanoidRootPart then
-            if (Mon.HumanoidRootPart.CFrame.Position - HumanoidRootPart.CFrame.Position).Magnitude < MinDist then
-              MinDist = (Mon.HumanoidRootPart.CFrame.Position - HumanoidRootPart.CFrame.Position).Magnitude
-              Nearest = Mon
-            end
-          end
+    if Mon.Name:find(MonName, 1, true) then
+      local Hum = Mon:FindFirstChild("Humanoid")
+      local HRP = Mon:FindFirstChild("HumanoidRootPart")
+      if Hum and HRP and Hum.Health > 0 and not Mon:GetAttribute("IsBoss") then
+        local Dist = (HRP.Position - HumanoidRootPart.Position).Magnitude
+        if Dist < MinDist then
+          MinDist = Dist
+          Nearest = Mon
         end
       end
     end
@@ -114,7 +76,7 @@ end
 function GetTool(ToolList)
   local Backpack = LocalPlayer:FindFirstChildOfClass("Backpack")
   for _, ToolName in ipairs(ToolList) do
-    local Tool = Character:FindFirstChild(ToolName)
+    local Tool = Character and Character:FindFirstChild(ToolName)
     if Tool and Tool:IsA("Tool") then
       return Tool, true
     end
@@ -130,38 +92,25 @@ function GetTool(ToolList)
   return nil, false
 end
 
-local InfoTab = Window:Tab({
-  Title = "Info",
-  Icon = "user",
-  Locked = false
+local InfoTab = Window:AddTab("Info", "user")
+local QuestGroup = InfoTab:AddLeftGroupbox("Quest", "scroll")
+local QuestLabel = QuestGroup:AddLabel({
+  Text = "Loading...",
+  DoesWrap = true
 })
-InfoTab:Section({
-  Title = "Quest"
-})
+task.spawn(function()
+  while not Library.Unloaded do
+    local Info = MonList:GetMon(Data:WaitForChild("Level").Value)
+    local Text = ` Quest Title: {Info.QuestTitle or "Waiting..."}\n Quest Level: {tostring(Info.QuestLevel)}\n Mon name: {Info.MonName}`
+    pcall(function()
+      QuestLabel:SetText(Text)
+    end)
+    task.wait(1)
+  end
+end)
 
-local TempMonInfo = MonList:GetMon(Data:WaitForChild("Level").Value)
-print(typeof(TempMonInfo))
-if typeof(TempMonInfo) == "table" then
-  
-  local QuestInfoParagraph = InfoTab:Paragraph({
-    Title = "Quest info (Info Returned)",
-    Desc = ` Quest Title: {TempMonInfo.QuestTitle ~= nil and TempMonInfo.QuestTitle or "Waiting quest title"}\n Quest Level: {tostring(TempMonInfo.QuestLevel)}\n Mon name: {TempMonInfo.MonName}`
-  })
-  task.spawn(function()
-    while true do
-      TempMonInfo = MonList:GetMon(Data:WaitForChild("Level").Value)
-      QuestInfoParagraph:SetDesc(` Quest Title: {TempMonInfo.QuestTitle ~= nil and TempMonInfo.QuestTitle or "Waiting quest title"}\n Quest Level: {tostring(TempMonInfo.QuestLevel)}\n Mon name: {TempMonInfo.MonName}`)
-      task.wait(0.8)
-    end
-  end)
-end
-
-local MainTab = Window:Tab({
-  Title = "Main",
-  Icon = "house",
-  Locked = false
-})
-MainTab:Select()
+local MainTab = Window:AddTab("Main", "house")
+local ToolGroup = MainTab:AddLeftGroupbox("Tool", "wrench")
 local Tools = {
   Melee = {
     "Godhuman",
@@ -177,382 +126,479 @@ local Tools = {
   }
 }
 local Fighting_style = "Melee"
-MainTab:Dropdown({
-  Title = "Fighting style",
-  Desc = "Select only one.",
+ToolGroup:AddDropdown("FightingStyle", {
+  Text = "Fighting style",
+  Tooltip = "Select only one.",
   Values = {"Melee"},
-  Value = "Melee",
+  Default = 1,
   Callback = function(V)
     Fighting_style = V
   end
 })
+
 local Auto_buso = true
-MainTab:Toggle({
-  Title = "Auto Buso",
-  Value = true,
+ToolGroup:AddToggle("AutoBuso", {
+  Text = "Auto Buso",
+  Default = true,
   Callback = function(V)
     Auto_buso = V
-    while Auto_buso do
-      if Character then
-        if not Character:FindFirstChild("HasBuso") then
-          CommF_:InvokeServer("Buso")
-        end
-      end
-      task.wait()
-    end
   end
 })
-MainTab:Section({ 
-  Title = "Farm"
-})
+task.spawn(function()
+  while not Library.Unloaded do
+    if Auto_buso and Character and not Character:FindFirstChild("HasBuso") then
+      pcall(function()
+        CommF_:InvokeServer("Buso")
+      end)
+    end
+    task.wait(0.5)
+  end
+end)
+local FarmGroup = MainTab:AddRightGroupbox("Farm", "swords")
 
-local Bring_mobs_to_safe_pos_distance = 12
+local LastAttack = 0
+local TweenSpeed = 200
+local AttackDelay = 0.1
 local Farm_distance = 17
-local Ignore_quest_distance = false
+local Bring_mons = false
+local BringDistance = 350
 local Bring_mobs_to_safe_pos = false
+local Bring_mobs_to_safe_pos_distance = 12
+local Ignore_quest_distance = false
+local Multi_attack = false
+local Multi_attack_distance = 60
+local Mon_per_attack = 3
+local Portal_origin = Vector3.new(3976.67676, 3.07105947, -1694.46082)
+local Underwater_entrance = Vector3.new(61163.8515625, 11.68000793457, 1819.7840576172)
+local Underwater_min_x = 30000
 local Auto_farm_level = false
-MainTab:Toggle({
-  Title = "Auto farm level",
-  Value = false,
+FarmGroup:AddToggle("AutoFarmLevel", {
+  Text = "Auto farm level",
+  Default = false,
   Callback = function(V)
     Auto_farm_level = V
-    if not V then
+    if not Auto_farm_level then
       TweenModule:StopTween()
-      for _, Part in pairs(Character:GetDescendants()) do
-        if Part:IsA("BasePart") and Part.Name ~= "HumanoidRootPart" then
-          Part.CanCollide = true
+      if Character then
+        for _, Part in pairs(Character:GetDescendants()) do
+          if Part:IsA("BasePart") and Part.Name ~= "HumanoidRootPart" then
+            Part.CanCollide = true
+          end
         end
       end
       return
     end
-    while Auto_farm_level do
-      local Success, Error = pcall(function()
-        if not (Humanoid and Humanoid.Health > 0 and HumanoidRootPart) then
-          return
-        end
-        for _, Part in pairs(Character:GetDescendants()) do
-          if Part:IsA("BasePart") and Part.CanCollide then
-            Part.CanCollide = false
+    task.spawn(function()
+      while Auto_farm_level do
+        local Success, Error = pcall(function()
+          if not (Humanoid and Humanoid.Health > 0 and HumanoidRootPart) then
+            return
           end
-        end
-        local MonConfig = MonList:GetMon(Data:WaitForChild("Level").Value)
-        if not Auto_farm_level then return end
-        local TrackedQuestFrame = PlayerGui:FindFirstChild("TrackedQuestFrame")
-        local TrackedFrame = TrackedQuestFrame and TrackedQuestFrame:FindFirstChild("Frame")
-        local TrackedHeader = TrackedFrame and TrackedFrame:FindFirstChild("header")
-        local TrackedLabel = TrackedHeader and TrackedHeader:FindFirstChild("textLabel")
-        local HUDRoot = PlayerGui:FindFirstChild("HUDRoot")
-        local HUDRootRoot = HUDRoot and HUDRoot:FindFirstChild("Root")
-        local HUD = HUDRootRoot and HUDRootRoot:FindFirstChild("HUD")
-        local CoreSafeArea = HUD and HUD:FindFirstChild("CoreSafeArea")
-        local QuestWindow = CoreSafeArea and CoreSafeArea:FindFirstChild("QuestWindow")
-        local QuestTitleLabel = QuestWindow and QuestWindow:FindFirstChild("Title_1")
-        local QuestText = ""
-        if TrackedLabel ~= nil then
-          QuestText = TrackedLabel.Text
-        elseif QuestTitleLabel ~= nil then
-          QuestText = QuestTitleLabel.Text
-        end
-        if QuestText:sub(1, #QuestText - 6) == MonConfig.QuestTitle then
-          local SafeStand = MonConfig.MonCFrame.Position
-          local PullPos = HumanoidRootPart.Position - Vector3.new(0, Farm_distance, 0)
-          if Bring_mons and Bring_mobs_to_safe_pos then
-            PullPos = SafeStand - Vector3.new(0, Bring_mobs_to_safe_pos_distance, 0)
-          end
-          if Bring_mons and sethiddenproperty then
-            sethiddenproperty(LocalPlayer, "SimulationRadius", math.huge)
-          end
-          local Brought = 0
-          for _, Mon in pairs(Enemies:GetChildren()) do
-            local MonHRP = Mon:FindFirstChild("HumanoidRootPart")
-            local MonHum = Mon:FindFirstChild("Humanoid")
-            if Mon.Name:find(MonConfig.MonName, 1, true) and MonHRP and MonHum and MonHum.Health > 0 and not Mon:GetAttribute("IsBoss") then
-              for _, Part in pairs(Mon:GetDescendants()) do
-                if Part:IsA("BasePart") and Part.CanCollide then
-                  Part.CanCollide = false
-                end
-              end
-              if Bring_mons then
-                local Offset = PullPos - MonHRP.Position
-                if Offset.Magnitude <= BringDistance then
-                  Brought = Brought + 1
-                  local BV = MonHRP:FindFirstChild("PullBV")
-                  if not BV then
-                    BV = Instance.new("BodyVelocity")
-                    BV.Name = "PullBV"
-                    BV.Velocity = Vector3.new(0, 0, 0)
-                    BV.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
-                    BV.P = 10000
-                    BV.Parent = MonHRP
-                  end
-                  if Offset.Magnitude > 2 then
-                    BV.Velocity = Offset.Unit * math.min(Offset.Magnitude * 8, 300)
-                  else
-                    BV.Velocity = Vector3.new(0, 0, 0)
-                  end
-                end
-              end
+          for _, Part in pairs(Character:GetDescendants()) do
+            if Part:IsA("BasePart") and Part.CanCollide then
+              Part.CanCollide = false
             end
           end
-          local SafeMode = Bring_mons and Bring_mobs_to_safe_pos and Brought > 0
-          local NearestMon = GetNearestMon(MonConfig.MonName)
-          if NearestMon and NearestMon:FindFirstChild("Humanoid") and NearestMon.Humanoid.Health > 0 and NearestMon:FindFirstChild("HumanoidRootPart") and not NearestMon:GetAttribute("IsBoss") then
-            local _, RotY, _ = HumanoidRootPart.CFrame:ToOrientation()
-            local StandPos = NearestMon.HumanoidRootPart.Position + Vector3.new(0, Farm_distance, 0)
-            if SafeMode then
-              StandPos = SafeStand
-            end
-            local TargetCFrame = CFrame.new(StandPos) * CFrame.Angles(0, RotY, 0)
-            local Dist = (HumanoidRootPart.Position - TargetCFrame.Position).Magnitude
-            if Dist > 4 then
-              TweenModule:TweenTo({
-                HumanoidRootPart,
-                TweenSpeed,
-                TargetCFrame
-              })
+          local MonConfig = MonList:GetMon(Data:WaitForChild("Level").Value)
+          if not Auto_farm_level then
+            return
+          end
+          local TargetUnderwater = MonConfig.QuestCFrame.Position.X > Underwater_min_x
+          local PlayerUnderwater = HumanoidRootPart.Position.X > Underwater_min_x
+          if TargetUnderwater and not PlayerUnderwater then
+            if (HumanoidRootPart.Position - Portal_origin).Magnitude > 10 then
+              TweenModule:TweenTo({HumanoidRootPart, TweenSpeed, CFrame.new(Portal_origin)})
             else
-              local Tool, Equipped = GetTool(Tools[Fighting_style])
-              if Tool ~= nil and not Equipped then
-                Humanoid:EquipTool(Tool)
-              elseif Tool ~= nil and (tick() - LastAttack) > AttackDelay then
-                local HRP = NearestMon.HumanoidRootPart
-                local Token = GeneralModule:GetToken()
-                RegisterAttack:FireServer(0.4, AttackCombo)
-                RegisterHit:FireServer(HRP, {{NearestMon, HRP}}, nil, Token)
-                AttackCombo = AttackCombo >= 4 and 1 or AttackCombo + 1
-                LastAttack = tick()
+              TweenModule:StopTween()
+              CommF_:InvokeServer("requestEntrance", Underwater_entrance)
+            end
+            return
+          end
+          local TrackedQuestFrame = PlayerGui:FindFirstChild("TrackedQuestFrame")
+          local TrackedFrame = TrackedQuestFrame and TrackedQuestFrame:FindFirstChild("Frame")
+          local TrackedHeader = TrackedFrame and TrackedFrame:FindFirstChild("header")
+          local TrackedLabel = TrackedHeader and TrackedHeader:FindFirstChild("textLabel")
+          local HUDRoot = PlayerGui:FindFirstChild("HUDRoot")
+          local HUDRootRoot = HUDRoot and HUDRoot:FindFirstChild("Root")
+          local HUD = HUDRootRoot and HUDRootRoot:FindFirstChild("HUD")
+          local CoreSafeArea = HUD and HUD:FindFirstChild("CoreSafeArea")
+          local QuestWindow = CoreSafeArea and CoreSafeArea:FindFirstChild("QuestWindow")
+          local QuestTitleLabel = QuestWindow and QuestWindow:FindFirstChild("Title_1")
+          local QuestText = ""
+          if TrackedLabel then
+            QuestText = TrackedLabel.Text
+          elseif QuestTitleLabel then
+            QuestText = QuestTitleLabel.Text
+          end
+          local HasCorrectQuest = QuestText:sub(1, #QuestText - 6) == MonConfig.QuestTitle
+          if HasCorrectQuest then
+            local SafeStand = MonConfig.MonCFrame.Position
+            local PullPos = HumanoidRootPart.Position - Vector3.new(0, Farm_distance, 0)
+            if Bring_mons and Bring_mobs_to_safe_pos then
+              PullPos = SafeStand - Vector3.new(0, Bring_mobs_to_safe_pos_distance, 0)
+            end
+            if Bring_mons then
+              if sethiddenproperty then
+                sethiddenproperty(LocalPlayer, "SimulationRadius", math.huge)
+                sethiddenproperty(LocalPlayer, "MaxSimulationRadius", math.huge)
+              end
+            end
+            local Brought = 0
+            local Alive = {}
+            for _, Mon in pairs(Enemies:GetChildren()) do
+              local MonHRP = Mon:FindFirstChild("HumanoidRootPart")
+              local MonHum = Mon:FindFirstChild("Humanoid")
+              if Mon.Name:find(MonConfig.MonName, 1, true) and MonHRP and MonHum and MonHum.Health > 0 and not Mon:GetAttribute("IsBoss") then
+                table.insert(Alive, Mon)
+                for _, Part in pairs(Mon:GetDescendants()) do
+                  if Part:IsA("BasePart") then
+                    Part.CanCollide = false
+                  end
+                end
+                if Bring_mons then
+                  local Distance = (MonHRP.Position - PullPos).Magnitude
+                  if Distance <= BringDistance then
+                    Brought = Brought + 1
+                    local OldBV = MonHRP:FindFirstChild("PullBV")
+                    if OldBV then
+                      OldBV:Destroy()
+                    end
+                    local BP = MonHRP:FindFirstChild("PullBP")
+                    if not BP then
+                      BP = Instance.new("BodyPosition")
+                      BP.Name = "PullBP"
+                      BP.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+                      BP.P = 30000
+                      BP.D = 800
+                      BP.Parent = MonHRP
+                    end
+                    BP.Position = PullPos
+                    MonHRP.CanCollide = false
+                    MonHRP.AssemblyLinearVelocity = Vector3.zero
+                  end
+                end
+              end
+            end
+            table.sort(Alive, function(A, B)
+              return (A.HumanoidRootPart.Position - HumanoidRootPart.Position).Magnitude < (B.HumanoidRootPart.Position - HumanoidRootPart.Position).Magnitude
+            end)
+            local SafeMode = Bring_mons and Bring_mobs_to_safe_pos and Brought > 0
+            local NearestMon = GetNearestMon(MonConfig.MonName)
+            if NearestMon and NearestMon:FindFirstChild("Humanoid") and NearestMon.Humanoid.Health > 0 and NearestMon:FindFirstChild("HumanoidRootPart") then
+              local _, MonRotY = NearestMon.HumanoidRootPart.CFrame:ToOrientation()
+              local StandPos = NearestMon.HumanoidRootPart.Position + Vector3.new(0, Farm_distance, 0)
+              if SafeMode then
+                StandPos = SafeStand
+              end
+              local TargetCFrame = CFrame.new(StandPos) * CFrame.Angles(0, MonRotY, 0)
+              local Dist = (HumanoidRootPart.Position - TargetCFrame.Position).Magnitude
+              TweenModule:TweenTo({HumanoidRootPart, TweenSpeed, TargetCFrame})
+              if Dist <= 15 then
+                HumanoidRootPart.CFrame = CFrame.new(HumanoidRootPart.Position) * CFrame.Angles(0, MonRotY, 0)
+                local Tool, Equipped = GetTool(Tools[Fighting_style])
+                if Tool and not Equipped then
+                  Humanoid:EquipTool(Tool)
+                elseif Tool and (tick() - LastAttack) > AttackDelay then
+                  local HRP = NearestMon.HumanoidRootPart
+                  local Targets = {{NearestMon, HRP}}
+                  if Multi_attack then
+                    for _, Mon in pairs(Alive) do
+                      if #Targets >= Mon_per_attack then
+                        break
+                      end
+                      local MonHRP = Mon:FindFirstChild("HumanoidRootPart")
+                      if Mon ~= NearestMon and MonHRP and (MonHRP.Position - HumanoidRootPart.Position).Magnitude <= Multi_attack_distance then
+                        table.insert(Targets, {Mon, MonHRP})
+                      end
+                    end
+                  end
+                  local Token = GeneralModule:GetToken()
+                  RegisterAttack:FireServer(0.100)
+                  RegisterHit:FireServer(HRP, Targets, nil, Token)
+                  LastAttack = tick()
+                end
+              end
+            else
+              if (HumanoidRootPart.Position - MonConfig.MonCFrame.Position).Magnitude > 3 then
+                TweenModule:TweenTo({HumanoidRootPart, TweenSpeed, MonConfig.MonCFrame})
               end
             end
           else
-            if (HumanoidRootPart.Position - MonConfig.MonCFrame.Position).Magnitude > 3 then
-              TweenModule:TweenTo({
-                HumanoidRootPart,
-                TweenSpeed,
-                MonConfig.MonCFrame
-              })
+            if Ignore_quest_distance or (HumanoidRootPart.Position - MonConfig.QuestCFrame.Position).Magnitude <= 10 then
+              CommF_:InvokeServer("StartQuest", MonConfig.QuestName, MonConfig.QuestLevel)
+            else
+              TweenModule:TweenTo({HumanoidRootPart, TweenSpeed, MonConfig.QuestCFrame})
             end
           end
-        else
-          if Ignore_quest_distance or (HumanoidRootPart.CFrame.Position - MonConfig.QuestCFrame.Position).Magnitude <= 10 then
-            CommF_:InvokeServer("StartQuest", MonConfig.QuestName, MonConfig.QuestLevel)
-            if not Auto_farm_level then return end
-          else
-            TweenModule:TweenTo({
-              HumanoidRootPart,
-              TweenSpeed,
-              MonConfig.QuestCFrame
-            })
-          end
+        end)
+        if not Success then
+          warn("[Zynkore]", Error)
         end
-      end)
-      if not Success then
-        warn(Error)
+        task.wait()
       end
-      task.wait()
-    end
+    end)
   end
 })
 
-MainTab:Toggle({
-  Title = "Ignore quest distance",
-  Desc = "Start quest without going to the NPC",
-  Value = false,
+FarmGroup:AddToggle("IgnoreQuestDistance", {
+  Text = "Ignore quest distance",
+  Tooltip = "Start quest without going to the NPC",
+  Default = false,
   Callback = function(V)
     Ignore_quest_distance = V
   end
 })
 
-local ShopTab = Window:Tab({
-  Title = "Shop",
-  Icon = "shopping-cart",
-  Locked = false
-})
-ShopTab:Section({ 
-  Title = "Ability Teacher"
+FarmGroup:AddDivider()
+
+FarmGroup:AddToggle("MultiAttack", {
+  Text = "Multi attack",
+  Tooltip = "Hit all nearby mobs at once",
+  Default = false,
+  Callback = function(V)
+    Multi_attack = V
+  end
 })
 
-ShopTab:Button({
-  Title = "Buy Geppo",
-  Desc = "Price: 10.000",
-  Callback = function()
+local MultiAttackBox = FarmGroup:AddDependencyBox()
+MultiAttackBox:AddSlider("MonPerAttack", {
+  Text = "Mon per attack",
+  Default = 3,
+  Min = 1,
+  Max = 10,
+  Rounding = 0,
+  Callback = function(V)
+    Mon_per_attack = V
+  end
+})
+MultiAttackBox:AddSlider("MultiAttackDistance", {
+  Text = "Multi attack distance",
+  Default = 60,
+  Min = 10,
+  Max = 200,
+  Rounding = 0,
+  Callback = function(V)
+    Multi_attack_distance = V
+  end
+})
+MultiAttackBox:SetupDependencies({{Toggles.MultiAttack, true}})
+
+local ShopTab = Window:AddTab("Shop", "shopping-cart")
+local AbilityGroup = ShopTab:AddLeftGroupbox("Ability Teacher", "graduation-cap")
+
+AbilityGroup:AddButton({
+  Text = "Buy Geppo",
+  Tooltip = "Price: 10.000",
+  Func = function()
     CommF_:InvokeServer("BuyHaki", "Geppo")
   end
 })
-
-ShopTab:Button({
-  Title = "Buy Buso (Aura)",
-  Desc = "Price: 25.000",
-  Callback = function()
+AbilityGroup:AddButton({
+  Text = "Buy Buso (Aura)",
+  Tooltip = "Price: 25.000",
+  Func = function()
     CommF_:InvokeServer("BuyHaki", "Buso")
   end
 })
-
-ShopTab:Button({
-  Title = "Buy Soru",
-  Desc = "Price: 100.000",
-  Callback = function()
+AbilityGroup:AddButton({
+  Text = "Buy Soru",
+  Tooltip = "Price: 100.000",
+  Func = function()
     CommF_:InvokeServer("BuyHaki", "Soru")
   end
 })
 
-local Stats_Points = 1
+local StatsTab = Window:AddTab("Stats", "list")
+
+local StatsList = {"Melee", "Defense", "Sword", "Gun", "Demon Fruit"}
 local StatsConfig = {
-  ["Melee"] = true
+  ["Melee"] = true,
+  ["Defense"] = false,
+  ["Sword"] = false,
+  ["Gun"] = false,
+  ["Demon Fruit"] = false
 }
-local StatsTab = Window:Tab({
-  Title = "Stats",
-  Icon = "list",
-  Locked = false
-})
-StatsTab:Section({ 
-  Title = "Config"
-})
-StatsTab:Slider({
-  Title = "Points",
-  Step = 1,
-  Value = {
-    Min = 1,
-    Max = 3000,
-    Default = 1
-  },
+local Stats_Points = 0
+local Auto_add_stats_points = false
+
+local StatsConfigGroup = StatsTab:AddLeftGroupbox("Config", "sliders-horizontal")
+StatsConfigGroup:AddSlider("StatsPoints", {
+  Text = "Points to keep",
+  Default = 0,
+  Min = 0,
+  Max = 3000,
+  Rounding = 0,
   Callback = function(V)
     Stats_Points = V
   end
 })
-
-local Auto_add_stats_points = false
-StatsTab:Toggle({
-  Title = "Auto add points",
-  Value = false,
+StatsConfigGroup:AddToggle("AutoAddStats", {
+  Text = "Auto add points",
+  Default = false,
   Callback = function(V)
     Auto_add_stats_points = V
-    while Auto_add_stats_points do
-      for Name, Value in pairs(StatsConfig) do
-        if Value then
-          
+  end
+})
+
+local StatsToAddGroup = StatsTab:AddRightGroupbox("To add", "plus")
+for _, StatName in ipairs(StatsList) do
+  StatsToAddGroup:AddToggle("Stat" .. StatName:gsub(" ", ""), {
+    Text = StatName,
+    Default = StatsConfig[StatName],
+    Callback = function(V)
+      StatsConfig[StatName] = V
+    end
+  })
+end
+
+task.spawn(function()
+  while not Library.Unloaded do
+    if Auto_add_stats_points then
+      local Spendable = Data:WaitForChild("Points").Value - Stats_Points
+      local Enabled = {}
+      for _, StatName in ipairs(StatsList) do
+        if StatsConfig[StatName] then
+          table.insert(Enabled, StatName)
         end
       end
-      task.wait(0.5)
+      if Spendable > 0 and #Enabled > 0 then
+        local PerStat = math.floor(Spendable / #Enabled)
+        local Remainder = Spendable - PerStat * #Enabled
+        for Index, StatName in ipairs(Enabled) do
+          local Amount = PerStat + (Index == 1 and Remainder or 0)
+          if Amount > 0 then
+            pcall(function()
+              CommF_:InvokeServer("AddPoint", StatName, Amount)
+            end)
+          end
+        end
+      end
     end
+    task.wait(0.5)
   end
-})
+end)
 
-StatsTab:Section({
-  Title = "To add"
-})
-StatsTab:Toggle({
-  Title = "Melee",
-  Value = true,
-  Callback = function(V)
-    StatsConfig["Melee"] = V
-  end
-})
+local SettingsTab = Window:AddTab("Settings", "settings")
+local GeneralGroup = SettingsTab:AddLeftGroupbox("General", "settings")
 
-
-local SettingsTab = Window:Tab({
-  Title = "Settings",
-  Icon = "settings",
-  Locked = false
-})
-SettingsTab:Section({ 
-  Title = "General"
-})
-
-SettingsTab:Slider({
-  Title = "Tween speed",
-  Desc = "Studs per second",
-  Step = 1,
-  Value = {
-    Min = 45,
-    Max = 235,
-    Default = 200
-  },
+GeneralGroup:AddSlider("TweenSpeed", {
+  Text = "Tween speed",
+  Default = 200,
+  Min = 45,
+  Max = 235,
+  Rounding = 0,
   Callback = function(V)
     TweenSpeed = V
   end
 })
-
-SettingsTab:Slider({
-  Title = "Attack delay",
-  Step = 0.1,
-  Value = {
-    Min = 0,
-    Max = 1.5,
-    Default = 0.1
-  },
+GeneralGroup:AddSlider("AttackDelay", {
+  Text = "Attack delay",
+  Default = 0.1,
+  Min = 0,
+  Max = 1.5,
+  Rounding = 1,
   Callback = function(V)
     AttackDelay = V
   end
 })
-
-SettingsTab:Slider({
-  Title = "Farm distance",
-  Step = 1,
-  Value = {
-    Min = 1,
-    Max = 24,
-    Default = 17
-  },
+GeneralGroup:AddSlider("FarmDistance", {
+  Text = "Farm distance",
+  Default = 17,
+  Min = 1,
+  Max = 24,
+  Rounding = 0,
   Callback = function(V)
     Farm_distance = V
   end
 })
 
-SettingsTab:Slider({
-  Title = "Bring mobs distance",
-  Desc = "Max distance to pull mobs from",
-  Step = 10,
-  Value = {
-    Min = 50,
-    Max = 1500,
-    Default = 350
-  },
-  Callback = function(V)
-    BringDistance = V
-  end
-})
-
-SettingsTab:Toggle({
-  Title = "Bring mobs",
-  Value = false,
+local BringGroup = SettingsTab:AddRightGroupbox("Bring mobs", "magnet")
+BringGroup:AddToggle("BringMobs", {
+  Text = "Bring mobs",
+  Default = false,
   Callback = function(V)
     Bring_mons = V
     if not V then
       for _, Mon in pairs(Enemies:GetChildren()) do
         local HRP = Mon:FindFirstChild("HumanoidRootPart")
-        local BV = HRP and HRP:FindFirstChild("PullBV")
-        if BV then
-          BV:Destroy()
+        if HRP then
+          local BV = HRP:FindFirstChild("PullBV")
+          if BV then
+            BV:Destroy()
+          end
+          local BP = HRP:FindFirstChild("PullBP")
+          if BP then
+            BP:Destroy()
+          end
         end
       end
     end
   end
 })
 
-SettingsTab:Slider({
-  Title = "Bring mobs safe pos distance",
-  Step = 1,
-  Value = {
-    Min = 1,
-    Max = 24,
-    Default = 12
-  },
+local BringBox = BringGroup:AddDependencyBox()
+BringBox:AddSlider("BringDistance", {
+  Text = "Bring mobs distance",
+  Default = 350,
+  Min = 50,
+  Max = 1500,
+  Rounding = 0,
   Callback = function(V)
-    Bring_mobs_to_safe_pos_distance = V
+    BringDistance = V
   end
 })
-
-SettingsTab:Toggle({
-  Title = "Bring mobs to safe pos",
-  Desc = "Prevent kill stealers",
-  Value = false,
+BringBox:AddToggle("BringSafePos", {
+  Text = "Bring mobs to safe pos",
+  Tooltip = "Prevent kill stealers",
+  Default = false,
   Callback = function(V)
     Bring_mobs_to_safe_pos = V
   end
 })
+BringBox:SetupDependencies({{Toggles.BringMobs, true}})
 
-WindUI:Notify({
-  Title = "Info: Hub loaded!",
-  Duration = 3,
-  Icon = "bird"
+local SafePosBox = BringGroup:AddDependencyBox()
+SafePosBox:AddSlider("BringSafePosDistance", {
+  Text = "Bring mobs safe pos distance",
+  Default = 12,
+  Min = 1,
+  Max = 24,
+  Rounding = 0,
+  Callback = function(V)
+    Bring_mobs_to_safe_pos_distance = V
+  end
+})
+SafePosBox:SetupDependencies({
+  {Toggles.BringMobs, true},
+  {Toggles.BringSafePos, true}
+})
+
+local UITab = Window:AddTab("UI Settings", "wrench")
+local MenuGroup = UITab:AddLeftGroupbox("Menu", "wrench")
+
+MenuGroup:AddLabel("Menu bind"):AddKeyPicker("MenuKeybind", {
+  Default = "LeftShift",
+  NoUI = true,
+  Text = "Menu keybind"
+})
+MenuGroup:AddButton("Unload", function()
+  Library:Unload()
+end)
+
+Library.ToggleKeybind = Options.MenuKeybind
+
+ThemeManager:SetLibrary(Library)
+SaveManager:SetLibrary(Library)
+SaveManager:IgnoreThemeSettings()
+SaveManager:SetIgnoreIndexes({"MenuKeybind"})
+ThemeManager:SetFolder("Zynkore Hub")
+SaveManager:SetFolder("Zynkore Hub/Blox fruits")
+SaveManager:SetSubFolder("Sea1")
+SaveManager:BuildConfigSection(UITab)
+ThemeManager:ApplyToTab(UITab)
+SaveManager:LoadAutoloadConfig()
+Library:Notify({
+  Title = "Info",
+  Description = "Hub loaded!",
+  Time = 3
 })
