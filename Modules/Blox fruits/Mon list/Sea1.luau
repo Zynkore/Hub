@@ -153,7 +153,7 @@ function Module:GetMon(MyLevel)
       MonCFrame = CFrame.new(-5317.36572, 62.9792328, 8550.07422, 0.11366263, -6.56342181e-08, -0.993519425, 6.7992957e-08, 1, -5.82836748e-08, 0.993519425, -6.09276469e-08, 0.11366263),
       MonName = "Military Soldier"
     }
-  elseif MyLevel >= 325 then
+  elseif MyLevel >= 325 and MyLevel <= 374 then
     return {
       QuestName = "MagmaQuest",
       QuestLevel = 2,
@@ -161,6 +161,15 @@ function Module:GetMon(MyLevel)
       QuestCFrame = CFrame.new(-5313.1416, 18.5422745, 8484.71875, 0.493041694, 3.00389313e-09, -0.870005667, 7.43131352e-08, 1, 4.5566793e-08, 0.870005667, -8.71191759e-08, 0.493041694),
       MonCFrame = CFrame.new(-5787.94189, 100.981094, 8747.40332, -0.759232938, 5.84986033e-08, 0.650819004, -2.32886403e-08, 1, -1.17052679e-07, -0.650819004, -1.04026938e-07, -0.759232938),
       MonName = "Military Spy"
+    }
+  elseif MyLevel >= 375 then
+    return {
+      QuestName = "FishmanQuest",
+      QuestLevel = 1,
+      QuestTitle = "Defeat ",
+      QuestCFrame = CFrame.new(61402.957, 25.0056324, 1631.37268, 0.838616729, -3.76368661e-08, -0.544721901, -1.98249186e-08, 1, -9.9614816e-08, 0.544721901, 9.43377216e-08, 0.838616729),
+      MonCFrame = CFrame.new(0, 0, 0),
+      MonName = ""
     }
   end
 end
