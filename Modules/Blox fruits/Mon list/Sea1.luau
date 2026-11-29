@@ -182,12 +182,12 @@ function Module:GetMon(MyLevel)
     }
   elseif MyLevel >= 450 then
     return {
-      QuestName = "",
+      QuestName = "SkyExp1Quest",
       QuestLevel = 1,
-      QuestTitle = "Defeat ",
+      QuestTitle = "Defeat 7 God's Guards",
       QuestCFrame = CFrame.new(-4309.41602, 1087.20166, -560.876343, -0.999054611, -9.63526148e-08, -0.0434726737, -9.77174182e-08, 1, 2.92693851e-08, 0.0434726737, 3.34897514e-08, -0.999054611),
       MonCFrame = CFrame.new(-4207.20117, 1174.04932, -372.480499, 0.511245847, -4.93244201e-08, 0.859434485, -4.91501879e-08, 1, 8.6629349e-08, -0.859434485, -8.65302638e-08, 0.511245847),
-      MonName = ""
+      MonName = "God's Guard"
     }
   end
 end
