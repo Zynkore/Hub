@@ -221,6 +221,8 @@ function Module:GetMon(MyLevel)
       QuestName = "FountainQuest",
       QuestLevel = 1,
       QuestTitle = "Defeat 8 Galley Pirates",
+      QuestCFrame = CFrame.new(5259.41406, 76.1613846, 4086.8877, -0.219830021, -1.18491295e-09, -0.975538194, 5.52683517e-08, 1, -1.36689229e-08, 0.975538194, -5.69212268e-08, -0.219830021),
+      MonCFrame = CFrame.new(5740.88477, 120.651031, 3896.97046, -0.97458005, -1.41659298e-08, 0.224039614, -1.78425523e-08, 1, -1.43861438e-08, -0.224039614, -1.80178876e-08, -0.97458005),
       MonName = "Galley Pirate"
     }
   end
