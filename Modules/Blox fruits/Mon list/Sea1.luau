@@ -166,10 +166,10 @@ function Module:GetMon(MyLevel)
     return {
       QuestName = "FishmanQuest",
       QuestLevel = 1,
-      QuestTitle = "Defeat ",
+      QuestTitle = "Defeat 8 Fishman Warriors",
       QuestCFrame = CFrame.new(61402.957, 25.0056324, 1631.37268, 0.838616729, -3.76368661e-08, -0.544721901, -1.98249186e-08, 1, -9.9614816e-08, 0.544721901, 9.43377216e-08, 0.838616729),
-      MonCFrame = CFrame.new(0, 0, 0),
-      MonName = ""
+      MonCFrame = CFrame.new(60848.1211, 82.9013596, 1590.26123, 0.9150455, 9.01949093e-08, -0.403350562, -6.90594177e-08, 1, 6.69452263e-08, 0.403350562, -3.34027739e-08, 0.9150455),
+      MonName = "Fishman Warrior"
     }
   end
 end
