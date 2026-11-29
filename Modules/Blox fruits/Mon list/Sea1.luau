@@ -198,7 +198,7 @@ function Module:GetMon(MyLevel)
       MonCFrame = CFrame.new(-6047.46094, 5515.95557, 1822.03918, 0.299879938, 1.17618214e-07, -0.953976929, -4.56736515e-08, 1, 1.08935133e-07, 0.953976929, 1.09041496e-08, 0.299879938),
       MonName = "Shanda"
     }
-  elseif MyLevel >= 525 then
+  elseif MyLevel >= 525 and MyLevel <= 549 then
     return {
       QuestName = "SkyExp2Quest",
       QuestLevel = 1,
@@ -206,6 +206,15 @@ function Module:GetMon(MyLevel)
       QuestCFrame = CFrame.new(-7028.48584, 5591.97119, 1353.69995, 0.0682157874, 2.66301914e-09, 0.997670591, 3.55099061e-08, 1, -5.09722886e-09, -0.997670591, 3.57748995e-08, 0.0682157874),
       MonCFrame = CFrame.new(-6936.67822, 5580.80176, 1140.03284, -0.652257681, 3.18988325e-09, -0.757997334, -4.35634284e-08, 1, 4.16946904e-08, 0.757997334, 6.02166423e-08, -0.652257681),
       MonName = "Royal Squad"
+    }
+  elseif MyLevel >= 550 then
+    return {
+      QuestName = "SkyExp2Quest",
+      QuestLevel = 2,
+      QuestTitle = "Defeat 8 Royal Soldiers",
+      QuestCFrame = CFrame.new(-7028.48584, 5591.97119, 1353.69995, 0.0682157874, 2.66301914e-09, 0.997670591, 3.55099061e-08, 1, -5.09722886e-09, -0.997670591, 3.57748995e-08, 0.0682157874),
+      MonCFrame = CFrame.new(-7063.69482, 5595.85693, 1034.51941, 0.712996364, -2.82263777e-08, -0.701167762, 9.30626101e-08, 1, 5.43763221e-08, 0.701167762, -1.04022618e-07, 0.712996364),
+      MonName = "Royal Soldier"
     }
   end
 end
