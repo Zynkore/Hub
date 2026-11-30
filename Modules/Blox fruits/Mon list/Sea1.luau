@@ -216,7 +216,7 @@ function Module:GetMon(MyLevel)
       MonCFrame = CFrame.new(-7063.69482, 5595.85693, 1034.51941, 0.712996364, -2.82263777e-08, -0.701167762, 9.30626101e-08, 1, 5.43763221e-08, 0.701167762, -1.04022618e-07, 0.712996364),
       MonName = "Royal Soldier"
     }
-  elseif MyLevel >= 625 then
+  elseif MyLevel >= 625 and MyLevel <= 649 then
     return {
       QuestName = "FountainQuest",
       QuestLevel = 1,
@@ -224,6 +224,15 @@ function Module:GetMon(MyLevel)
       QuestCFrame = CFrame.new(5259.41406, 76.1613846, 4086.8877, -0.219830021, -1.18491295e-09, -0.975538194, 5.52683517e-08, 1, -1.36689229e-08, 0.975538194, -5.69212268e-08, -0.219830021),
       MonCFrame = CFrame.new(5740.88477, 120.651031, 3896.97046, -0.97458005, -1.41659298e-08, 0.224039614, -1.78425523e-08, 1, -1.43861438e-08, -0.224039614, -1.80178876e-08, -0.97458005),
       MonName = "Galley Pirate"
+    }
+  elseif MyLevel >= 650 then
+    return {
+      QuestName = "FountainQuest",
+      QuestLevel = 2,
+      QuestTitle = "Defeat 9 Galley Captains",
+      QuestCFrame = CFrame.new(5259.41406, 76.1613846, 4086.8877, -0.219830021, -1.18491295e-09, -0.975538194, 5.52683517e-08, 1, -1.36689229e-08, 0.975538194, -5.69212268e-08, -0.219830021),
+      MonCFrame = CFrame.new(5686.43506, 152.764053, 4700.79346, -0.987511933, 3.68474993e-08, -0.157544062, 3.06759027e-08, 1, 4.16053538e-08, 0.157544062, 3.62529775e-08, -0.987511933),
+      MonName = "Galley Captain"
     }
   end
 end
