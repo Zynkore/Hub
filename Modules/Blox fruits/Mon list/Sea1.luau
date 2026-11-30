@@ -207,7 +207,7 @@ function Module:GetMon(MyLevel)
       MonCFrame = CFrame.new(-6936.67822, 5580.80176, 1140.03284, -0.652257681, 3.18988325e-09, -0.757997334, -4.35634284e-08, 1, 4.16946904e-08, 0.757997334, 6.02166423e-08, -0.652257681),
       MonName = "Royal Squad"
     }
-  elseif MyLevel >= 550 and MyLevel <= 624 then -- 🙏🙏🙏
+  elseif MyLevel >= 550 and MyLevel <= 624 then
     return {
       QuestName = "SkyExp2Quest",
       QuestLevel = 2,
@@ -235,5 +235,6 @@ function Module:GetMon(MyLevel)
       MonName = "Galley Captain"
     }
   end
+  -- End
 end
 return Module
