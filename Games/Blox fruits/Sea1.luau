@@ -21,9 +21,9 @@ local Codes = ccloneref(game:GetService("HttpService")):JSONDecode(game:HttpGet(
 local MonList = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Blox%20fruits/Mon%20list/Sea1.luau"))()
 task.spawn(function()
   while not Library.Unloaded do
-    GeneralModule = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Blox%20fruits/General.luau"))()
-    Codes = ccloneref(game:GetService("HttpService")):JSONDecode(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Blox%20fruits/Codes.json"))
-    MonList = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Blox%20fruits/Mon%20list/Sea1"))()
+    pcall(function()
+      MonList = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Blox%20fruits/Mon%20list/Sea1.luau"))()
+    end)
     task.wait(1.5)
   end
 end)
@@ -51,6 +51,18 @@ local CommF_ = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("CommF_")
 local Net = ReplicatedStorage:WaitForChild("Modules"):WaitForChild("Net")
 local RegisterAttack = Net:WaitForChild("RE/RegisterAttack")
 local RegisterHit = Net:WaitForChild("RE/RegisterHit")
+
+local COMBAT_REMOTE_THREAD = false
+local HIT_FUNCTION = nil
+pcall(function()
+  COMBAT_REMOTE_THREAD = require(Net.Parent.Flags).COMBAT_REMOTE_THREAD or false
+end)
+pcall(function()
+  if getsenv then
+    HIT_FUNCTION = (getmenv or getsenv)(Net)._G.SendHitsToServer
+  end
+end)
+
 function GetNearestMon(MonName)
   local MinDist = math.huge
   local Nearest = nil
@@ -165,12 +177,26 @@ local BringDistance = 350
 local Bring_mobs_to_safe_pos = false
 local Bring_mobs_to_safe_pos_distance = 12
 local Ignore_quest_distance = false
+local Ignore_special_island_distance = false
 local Multi_attack = false
 local Multi_attack_distance = 60
 local Mon_per_attack = 3
-local Portal_origin = Vector3.new(3976.67676, 3.07105947, -1694.46082)
-local Underwater_entrance = Vector3.new(61163.8515625, 11.68000793457, 1819.7840576172)
-local Underwater_min_x = 30000
+local Portals = {
+  {
+    Name = "Underwater",
+    Origin = Vector3.new(3976.67676, 3.07105947, -1694.46082),
+    Entrance = Vector3.new(61163.8515625, 11.68000793457, 1819.7840576172),
+    Axis = "X",
+    Min = 30000
+  },
+  {
+    Name = "Sky",
+    Origin = Vector3.new(-4187.12695, 1095.42651, -401.034576),
+    Entrance = Vector3.new(-6023.5766601562, 5469.7197265625, 2203.3083496094),
+    Axis = "Y",
+    Min = 3000
+  }
+}
 local Auto_farm_level = false
 FarmGroup:AddToggle("AutoFarmLevel", {
   Text = "Auto farm level",
@@ -203,16 +229,19 @@ FarmGroup:AddToggle("AutoFarmLevel", {
           if not Auto_farm_level then
             return
           end
-          local TargetUnderwater = MonConfig.QuestCFrame.Position.X > Underwater_min_x
-          local PlayerUnderwater = HumanoidRootPart.Position.X > Underwater_min_x
-          if TargetUnderwater and not PlayerUnderwater then
-            if (HumanoidRootPart.Position - Portal_origin).Magnitude > 10 then
-              TweenModule:TweenTo({HumanoidRootPart, TweenSpeed, CFrame.new(Portal_origin)})
-            else
-              TweenModule:StopTween()
-              CommF_:InvokeServer("requestEntrance", Underwater_entrance)
+          for _, Portal in ipairs(Portals) do
+            local TargetInside = MonConfig.QuestCFrame.Position[Portal.Axis] > Portal.Min
+            local PlayerInside = HumanoidRootPart.Position[Portal.Axis] > Portal.Min
+            if TargetInside and not PlayerInside then
+              if not Ignore_special_island_distance and (HumanoidRootPart.Position - Portal.Origin).Magnitude > 10 then
+                TweenModule:TweenTo({HumanoidRootPart, TweenSpeed, CFrame.new(Portal.Origin)})
+              else
+                TweenModule:StopTween()
+                CommF_:InvokeServer("requestEntrance", Portal.Entrance)
+                task.wait(0.2)
+              end
+              return
             end
-            return
           end
           local TrackedQuestFrame = PlayerGui:FindFirstChild("TrackedQuestFrame")
           local TrackedFrame = TrackedQuestFrame and TrackedQuestFrame:FindFirstChild("Frame")
@@ -298,7 +327,7 @@ FarmGroup:AddToggle("AutoFarmLevel", {
                 local Tool, Equipped = GetTool(Tools[Fighting_style])
                 if Tool and not Equipped then
                   Humanoid:EquipTool(Tool)
-                elseif Tool and (tick() - LastAttack) > AttackDelay then
+                elseif Tool and not Humanoid.Sit and (tick() - LastAttack) > AttackDelay then
                   local HRP = NearestMon.HumanoidRootPart
                   local Targets = {{NearestMon, HRP}}
                   if Multi_attack then
@@ -312,9 +341,18 @@ FarmGroup:AddToggle("AutoFarmLevel", {
                       end
                     end
                   end
-                  local Token = GeneralModule:GetToken()
-                  RegisterAttack:FireServer(0.100)
-                  RegisterHit:FireServer(HRP, Targets, nil, Token)
+                  if COMBAT_REMOTE_THREAD and HIT_FUNCTION then
+                    local Others = {}
+                    for Index = 2, #Targets do
+                      table.insert(Others, Targets[Index])
+                    end
+                    RegisterAttack:FireServer(0.100)
+                    HIT_FUNCTION(HRP, Others)
+                  else
+                    local Token = GeneralModule:GetToken()
+                    RegisterAttack:FireServer(0.100)
+                    RegisterHit:FireServer(HRP, Targets, nil, Token)
+                  end
                   LastAttack = tick()
                 end
               end
@@ -349,8 +387,15 @@ FarmGroup:AddToggle("IgnoreQuestDistance", {
   end
 })
 
+FarmGroup:AddToggle("IgnoreSpecialIslandDistance", {
+  Text = "Ignore special island distance",
+  Tooltip = "Enter special islands without going to the portal",
+  Default = false,
+  Callback = function(V)
+    Ignore_special_island_distance = V
+  end
+})
 FarmGroup:AddDivider()
-
 FarmGroup:AddToggle("MultiAttack", {
   Text = "Multi attack",
   Tooltip = "Hit all nearby mobs at once",
@@ -382,12 +427,11 @@ MultiAttackBox:AddSlider("MultiAttackDistance", {
   end
 })
 MultiAttackBox:SetupDependencies({{Toggles.MultiAttack, true}})
-
 local ShopTab = Window:AddTab("Shop", "shopping-cart")
 local AbilityGroup = ShopTab:AddLeftGroupbox("Ability Teacher", "graduation-cap")
 
 AbilityGroup:AddButton({
-  Text = "Buy Geppo",
+  Text = "Buy Geppo (Air Jump)",
   Tooltip = "Price: 10.000",
   Func = function()
     CommF_:InvokeServer("BuyHaki", "Geppo")
@@ -401,14 +445,14 @@ AbilityGroup:AddButton({
   end
 })
 AbilityGroup:AddButton({
-  Text = "Buy Soru",
+  Text = "Buy Soru (Flash Step)",
   Tooltip = "Price: 100.000",
   Func = function()
     CommF_:InvokeServer("BuyHaki", "Soru")
   end
 })
-
 local StatsTab = Window:AddTab("Stats", "list")
+local StatsConfigGroup = StatsTab:AddLeftGroupbox("Config", "sliders-horizontal")
 
 local StatsList = {"Melee", "Defense", "Sword", "Gun", "Demon Fruit"}
 local StatsConfig = {
@@ -420,8 +464,6 @@ local StatsConfig = {
 }
 local Stats_Points = 0
 local Auto_add_stats_points = false
-
-local StatsConfigGroup = StatsTab:AddLeftGroupbox("Config", "sliders-horizontal")
 StatsConfigGroup:AddSlider("StatsPoints", {
   Text = "Points to keep",
   Default = 0,
@@ -450,7 +492,6 @@ for _, StatName in ipairs(StatsList) do
     end
   })
 end
-
 task.spawn(function()
   while not Library.Unloaded do
     if Auto_add_stats_points then
@@ -467,9 +508,7 @@ task.spawn(function()
         for Index, StatName in ipairs(Enabled) do
           local Amount = PerStat + (Index == 1 and Remainder or 0)
           if Amount > 0 then
-            pcall(function()
-              CommF_:InvokeServer("AddPoint", StatName, Amount)
-            end)
+            CommF_:InvokeServer("AddPoint", StatName, Amount)
           end
         end
       end
@@ -477,15 +516,14 @@ task.spawn(function()
     task.wait(0.5)
   end
 end)
-
 local SettingsTab = Window:AddTab("Settings", "settings")
 local GeneralGroup = SettingsTab:AddLeftGroupbox("General", "settings")
 
 GeneralGroup:AddSlider("TweenSpeed", {
   Text = "Tween speed",
-  Default = 200,
+  Default = 180,
   Min = 45,
-  Max = 235,
+  Max = 200,
   Rounding = 0,
   Callback = function(V)
     TweenSpeed = V
