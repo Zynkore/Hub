@@ -149,6 +149,7 @@ MainTab_GroupBox_2:AddToggle("Spam_tails_monitor", {
 		Spam_tails_monitor = V
 		while Spam_tails_monitor do
 			if not Spam_tails_monitor then return end
+			-- Ai
 			local origem = CurrentCamera.CFrame.Position
 			local destino = origem + CurrentCamera.CFrame.LookVector * 100
 			local params = RaycastParams.new()
@@ -159,6 +160,7 @@ MainTab_GroupBox_2:AddToggle("Spam_tails_monitor", {
 			}
 			local resultado = workspace:Raycast(origem, destino - origem, params)
 			local pos = resultado and resultado.Position or destino
+			-- end ai
 			abilities:FireServer(
 				"tlelsMonitorThrow",
 				pos
