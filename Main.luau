@@ -17,18 +17,18 @@ for _, table in pairs({
   if typeof(table.Id) == "table" then
     for GameId, Path in pairs(table.Id) do
       if PlaceId == tonumber(GameId) then
-        loadstring(game:HttpGet(`{BaseUrl}{table.url}{Path}`))()
+        loadstring(game:HttpGet(BaseUrl .. "" .. table.url .. "" .. Path))()
         return
       end
     end
   elseif typeof(table.Id) == "number" then
     if PlaceId == table.Id then
-      loadstring(game:HttpGet(`{BaseUrl}{table.url}`))()
+      loadstring(game:HttpGet(BaseUrl .. "" .. table.url))()
       return
     end
   elseif typeof(table.Id) == "string" then
     if PlaceId == tonumber(table.Id) then
-      loadstring(game:HttpGet(`{BaseUrl}{table.url}`))()
+      loadstring(game:HttpGet(BaseUrl .. "" .. table.url))()
       return
     end
   end
