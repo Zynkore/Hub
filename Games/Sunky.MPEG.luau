@@ -132,7 +132,7 @@ MainTab_GroupBox_1:AddToggle("SpamSelectCharacter", {
 local MainTab_GroupBox_2 = MainTab:AddGroupbox({
 	Side = "Right",
 	Name = "Abilities",
-	IconName = "glove",
+	IconName = "boxes",
 	Visible = true,
 	Collapsed = false,
 	DisableCollapsing = false
@@ -259,7 +259,7 @@ MainTab_GroupBox_2:AddToggle("Spam_evil_sonic_tp_effect", {
 	Text = "Spam evil sonic tp effect",
 	Default = false,
 	Callback = function(V)
-		Toggles.Spam_evil_sonic_tp_effect = V
+		Spam_evil_sonic_tp_effect = V
 		while Toggles.Spam_evil_sonic_tp_effect do
 			if not Spam_evil_sonic_tp_effect then return end
 			if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayerToSpam1) == "table" then
