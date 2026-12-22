@@ -79,7 +79,6 @@ MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter", {
 MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter_Evil", {
 	Text = "Evil characters",
 	Values = {
-		"Sunky.mpeg (Super sonic) Off",
 		"sunky.mpeg (Evil sonic)",
 		"tlelsMerchandise (Evil tails)",
 		"and",
@@ -88,9 +87,7 @@ MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter_Evil", {
 	Default = "sunky.mpeg (Evil sonic)",
 	Multi = false,
 	Callback = function(V)
-		if V == "Sunky.mpeg (Super sonic)" then
-			SelectedCharacter = "Sunky.mpeg"
-		elseif V == "sunky.mpeg (Evil sonic)" then
+		if V == "sunky.mpeg (Evil sonic)" then
 			SelectedCharacter = "sunky.mpeg"
 		elseif V == "tlelsMerchandise (Evil tails)" then
 			SelectedCharacter = "tlelsMerchandise"
@@ -149,7 +146,6 @@ MainTab_GroupBox_2:AddToggle("Spam_tails_monitor", {
 		Spam_tails_monitor = V
 		while Spam_tails_monitor do
 			if not Spam_tails_monitor then return end
-			-- Ai
 			local origem = CurrentCamera.CFrame.Position
 			local destino = origem + CurrentCamera.CFrame.LookVector * 100
 			local params = RaycastParams.new()
@@ -160,7 +156,6 @@ MainTab_GroupBox_2:AddToggle("Spam_tails_monitor", {
 			}
 			local resultado = workspace:Raycast(origem, destino - origem, params)
 			local pos = resultado and resultado.Position or destino
-			-- end ai
 			abilities:FireServer(
 				"tlelsMonitorThrow",
 				pos
