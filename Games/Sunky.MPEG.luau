@@ -260,7 +260,7 @@ MainTab_GroupBox_2:AddToggle("Spam_evil_sonic_tp_effect", {
 	Default = false,
 	Callback = function(V)
 		Spam_evil_sonic_tp_effect = V
-		while Toggles.Spam_evil_sonic_tp_effect do
+		while Spam_evil_sonic_tp_effect do
 			if not Spam_evil_sonic_tp_effect then return end
 			if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayerToSpam1) == "table" then
 				for _, plr in pairs(SelectedPlayerToSpam1) do
