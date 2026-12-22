@@ -3,8 +3,14 @@ local Files = listfiles("")
 if typeof(Files) == "table" then
 	for _, File in pairs(Files) do
 		if File == "Obsidian.luau" then
-			Library = loadstring(readfile(File))()
-			break
+			if loadstring(readfile(File))():GetVersion() == "Mod_1.0.0" then
+				Library = loadstring(readfile(File))()
+				break
+			else
+				writefile("Obsidian.luau", game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/ObsidianMod.luau"))
+				Library = loadstring(readfile("Obsidian.luau"))()
+				break
+			end
 		end
 	end
 	if Library == nil then
@@ -13,9 +19,8 @@ if typeof(Files) == "table" then
 	end
 end
 local Window = Library:CreateWindow({
-	Title = "mspaint",
-	Footer = "version: example",
-	Icon = 95816097006870,
+	Title = "Zynkore Hub",
+	Footer = "version: 1.0.0 | Lib version: " .. tostring(Library:GetVersion()) .. " | Game name: Sunky.MPEG",
 	NotifySide = "Right",
 	AlwaysOnTop = true
 })
@@ -25,13 +30,16 @@ local Toggles = Library.Toggles
 local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local CurrentCamera = Workspace.CurrentCamera
 local spawned = Workspace:WaitForChild("spawned")
 local players = Workspace:WaitForChild("players")
 
 local LocalPlayer = Players.LocalPlayer
-LocalPlayer.CharacterAdded:Connect(function()
+local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+LocalPlayer.CharacterAdded:Connect(function(Char)
+	Character = Char
 	CurrentCamera = Workspace.CurrentCamera
 end)
 local remotes = ReplicatedStorage:WaitForChild("remotes")
@@ -124,7 +132,7 @@ MainTab_GroupBox_1:AddToggle("SpamSelectCharacter", {
 local MainTab_GroupBox_2 = MainTab:AddGroupbox({
 	Side = "Right",
 	Name = "Abilities",
-	IconName = "boxes",
+	IconName = "glove",
 	Visible = true,
 	Collapsed = false,
 	DisableCollapsing = false
@@ -139,20 +147,23 @@ MainTab_GroupBox_2:AddToggle("Spam_tails_monitor", {
 		Spam_tails_monitor = V
 		while Spam_tails_monitor do
 			if not Spam_tails_monitor then return end
-			local origem = CurrentCamera.CFrame.Position
-			local destino = origem + CurrentCamera.CFrame.LookVector * 100
-			local params = RaycastParams.new()
-			params.FilterType = Enum.RaycastFilterType.Exclude
-			params.FilterDescendantsInstances = {
-				game.Players.LocalPlayer.Character,
+			local Camera = workspace.CurrentCamera
+			local Origin = Camera.CFrame.Position
+			local Direction
+			if UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
+				Direction = Camera.CFrame.LookVector * 50
+			else
+				Direction = LocalPlayer:GetMouse().Hit.Position - Origin
+			end
+			local Params = RaycastParams.new()
+			Params.FilterType = Enum.RaycastFilterType.Exclude
+			Params.FilterDescendantsInstances = {
+				Character,
 				spawned
 			}
-			local resultado = workspace:Raycast(origem, destino - origem, params)
-			local pos = resultado and resultado.Position or destino
-			abilities:FireServer(
-				"tlelsMonitorThrow",
-				pos
-			)
+			local Result = workspace:Raycast(Origin, Direction, Params)
+			local Position = Result and Result.Position or (Origin + Direction)
+			abilities:FireServer("tlelsMonitorThrow", Position)
 			task.wait(Spam_tails_monitor_wait_time)
 		end
 	end,
@@ -221,7 +232,7 @@ MainTab_DependencyBox_2:SetupDependencies({
 local SelectedPlayerToSpam1 = "nil"
 local SelectPlayerToSpam1_Dropdown = MainTab_GroupBox_2:AddDropdown("SelectedPlayerToSpam1", {
     Text = "Select target",
-    Values = {"No players!"},
+    Values = {"nil"},
     Default = 1,
     Multi = false,
 	Callback = function(V)
@@ -230,7 +241,7 @@ local SelectPlayerToSpam1_Dropdown = MainTab_GroupBox_2:AddDropdown("SelectedPla
 })
 task.spawn(function()
 	while true do
-		local NewTable = {}
+		local NewTable = {"nil"}
 		for _, Player in pairs(players:GetChildren()) do
 			if Player ~= nil then
 				table.insert(NewTable, Player.Name)
@@ -241,7 +252,8 @@ task.spawn(function()
 	end
 end)
 
-local Spam_evil_sonic_tp_effect_wait_time = 0
+local Spam_evil_sonic_tp_effect_multi = false
+local Spam_evil_sonic_tp_effect_wait_time = 0.010
 local Spam_evil_sonic_tp_effect = false
 MainTab_GroupBox_2:AddToggle("Spam_evil_sonic_tp_effect", {
 	Text = "Spam evil sonic tp effect",
@@ -249,12 +261,23 @@ MainTab_GroupBox_2:AddToggle("Spam_evil_sonic_tp_effect", {
 	Callback = function(V)
 		Toggles.Spam_evil_sonic_tp_effect = V
 		while Toggles.Spam_evil_sonic_tp_effect do
-			if not Toggles.Spam_evil_sonic_tp_effect then return end
-			if players:FindFirstChild(SelectedPlayerToSpam1) then
-				abilities:FireServer(
-					"occasionallySunk",
-					players[SelectedPlayerToSpam1]
-				)
+			if not Spam_evil_sonic_tp_effect then return end
+			if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayerToSpam1) == "table" then
+				for _, plr in pairs(SelectedPlayerToSpam1) do
+					if players:FindFirstChild(plr) then
+						abilities:FireServer(
+							"occasionallySunk",
+							players[plr]
+						)
+					end
+				end
+			else
+				if players:FindFirstChild(SelectedPlayerToSpam1) then
+					abilities:FireServer(
+						"occasionallySunk",
+						players[SelectedPlayerToSpam1]
+					)
+				end
 			end
 			task.wait(Spam_evil_sonic_tp_effect_wait_time)
 		end
@@ -267,7 +290,7 @@ local MainTab_DependencyBox_3 = MainTab_GroupBox_2:AddDependencyBox()
 MainTab_DependencyBox_3:AddSlider("Spam_evil_sonic_tp_effect_wait_time", {
 	Text = "Spam evil sonic tp effect wait time",
 	Default = Spam_evil_sonic_tp_effect_wait_time,
-	Min = 0,
+	Min = 0.1,
 	Max = 1,
 	Step = 0.05,
 	Compact = false,
@@ -281,10 +304,38 @@ MainTab_DependencyBox_3:SetupDependencies({
 		true
 	}
 })
-
---[[
-local Event = game:GetService("ReplicatedStorage").remotes.abilities
-Event:FireServer(
-    "occasionallySunk",
-    workspace.players.sunky
-)]]
+MainTab_GroupBox_2:AddButton({
+	Text = "Delete selected target",
+	Func = function()
+		if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayerToSpam1) == "table" then
+			for plr, _ in pairs(SelectedPlayerToSpam1) do
+				if players:FindFirstChild(plr) then
+					local Count = 0
+					repeat abilities:FireServer(
+						"occasionallySunk",
+						players[plr]
+					) Count += 1 until Count > 14
+				end
+			end
+		else
+			if players:FindFirstChild(SelectedPlayerToSpam1) then
+				local Count = 0
+				repeat abilities:FireServer(
+					"occasionallySunk",
+					players[SelectedPlayerToSpam1]
+				) Count += 1 until Count > 14
+			end
+		end
+	end
+})
+MainTab_GroupBox_2:AddToggle("Spam_evil_sonic_tp_effect_multi", {
+	Text = "Multi target",
+	Default = false,
+	Callback = function(V)
+		Spam_evil_sonic_tp_effect_multi = V
+		SelectPlayerToSpam1_Dropdown:SetMulti(V)
+	end,
+	Risky = false,
+	Disabled = false,
+	Visible = true
+})
