@@ -11,7 +11,7 @@ for _, table in pairs({
     },
     {
       Id = 95923609565093,
-      Url = "Sunky.MPEG.luau"
+      url = "Sunky.MPEG.luau"
     }
 }) do
   if typeof(table.Id) == "table" then
