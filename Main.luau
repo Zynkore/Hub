@@ -8,6 +8,10 @@ for _, table in pairs({
         [85211729168715] = "Sea1.luau" -- GameId, game url
       },
       url = "Blox%20fruits/"
+    },
+    {
+      Id = 95923609565093,
+      Url = "Sunky.MPEG.luau"
     }
 }) do
   if typeof(table.Id) == "table" then
