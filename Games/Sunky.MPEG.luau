@@ -28,6 +28,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local CurrentCamera = Workspace.CurrentCamera
 local spawned = Workspace:WaitForChild("spawned")
+local players = Workspace:WaitForChild("players")
 
 local LocalPlayer = Players.LocalPlayer
 LocalPlayer.CharacterAdded:Connect(function()
@@ -52,42 +53,34 @@ MainTab_GroupBox_1:AddLabel("Select an character", true)
 local SelectedCharacterLabel
 local SelectedCharacter = "tlels"
 MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter", {
-	Text = "Normal characters",
+	Text = "Characters",
 	Values = {
+		Library:DropdownDivider("Normals"),
 		"tlels (Tails)",
 		"knicknacks (Knucles)",
 		"robotnik",
-		"sunky (Sonic)"
-	},
-	Default = "tlels (Tails)",
-	Multi = false,
-	Callback = function(V)
-		if V == "tlels (Tails)" then
-			SelectedCharacter = "tlels"
-		elseif V == "knicknacks (Knucles)" then
-			SelectedCharacter = "knicknacks"
-		elseif V == "robotnik" then
-			SelectedCharacter = "robotnik"
-		elseif V == "sunky (Sonic)" then
-			SelectedCharacter = "sunky"
-		else
-			SelectedCharacter = "tlels"
-		end
-		SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
-	end
-})
-MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter_Evil", {
-	Text = "Evil characters",
-	Values = {
+		"eemie",
+		"sunky (Sonic)",
+		Library:DropdownDivider("Evils"),
 		"sunky.mpeg (Evil sonic)",
 		"tlelsMerchandise (Evil tails)",
 		"and",
 		"funX"
 	},
-	Default = "sunky.mpeg (Evil sonic)",
+	Default = "tlels (Tails)",
 	Multi = false,
 	Callback = function(V)
-		if V == "sunky.mpeg (Evil sonic)" then
+		if V == "tlels (Tails)" then -- Normals
+			SelectedCharacter = "tlels"
+		elseif V == "knicknacks (Knucles)" then
+			SelectedCharacter = "knicknacks"
+		elseif V == "robotnik" then
+			SelectedCharacter = "robotnik"
+		elseif V == "eemie" then
+			SelectedCharacter = "eemie"
+		elseif V == "sunky (Sonic)" then
+			SelectedCharacter = "sunky"
+		elseif V == "sunky.mpeg (Evil sonic)" then -- Evils
 			SelectedCharacter = "sunky.mpeg"
 		elseif V == "tlelsMerchandise (Evil tails)" then
 			SelectedCharacter = "tlelsMerchandise"
@@ -96,7 +89,7 @@ MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter_Evil", {
 		elseif V == "funX" then
 			SelectedCharacter = "funX"
 		else
-			SelectedCharacter = "sunky.mpeg"
+			SelectedCharacter = "tlels"
 		end
 		SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
 	end
@@ -185,3 +178,113 @@ MainTab_DependencyBox_1:SetupDependencies({
 		true
 	}
 })
+MainTab_GroupBox_2:AddDivider("Evil sonic")
+
+local Spam_evil_sonic_hit_wait_time = 0
+local Spam_evil_sonic_hit = false
+MainTab_GroupBox_2:AddToggle("Spam_evil_sonic_hit", {
+	Text = "Spam evil sonic hit",
+	Default = false,
+	Callback = function(V)
+		Spam_evil_sonic_hit = V
+		while Spam_evil_sonic_hit do
+			if not Spam_evil_sonic_hit then return end
+			abilities:FireServer(
+				"sunkympegAttack"
+			)
+			task.wait(Spam_evil_sonic_hit_wait_time)
+		end
+	end,
+	Risky = false,
+	Disabled = false,
+	Visible = true
+})
+local MainTab_DependencyBox_2 = MainTab_GroupBox_2:AddDependencyBox()
+MainTab_DependencyBox_2:AddSlider("Spam_evil_sonic_hit_wait_time", {
+	Text = "Spam evil sonic hit wait time",
+	Default = Spam_evil_sonic_hit_wait_time,
+	Min = 0,
+	Max = 1,
+	Step = 0.05,
+	Compact = true,
+	Callback = function(V)
+		Spam_evil_sonic_hit_wait_time = V
+	end
+})
+MainTab_DependencyBox_2:SetupDependencies({
+	{
+		Toggles.Spam_evil_sonic_hit,
+		true
+	}
+})
+
+local SelectedPlayerToSpam1 = "nil"
+local SelectPlayerToSpam1_Dropdown = MainTab_GroupBox_2:AddDropdown("SelectedPlayerToSpam1", {
+    Text = "Select target",
+    Values = {"No players!"},
+    Default = 1,
+    Multi = false,
+	Callback = function(V)
+		SelectedPlayerToSpam1 = V
+	end
+})
+task.spawn(function()
+	while true do
+		local NewTable = {}
+		for _, Player in pairs(players:GetChildren()) do
+			if Player ~= nil then
+				table.insert(NewTable, Player.Name)
+			end
+		end
+		SelectPlayerToSpam1_Dropdown:SetValues(NewTable)
+		task.wait(0.1)
+	end
+end)
+
+local Spam_evil_sonic_tp_effect_wait_time = 0
+local Spam_evil_sonic_tp_effect = false
+MainTab_GroupBox_2:AddToggle("Spam_evil_sonic_tp_effect", {
+	Text = "Spam evil sonic tp effect",
+	Default = false,
+	Callback = function(V)
+		Toggles.Spam_evil_sonic_tp_effect = V
+		while Toggles.Spam_evil_sonic_tp_effect do
+			if not Toggles.Spam_evil_sonic_tp_effect then return end
+			if players:FindFirstChild(SelectedPlayerToSpam1) then
+				abilities:FireServer(
+					"occasionallySunk",
+					players[SelectedPlayerToSpam1]
+				)
+			end
+			task.wait(Spam_evil_sonic_tp_effect_wait_time)
+		end
+	end,
+	Risky = false,
+	Disabled = false,
+	Visible = true
+})
+local MainTab_DependencyBox_3 = MainTab_GroupBox_2:AddDependencyBox()
+MainTab_DependencyBox_3:AddSlider("Spam_evil_sonic_tp_effect_wait_time", {
+	Text = "Spam evil sonic tp effect wait time",
+	Default = Spam_evil_sonic_tp_effect_wait_time,
+	Min = 0,
+	Max = 1,
+	Step = 0.05,
+	Compact = false,
+	Callback = function(V)
+		Spam_evil_sonic_tp_effect_wait_time = V
+	end
+})
+MainTab_DependencyBox_3:SetupDependencies({
+	{
+		Toggles.Spam_evil_sonic_tp_effect,
+		true
+	}
+})
+
+--[[
+local Event = game:GetService("ReplicatedStorage").remotes.abilities
+Event:FireServer(
+    "occasionallySunk",
+    workspace.players.sunky
+)]]
