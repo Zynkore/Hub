@@ -129,6 +129,10 @@ if Library ~= nil then
 		Collapsed = false,
 		DisableCollapsing = false
 	})
+	local Notifys = {
+		Spam_tails_monitor = false,
+		Spam_evil_sonic_hit = false
+	}
 	local Spam_tails_monitor_wait_time = 0.25
 	local Spam_tails_monitor = false
 	MainTab_GroupBox_2:AddToggle("Spam_tails_monitor", {
@@ -136,8 +140,24 @@ if Library ~= nil then
 		Default = false,
 		Callback = function(V)
 			Spam_tails_monitor = V
+			if not V then Notifys.Spam_tails_monitor = false end
 			while Spam_tails_monitor do
 				if not Spam_tails_monitor then return end
+				if Notifys.Spam_tails_monitor == false then
+					if Character then
+						if Character.Parent ~= players then
+							Notifys.Spam_tails_monitor = true
+							Library:Notify("Join game first!", 4)
+							break
+						end
+					end
+				elseif Notifys.Spam_tails_monitor == true then
+					if Character then
+						if Character.Parent == players then
+							Notifys.Spam_tails_monitor = false
+						end
+					end
+				end
 				if Character ~= nil and Character.Parent == players then
 					local Camera = workspace.CurrentCamera
 					local Origin = Camera.CFrame.Position
@@ -200,8 +220,24 @@ if Library ~= nil then
 		Default = false,
 		Callback = function(V)
 			Spam_evil_sonic_hit = V
+			if not V then Notifys.Spam_evil_sonic_hit = false end
 			while Spam_evil_sonic_hit do
 				if not Spam_evil_sonic_hit then return end
+				if Notifys.Spam_evil_sonic_hit == false then
+					if Character then
+						if Character.Parent ~= players then
+							Notifys.Spam_evil_sonic_hit = true
+							Library:Notify("Join game first!", 4)
+							break
+						end
+					end
+				elseif Notifys.Spam_evil_sonic_hit == true then
+					if Character then
+						if Character.Parent == players then
+							Notifys.Spam_evil_sonic_hit = false
+						end
+					end
+				end
 				abilities:FireServer(
 					"sunkympegAttack"
 				)
