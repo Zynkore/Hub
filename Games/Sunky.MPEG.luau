@@ -1,9 +1,10 @@
 local Library = nil
+local VersionFile = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Shared/Lib/Obsidian/Version.luau"))()
 local Files = listfiles("")
 if typeof(Files) == "table" then
 	for _, File in pairs(Files) do
 		if File == "Obsidian.luau" then
-			if loadstring(readfile(File))():GetVersion() == "Mod_1.0.0" then
+			if loadstring(readfile(File))():GetVersion() == "Mod_1.0.1" then
 				Library = loadstring(readfile(File))()
 				break
 			else
@@ -56,7 +57,6 @@ local MainTab_GroupBox_1 = MainTab:AddGroupbox({
 	Collapsed = false,
 	DisableCollapsing = false
 })
-
 MainTab_GroupBox_1:AddLabel("Select an character", true)
 local SelectedCharacterLabel
 local SelectedCharacter = "tlels"
@@ -147,23 +147,26 @@ MainTab_GroupBox_2:AddToggle("Spam_tails_monitor", {
 		Spam_tails_monitor = V
 		while Spam_tails_monitor do
 			if not Spam_tails_monitor then return end
-			local Camera = workspace.CurrentCamera
-			local Origin = Camera.CFrame.Position
-			local Direction
-			if UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
-				Direction = Camera.CFrame.LookVector * 50
-			else
-				Direction = LocalPlayer:GetMouse().Hit.Position - Origin
+			if Character ~= nil and Character.Parent == players then
+				local Camera = workspace.CurrentCamera
+				local Origin = Camera.CFrame.Position
+				local Direction
+				if UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
+					Direction = Camera.CFrame.LookVector * 50
+				else
+					Direction = LocalPlayer:GetMouse().Hit.Position - Origin
+				end
+				local Params = RaycastParams.new()
+				Params.FilterType = Enum.RaycastFilterType.Exclude
+				Params.FilterDescendantsInstances = {
+					Character,
+					players,
+					spawned
+				}
+				local Result = workspace:Raycast(Origin, Direction, Params)
+				local Position = Result and Result.Position or (Origin + Direction)
+				abilities:FireServer("tlelsMonitorThrow", Position)
 			end
-			local Params = RaycastParams.new()
-			Params.FilterType = Enum.RaycastFilterType.Exclude
-			Params.FilterDescendantsInstances = {
-				Character,
-				spawned
-			}
-			local Result = workspace:Raycast(Origin, Direction, Params)
-			local Position = Result and Result.Position or (Origin + Direction)
-			abilities:FireServer("tlelsMonitorThrow", Position)
 			task.wait(Spam_tails_monitor_wait_time)
 		end
 	end,
@@ -242,16 +245,32 @@ local SelectPlayerToSpam1_Dropdown = MainTab_GroupBox_2:AddDropdown("SelectedPla
 task.spawn(function()
 	while true do
 		local NewTable = {"nil"}
-		for _, Player in pairs(players:GetChildren()) do
-			if Player ~= nil then
-				table.insert(NewTable, Player.Name)
+		if Character and Character.Parent == players then
+			NewTable["Divider1"] = Library:DropdownDivider("Survivors")
+			local Players = {}
+			for _, Player in pairs(players:GetChildren()) do
+				if Player:GetAttribute("team") == "survivor" then
+					Players[Player.Name] = (Players[Player.Name] or 0) + 1
+					local Count = Players[Player.Name] - 1
+					NewTable[Player] = Player.Name .. (Count > 0 and " (" .. Count .. ")" or "")
+				end
 			end
+			NewTable["Divider2"] = Library:DropdownDivider("Killers")
+			Players = {}
+			for _, Player in pairs(players:GetChildren()) do
+				if Player:GetAttribute("team") == "killer" then
+					Players[Player.Name] = (Players[Player.Name] or 0) + 1
+					local Count = Players[Player.Name] - 1
+					NewTable[Player] = Player.Name .. (Count > 0 and " (" .. Count .. ")" or "")
+				end
+			end
+		elseif Character then
+			NewTable = {Library:DropdownDivider("Join game first")}
 		end
 		SelectPlayerToSpam1_Dropdown:SetValues(NewTable)
 		task.wait(0.1)
 	end
 end)
-
 local Spam_evil_sonic_tp_effect_multi = false
 local Spam_evil_sonic_tp_effect_wait_time = 0.010
 local Spam_evil_sonic_tp_effect = false
@@ -264,18 +283,19 @@ MainTab_GroupBox_2:AddToggle("Spam_evil_sonic_tp_effect", {
 			if not Spam_evil_sonic_tp_effect then return end
 			if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayerToSpam1) == "table" then
 				for _, plr in pairs(SelectedPlayerToSpam1) do
-					if players:FindFirstChild(plr) then
+					if typeof(plr) == "Instance" and plr.Parent == players then
 						abilities:FireServer(
 							"occasionallySunk",
-							players[plr]
+							plr
 						)
 					end
 				end
 			else
-				if players:FindFirstChild(SelectedPlayerToSpam1) then
+				local Player = SelectedPlayerToSpam1
+				if typeof(Player) == "Instance" and Player.Parent == players then
 					abilities:FireServer(
 						"occasionallySunk",
-						players[SelectedPlayerToSpam1]
+						Player
 					)
 				end
 			end
@@ -308,22 +328,29 @@ MainTab_GroupBox_2:AddButton({
 	Text = "Delete selected target",
 	Func = function()
 		if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayerToSpam1) == "table" then
-			for plr, _ in pairs(SelectedPlayerToSpam1) do
-				if players:FindFirstChild(plr) then
+			for _, plr in pairs(SelectedPlayerToSpam1) do
+				if typeof(plr) == "Instance" and plr.Parent == players then
 					local Count = 0
-					repeat abilities:FireServer(
-						"occasionallySunk",
-						players[plr]
-					) Count += 1 until Count > 14
+					repeat
+						abilities:FireServer(
+							"occasionallySunk",
+							plr
+						)
+						Count += 1
+					until Count > 14
 				end
 			end
 		else
-			if players:FindFirstChild(SelectedPlayerToSpam1) then
+			local Player = SelectedPlayerToSpam1
+			if typeof(Player) == "Instance" and Player.Parent == players then
 				local Count = 0
-				repeat abilities:FireServer(
-					"occasionallySunk",
-					players[SelectedPlayerToSpam1]
-				) Count += 1 until Count > 14
+				repeat
+					abilities:FireServer(
+						"occasionallySunk",
+						Player
+					)
+					Count += 1
+				until Count > 14
 			end
 		end
 	end
