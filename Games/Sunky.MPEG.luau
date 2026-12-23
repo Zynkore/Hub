@@ -136,7 +136,8 @@ if Library ~= nil then
 		Spam_tails_monitor = false,
 		Spam_amy_slam = {
 			Normal = false,
-			Team = false
+			Team = false,
+			Name = false
 		},
 		Spam_evil_sonic_hit = false
 	}
@@ -208,6 +209,7 @@ if Library ~= nil then
 			if not V then
 				Notifys.Spam_amy_slam.Normal = false
 				Notifys.Spam_amy_slam.Team = false
+				Notifys.Spam_amy_slam.Name = false
 			end
 			while Spam_amy_slam do
 				if not Spam_amy_slam then return end
@@ -229,7 +231,15 @@ if Library ~= nil then
 				end
 				if Character:GetAttribute("team") == "survivor" then
 					if Character.Name == "eemie" then
+						Notifys.Spam_amy_slam.Name = false
 						abilities:FireServer("eemieHammerSlam")
+					else
+						if Notifys.Spam_amy_slam.Name == false then
+							Notifys.Spam_amy_slam.Name = true
+							Library:Notify('Please select the character "Amy" (eemie).', 4)
+							task.wait()
+							break
+						end
 					end
 					if Notifys.Spam_amy_slam.Team == true then
 						Notifys.Spam_amy_slam.Team = false
@@ -248,6 +258,14 @@ if Library ~= nil then
 		Risky = false,
 		Disabled = false,
 		Visible = true
+	}):AddKeyPicker("Spam_amy_slam_keybind", {
+		Text = "Press any key",
+		Default = "G",
+		SyncToggleState = true,
+		NoUi = true,
+		ChangedCallback = function(Key)
+			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
+		end
 	})
 	MainTab_TabBox_Tab_1:AddDivider("Evil sonic")
 
@@ -473,6 +491,7 @@ if Library ~= nil then
 		Disabled = false,
 		Visible = true
 	})
+	Library:Notify("Hub loaded!", 4)
 else
 	warn("Library not found!")
 end
