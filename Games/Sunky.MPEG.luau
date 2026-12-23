@@ -59,7 +59,9 @@ if Library ~= nil then
 			"Tails",
 			"Knucles",
 			"Robotnik",
-			"Eemie",
+			"Amy",
+			"Crem",
+			"Silly",
 			"Sonic",
 			Library:DropdownDivider("Evils"),
 			"Evil sonic",
@@ -76,8 +78,12 @@ if Library ~= nil then
 				SelectedCharacter = "knicknacks"
 			elseif V == "Robotnik" then
 				SelectedCharacter = "robotnik"
-			elseif V == "Eemie" then
+			elseif V == "Amy" then
 				SelectedCharacter = "eemie"
+			elseif V == "Crem" then
+				SelectedCharacter = "crem"
+			elseif V == "Silly" then
+				SelectedCharacter = "silly"
 			elseif V == "Sonic" then
 				SelectedCharacter = "sunky"
 			elseif V == "Evil sonic" then
@@ -121,21 +127,22 @@ if Library ~= nil then
 			end
 		end
 	})
-	local MainTab_GroupBox_2 = MainTab:AddGroupbox({
+	local MainTab_TabBox_1 = MainTab:AddTabbox({
 		Side = "Right",
-		Name = "Abilities",
-		IconName = "boxes",
-		Visible = true,
-		Collapsed = false,
-		DisableCollapsing = false
+		Name = "Abilities"
 	})
+	local MainTab_TabBox_Tab_1 = MainTab_TabBox_1:AddTab("Options", "boxes")
 	local Notifys = {
 		Spam_tails_monitor = false,
+		Spam_amy_slam = {
+			Normal = false,
+			Team = false
+		},
 		Spam_evil_sonic_hit = false
 	}
 	local Spam_tails_monitor_wait_time = 0.25
 	local Spam_tails_monitor = false
-	MainTab_GroupBox_2:AddToggle("Spam_tails_monitor", {
+	MainTab_TabBox_Tab_1:AddToggle("Spam_tails_monitor", {
 		Text = "Spam tails monitor",
 		Default = false,
 		Callback = function(V)
@@ -148,7 +155,6 @@ if Library ~= nil then
 						if Character.Parent ~= players then
 							Notifys.Spam_tails_monitor = true
 							Library:Notify("Join game first!", 4)
-							break
 						end
 					end
 				elseif Notifys.Spam_tails_monitor == true then
@@ -193,29 +199,61 @@ if Library ~= nil then
 			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
 		end
 	})
-	local MainTab_DependencyBox_1 = MainTab_GroupBox_2:AddDependencyBox()
-	MainTab_DependencyBox_1:AddSlider("Spam_tails_monitor_wait_time", {
-		Text = "Spam tails monitor wait time",
-		Default = Spam_tails_monitor_wait_time,
-		Min = 0.05,
-		Max = 1,
-		Step = 0.05,
-		Compact = true,
+	local Spam_amy_slam = false
+	MainTab_TabBox_Tab_1:AddToggle("Spam_amy_slam", {
+		Text = "Spam amy slam",
+		Default = false,
 		Callback = function(V)
-			Spam_tails_monitor_wait_time = V
-		end
+			Spam_amy_slam = V
+			if not V then
+				Notifys.Spam_amy_slam.Normal = false
+				Notifys.Spam_amy_slam.Team = false
+			end
+			while Spam_amy_slam do
+				if not Spam_amy_slam then return end
+				if Notifys.Spam_amy_slam.Normal == false then
+					if Character then
+						if Character.Parent ~= players then
+							Notifys.Spam_amy_slam.Normal = true
+							Library:Notify("Join game first! (Spam amy slam)", 4)
+							task.wait()
+							break
+						end
+					end
+				elseif Notifys.Spam_amy_slam.Normal == true then
+					if Character then
+						if Character.Parent == players then
+							Notifys.Spam_amy_slam.Normal = false
+						end
+					end
+				end
+				if Character:GetAttribute("team") == "survivor" then
+					if Character.Name == "eemie" then
+						abilities:FireServer("eemieHammerSlam")
+					end
+					if Notifys.Spam_amy_slam.Team == true then
+						Notifys.Spam_amy_slam.Team = false
+					end
+				else
+					if Notifys.Spam_amy_slam.Team == false then
+						Notifys.Spam_amy_slam.Team = true
+						Library:Notify("Enable this in the survivors team. (Spam amy slam)", 4)
+						task.wait()
+						break
+					end
+				end
+				task.wait()
+			end
+		end,
+		Risky = false,
+		Disabled = false,
+		Visible = true
 	})
-	MainTab_DependencyBox_1:SetupDependencies({
-		{
-			Toggles.Spam_tails_monitor,
-			true
-		}
-	})
-	MainTab_GroupBox_2:AddDivider("Evil sonic")
+	MainTab_TabBox_Tab_1:AddDivider("Evil sonic")
 
 	local Spam_evil_sonic_hit_wait_time = 0
 	local Spam_evil_sonic_hit = false
-	MainTab_GroupBox_2:AddToggle("Spam_evil_sonic_hit", {
+	MainTab_TabBox_Tab_1:AddToggle("Spam_evil_sonic_hit", {
 		Text = "Spam evil sonic hit",
 		Default = false,
 		Callback = function(V)
@@ -228,6 +266,7 @@ if Library ~= nil then
 						if Character.Parent ~= players then
 							Notifys.Spam_evil_sonic_hit = true
 							Library:Notify("Join game first!", 4)
+							task.wait()
 							break
 						end
 					end
@@ -238,9 +277,11 @@ if Library ~= nil then
 						end
 					end
 				end
-				abilities:FireServer(
-					"sunkympegAttack"
-				)
+				if Character:GetAttribute("team") == "killer" then
+					abilities:FireServer(
+						"sunkympegAttack"
+					)
+				end
 				task.wait(Spam_evil_sonic_hit_wait_time)
 			end
 		end,
@@ -256,30 +297,12 @@ if Library ~= nil then
 			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
 		end
 	})
-	local MainTab_DependencyBox_2 = MainTab_GroupBox_2:AddDependencyBox()
-	MainTab_DependencyBox_2:AddSlider("Spam_evil_sonic_hit_wait_time", {
-		Text = "Spam evil sonic hit wait time",
-		Default = Spam_evil_sonic_hit_wait_time,
-		Min = 0,
-		Max = 1,
-		Step = 0.05,
-		Compact = true,
-		Callback = function(V)
-			Spam_evil_sonic_hit_wait_time = V
-		end
-	})
-	MainTab_DependencyBox_2:SetupDependencies({
-		{
-			Toggles.Spam_evil_sonic_hit,
-			true
-		}
-	})
 	local PlayersToSpam1 = {
 		PlayerList = {},
 		PlayerInstanceList = {}
 	}
 	local SelectedPlayersToSpam1 = nil
-	local SelectPlayerToSpam1_Dropdown = MainTab_GroupBox_2:AddDropdown("SelectedPlayerToSpam1", {
+	local SelectPlayerToSpam1_Dropdown = MainTab_TabBox_Tab_1:AddDropdown("SelectedPlayerToSpam1", {
 		Text = "Select target",
 		Values = {},
 		Default = 1,
@@ -336,9 +359,9 @@ if Library ~= nil then
 		end
 	end)
 	local Spam_evil_sonic_tp_effect_multi = false
-	local Spam_evil_sonic_tp_effect_wait_time = 0.010
+	local Spam_evil_sonic_tp_effect_wait_time = 0.1
 	local Spam_evil_sonic_tp_effect = false
-	MainTab_GroupBox_2:AddToggle("Spam_evil_sonic_tp_effect", {
+	MainTab_TabBox_Tab_1:AddToggle("Spam_evil_sonic_tp_effect", {
 		Text = "Spam evil sonic tp effect",
 		Default = false,
 		Callback = function(V)
@@ -370,25 +393,7 @@ if Library ~= nil then
 		Disabled = false,
 		Visible = true
 	})
-	local MainTab_DependencyBox_3 = MainTab_GroupBox_2:AddDependencyBox()
-	MainTab_DependencyBox_3:AddSlider("Spam_evil_sonic_tp_effect_wait_time", {
-		Text = "Spam evil sonic tp effect wait time",
-		Default = Spam_evil_sonic_tp_effect_wait_time,
-		Min = 0.1,
-		Max = 1,
-		Step = 0.05,
-		Compact = false,
-		Callback = function(V)
-			Spam_evil_sonic_tp_effect_wait_time = V
-		end
-	})
-	MainTab_DependencyBox_3:SetupDependencies({
-		{
-			Toggles.Spam_evil_sonic_tp_effect,
-			true
-		}
-	})
-	MainTab_GroupBox_2:AddButton({
+	MainTab_TabBox_Tab_1:AddButton({
 		Text = "Delete selected target",
 		Func = function()
 			if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayersToSpam1) == "table" then
@@ -419,7 +424,42 @@ if Library ~= nil then
 			end
 		end
 	})
-	MainTab_GroupBox_2:AddToggle("Spam_evil_sonic_tp_effect_multi", {
+	local MainTab_TabBox_Tab_2 = MainTab_TabBox_1:AddTab("Settings", "settings")
+	MainTab_TabBox_Tab_2:AddSlider("Spam_tails_monitor_wait_time", {
+		Text = "Spam tails monitor wait time",
+		Default = Spam_tails_monitor_wait_time,
+		Min = 0.05,
+		Max = 1,
+		Step = 0.05,
+		Compact = false,
+		Callback = function(V)
+			Spam_tails_monitor_wait_time = V
+		end
+	})
+	MainTab_TabBox_Tab_2:AddDivider("Evils")
+	MainTab_TabBox_Tab_2:AddSlider("Spam_evil_sonic_hit_wait_time", {
+		Text = "Spam evil sonic hit wait time",
+		Default = Spam_evil_sonic_hit_wait_time,
+		Min = 0,
+		Max = 1,
+		Step = 0.05,
+		Compact = false,
+		Callback = function(V)
+			Spam_evil_sonic_hit_wait_time = V
+		end
+	})
+	MainTab_TabBox_Tab_2:AddSlider("Spam_evil_sonic_tp_effect_wait_time", {
+		Text = "Spam evil sonic tp effect wait time",
+		Default = Spam_evil_sonic_tp_effect_wait_time,
+		Min = 0.1,
+		Max = 1,
+		Step = 0.05,
+		Compact = false,
+		Callback = function(V)
+			Spam_evil_sonic_tp_effect_wait_time = V
+		end
+	})
+	MainTab_TabBox_Tab_2:AddToggle("Spam_evil_sonic_tp_effect_multi", {
 		Text = "Multi target",
 		Default = false,
 		Callback = function(V)
