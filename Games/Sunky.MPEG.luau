@@ -200,6 +200,7 @@ if Library ~= nil then
 			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
 		end
 	})
+	local Spam_amy_slam_wait_time = 0
 	local Spam_amy_slam = false
 	MainTab_TabBox_Tab_1:AddToggle("Spam_amy_slam", {
 		Text = "Spam amy slam",
@@ -218,7 +219,7 @@ if Library ~= nil then
 						if Character.Parent ~= players then
 							Notifys.Spam_amy_slam.Normal = true
 							Library:Notify("Join game first! (Spam amy slam)", 4)
-							task.wait()
+							task.wait(Spam_amy_slam_wait_time)
 							break
 						end
 					end
@@ -237,7 +238,7 @@ if Library ~= nil then
 						if Notifys.Spam_amy_slam.Name == false then
 							Notifys.Spam_amy_slam.Name = true
 							Library:Notify('Please select the character "Amy" (eemie).', 4)
-							task.wait()
+							task.wait(Spam_amy_slam_wait_time)
 							break
 						end
 					end
@@ -248,11 +249,11 @@ if Library ~= nil then
 					if Notifys.Spam_amy_slam.Team == false then
 						Notifys.Spam_amy_slam.Team = true
 						Library:Notify("Enable this in the survivors team. (Spam amy slam)", 4)
-						task.wait()
+						task.wait(Spam_amy_slam_wait_time)
 						break
 					end
 				end
-				task.wait()
+				task.wait(Spam_amy_slam_wait_time)
 			end
 		end,
 		Risky = false,
@@ -267,6 +268,7 @@ if Library ~= nil then
 			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
 		end
 	})
+	local Spam_knucles_Headbutt_wait_time = 0
 	local Spam_knucles_Headbutt = false
 	MainTab_TabBox_Tab_1:AddToggle("Spam_knucles_Headbutt", {
 		Text = "Spam knucles Headbutt",
@@ -280,7 +282,7 @@ if Library ~= nil then
 						"knicknacksHeadbutt"
 					)
 				end
-				task.wait()
+				task.wait(Spam_knucles_Headbutt_wait_time)
 			end
 		end,
 		Risky = false,
@@ -504,6 +506,28 @@ if Library ~= nil then
 		Compact = false,
 		Callback = function(V)
 			Spam_tails_monitor_wait_time = V
+		end
+	})
+	MainTab_TabBox_Tab_2:AddSlider("Spam_amy_slam_wait_time", {
+		Text = "Spam amy slam wait time",
+		Default = Spam_amy_slam_wait_time,
+		Min = 0,
+		Max = 1,
+		Step = 0.05,
+		Compact = true,
+		Callback = function(V)
+			Spam_amy_slam_wait_time = V
+		end
+	})
+	MainTab_TabBox_Tab_2:AddSlider("Spam_tails_monitor_wait_time", {
+		Text = "Spam knucles Headbutt wait time",
+		Default = Spam_knucles_Headbutt_wait_time,
+		Min = 0,
+		Max = 1,
+		Step = 0.05,
+		Compact = true,
+		Callback = function(V)
+			Spam_knucles_Headbutt_wait_time = V
 		end
 	})
 	MainTab_TabBox_Tab_2:AddDivider("Evils")
