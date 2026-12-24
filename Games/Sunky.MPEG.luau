@@ -1,4 +1,6 @@
 local Library = nil
+local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua"))()
+local ThemeManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua"))()
 local FilePath = "Obsidian/Obsidian.luau"
 if isfile(FilePath) then
 	local Lib = loadstring(readfile(FilePath))()
@@ -13,9 +15,10 @@ else
 	Library = loadstring(readfile(FilePath))()
 end
 if Library ~= nil then
+	Library:Notify("Loading hub...", 4)
 	local Window = Library:CreateWindow({
 		Title = "Zynkore Hub",
-		Footer = "version: 1.0.0 | Lib version: " .. tostring(Library:GetVersion()) .. " | Game name: Sunky.MPEG",
+		Footer = "version: 1.0.0 | Lib version: " .. tostring(Library:GetVersion()) .. " | Game name: Sunky.MPEG: The Evil",
 		NotifySide = "Right",
 		AlwaysOnTop = true
 	})
@@ -170,7 +173,7 @@ if Library ~= nil then
 					local Origin = Camera.CFrame.Position
 					local Direction
 					if UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
-						Direction = Camera.CFrame.LookVector * 50
+						Direction = Camera.CFrame.LookVector * 100
 					else
 						Direction = LocalPlayer:GetMouse().Hit.Position - Origin
 					end
@@ -497,6 +500,7 @@ if Library ~= nil then
 		Icon = "warning"
 	})
 	local MainTab_TabBox_Tab_2 = MainTab_TabBox_1:AddTab("Settings", "settings")
+	MainTab_TabBox_Tab_2:AddDivider("Tails")
 	MainTab_TabBox_Tab_2:AddSlider("Spam_tails_monitor_wait_time", {
 		Text = "Spam tails monitor wait time",
 		Default = Spam_tails_monitor_wait_time,
@@ -508,13 +512,14 @@ if Library ~= nil then
 			Spam_tails_monitor_wait_time = V
 		end
 	})
+	MainTab_TabBox_Tab_2:AddDivider("Others")
 	MainTab_TabBox_Tab_2:AddSlider("Spam_amy_slam_wait_time", {
 		Text = "Spam amy slam wait time",
 		Default = Spam_amy_slam_wait_time,
 		Min = 0,
 		Max = 1,
 		Step = 0.05,
-		Compact = true,
+		Compact = false,
 		Callback = function(V)
 			Spam_amy_slam_wait_time = V
 		end
@@ -525,7 +530,7 @@ if Library ~= nil then
 		Min = 0,
 		Max = 1,
 		Step = 0.05,
-		Compact = true,
+		Compact = false,
 		Callback = function(V)
 			Spam_knucles_Uppercut_wait_time = V
 		end
@@ -567,6 +572,16 @@ if Library ~= nil then
 		Disabled = false,
 		Visible = true
 	})
+	local UiSettingsTab = Window:AddTab("Ui Settings", "settings")
+	SaveManager:SetLibrary(Library)
+	SaveManager:SetFolder("Zynkore Hub/Sunky.MPEG The Evil")
+	SaveManager:BuildConfigSection(UiSettingsTab)
+	SaveManager:LoadAutoloadConfig()
+	ThemeManager:SetLibrary(Library)
+	
+	ThemeManager:SetFolder("Zynkore Hub/Sunky.MPEG The Evil")
+	ThemeManager:ApplyToTab(UiSettingsTab)
+	ThemeManager:LoadDefault()
 	Library:Notify("Hub loaded!", 4)
 else
 	warn("Library not found!")
