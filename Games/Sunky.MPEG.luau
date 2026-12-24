@@ -267,6 +267,34 @@ if Library ~= nil then
 			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
 		end
 	})
+	local Spam_knucles_Headbutt = false
+	MainTab_TabBox_Tab_1:AddToggle("Spam_knucles_Headbutt", {
+		Text = "Spam knucles Headbutt",
+		Default = false,
+		Callback = function(V)
+			Spam_knucles_Headbutt = V
+			while Spam_knucles_Headbutt do
+				if not Spam_knucles_Headbutt then return end
+				if Character and Character.Parent == players then
+					abilities:FireServer(
+						"knicknacksHeadbutt"
+					)
+				end
+				task.wait()
+			end
+		end,
+		Risky = false,
+		Disabled = false,
+		Visible = true
+	}):AddKeyPicker("Spam_knucles_Headbutt_keybind", {
+		Text = "Press any key",
+		Default = "E",
+		SyncToggleState = true,
+		NoUi = true,
+		ChangedCallback = function(Key)
+			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
+		end
+	})
 	MainTab_TabBox_Tab_1:AddDivider("Evil sonic")
 
 	local Spam_evil_sonic_hit_wait_time = 0
@@ -412,6 +440,29 @@ if Library ~= nil then
 		Visible = true
 	})
 	MainTab_TabBox_Tab_1:AddButton({
+		Text = "Apply tp effect to target",
+		Func = function(V)
+			if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayersToSpam1) == "table" then
+				for _, plr in ipairs(SelectedPlayersToSpam1) do
+					if typeof(plr) == "Instance" and plr.Parent == players then
+						abilities:FireServer(
+							"occasionallySunk",
+							plr
+						)
+					end
+				end
+			else
+				local Player = SelectedPlayersToSpam1
+				if typeof(Player) == "Instance" and Player.Parent == players then
+					abilities:FireServer(
+						"occasionallySunk",
+						Player
+					)
+				end
+			end
+		end
+	})
+	MainTab_TabBox_Tab_1:AddButton({
 		Text = "Delete selected target",
 		Func = function()
 			if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayersToSpam1) == "table" then
@@ -440,7 +491,8 @@ if Library ~= nil then
 					until Count > 14
 				end
 			end
-		end
+		end,
+		Icon = "warning"
 	})
 	local MainTab_TabBox_Tab_2 = MainTab_TabBox_1:AddTab("Settings", "settings")
 	MainTab_TabBox_Tab_2:AddSlider("Spam_tails_monitor_wait_time", {
