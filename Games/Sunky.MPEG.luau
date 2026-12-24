@@ -268,27 +268,27 @@ if Library ~= nil then
 			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
 		end
 	})
-	local Spam_knucles_Headbutt_wait_time = 0
-	local Spam_knucles_Headbutt = false
-	MainTab_TabBox_Tab_1:AddToggle("Spam_knucles_Headbutt", {
-		Text = "Spam knucles Headbutt",
+	local Spam_knucles_Uppercut_wait_time = 0
+	local Spam_knucles_Uppercut = false
+	MainTab_TabBox_Tab_1:AddToggle("Spam_knucles_Uppercut", {
+		Text = "Spam knucles Uppercut",
 		Default = false,
 		Callback = function(V)
-			Spam_knucles_Headbutt = V
-			while Spam_knucles_Headbutt do
-				if not Spam_knucles_Headbutt then return end
+			Spam_knucles_Uppercut = V
+			while Spam_knucles_Uppercut do
+				if not Spam_knucles_Uppercut then return end
 				if Character and Character.Parent == players then
 					abilities:FireServer(
-						"knicknacksHeadbutt"
+						"knicknacksUppercut"
 					)
 				end
-				task.wait(Spam_knucles_Headbutt_wait_time)
+				task.wait(Spam_knucles_Uppercut_wait_time)
 			end
 		end,
 		Risky = false,
 		Disabled = false,
 		Visible = true
-	}):AddKeyPicker("Spam_knucles_Headbutt_keybind", {
+	}):AddKeyPicker("Spam_knucles_Uppercut_keybind", {
 		Text = "Press any key",
 		Default = "E",
 		SyncToggleState = true,
@@ -519,15 +519,15 @@ if Library ~= nil then
 			Spam_amy_slam_wait_time = V
 		end
 	})
-	MainTab_TabBox_Tab_2:AddSlider("Spam_tails_monitor_wait_time", {
-		Text = "Spam knucles Headbutt wait time",
-		Default = Spam_knucles_Headbutt_wait_time,
+	MainTab_TabBox_Tab_2:AddSlider("Spam_knucles_Uppercut_wait_time", {
+		Text = "Spam knucles Uppercut wait time",
+		Default = Spam_knucles_Uppercut_wait_time,
 		Min = 0,
 		Max = 1,
 		Step = 0.05,
 		Compact = true,
 		Callback = function(V)
-			Spam_knucles_Headbutt_wait_time = V
+			Spam_knucles_Uppercut_wait_time = V
 		end
 	})
 	MainTab_TabBox_Tab_2:AddDivider("Evils")
