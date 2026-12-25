@@ -27,6 +27,7 @@ if Library ~= nil then
 	local Workspace = game:GetService("Workspace")
 	local Players = game:GetService("Players")
 	local ReplicatedStorage = game:GetService("ReplicatedStorage")
+	local RunService = game:GetService("RunService")
 	local UserInputService = game:GetService("UserInputService")
 
 	local CurrentCamera = Workspace.CurrentCamera
@@ -103,7 +104,7 @@ if Library ~= nil then
 			SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
 		end
 	})
-	SelectedCharacterLabel = MainTab_GroupBox_1:AddLabel("Selected character: " .. tostring(SelectedCharacter))
+	SelectedCharacterLabel = MainTab_GroupBox_1:AddLabel("Selected character: " .. tostring(SelectedCharacter), true)
 	MainTab_GroupBox_1:AddButton({
 		Text = "Set selected character", 
 		Func = function()
@@ -572,13 +573,149 @@ if Library ~= nil then
 		Disabled = false,
 		Visible = true
 	})
+	local EspTab = Window:AddTab("Esp", "eye")
+	local EspTab_GroupBox_1 = EspTab:AddGroupbox({
+		Side = "Left",
+		Name = "Esp config",
+		IconName = "boxes",
+		Visible = true,
+		Collapsed = false,
+		DisableCollapsing = false
+	})
+	EspTab_GroupBox_1:AddLabel("Not finished.", true)
+	local Esp_enabled = false
+	local Esp_enabled_Toggle = EspTab_GroupBox_1:AddToggle("EspTab_GroupBox_1_Enable_esp", {
+		Text = "Enable esp",
+		Default = false,
+		Callback = function(V)
+			Esp_enabled = V
+		end,
+		Risky = false,
+		Disabled = false,
+		DisabledToolTip = "You do not have access to the Drawing.new API.",
+		Visible = true
+	})
+	Esp_enabled_Toggle:AddKeyPicker("EspTab_GroupBox_1_Enable_esp_keybind", {
+		Text = "Press any key",
+		Default = "F",
+		SyncToggleState = true,
+		NoUi = true,
+		ChangedCallback = function(Key)
+			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
+		end
+	})
+	local Esps = {
+		Killer = true,
+		Survivor = true,
+		Box = {
+			Enabled = true,
+			Inst = {
+				Killer = {},
+				Survivor = {}
+			}
+		},
+		Lines = {
+			Enabled = true,
+			Inst = {
+				Killer = {},
+				Survivor = {}
+			}
+		},
+		Colors = {
+			Killer = {
+				Box = Color3.fromRGB(255, 0, 0),
+				Line = Color3.fromRGB(255, 255, 255)
+			},
+			Survivor = {
+				Box = Color3.fromRGB(0, 255, 0),
+				Line = Color3.fromRGB(255, 255, 255)
+			}
+		}
+	}
+	task.spawn(function()
+		function Clear(Killers, Survivors, Lines, Box)
+			if Killers and Box then
+				for plr, BoxEsp in pairs(Esps.Box.Inst.Killer) do
+					if BoxEsp ~= nil then
+						BoxEsp:Destroy()
+						Esps.Box.Inst.Killer[plr] = nil
+					end
+				end
+			end
+			if Killers and Lines then
+				for plr, LineEsp in pairs(Esps.Lines.Inst.Killer) do
+					if LineEsp ~= nil then
+						LineEsp:Destroy()
+						Esps.Lines.Inst.Killer[plr] = nil
+					end
+				end
+			end
+			if Survivors and Box then
+				for plr, BoxEsp in pairs(Esps.Box.Inst.Survivor) do
+					if BoxEsp ~= nil then
+						BoxEsp:Destroy()
+						Esps.Box.Inst.Survivor[plr] = nil
+					end
+				end
+			end
+			if Survivors and Lines then
+				for plr, LineEsp in pairs(Esps.Lines.Inst.Survivor) do
+					if LineEsp ~= nil then
+						LineEsp:Destroy()
+						Esps.Lines.Inst.Survivor[plr] = nil
+					end
+				end
+			end
+		end
+		if Drawing and Drawing.new then
+			RunService.PreRender:Connect(function()
+				if Esp_enabled then
+					if Character ~= nil then
+						for _, Player in pairs(players:GetChildren()) do
+							if Esps.Survivor then
+								if Player:GetAttribute("team") == "survivor" then
+									if Esps.Box.Enabled then
+										local Pref = "Player_"
+										local plr = Players:GetPlayerFromCharacter(Player)
+										if plr then
+											if not Esps.Box.Inst.Survivor[Pref .. plr.Name] then
+												local Draw = Drawing.new("Square")
+												Draw.Thickness = 2
+												Draw.Color = Esps.Colors.Survivor.Box
+												Esps.Box.Inst.Survivor[Pref .. plr.Name] = Draw
+											end
+											local p, w = CurrentCamera:WorldToViewportPoint(Player:GetPivot().Position)
+											local Draw = Esps.Box.Inst.Survivor[Pref .. plr.Name]
+											Draw.Position = Vector2.new(p.X, p.Y)
+											Draw.Size = Vector2.new(25, 25)
+											Draw.Visible = w
+										end
+									else
+										Clear(false, true, false, true)
+									end
+								end
+							else
+								Clear(false, true, true, true)
+							end
+						end
+					else
+						Clear(true, true, true, true)
+					end
+				else
+					Clear(true, true, true, true)
+				end
+			end)
+		else
+			Esp_enabled_Toggle:SetDisabled(true)
+		end
+	end)
 	local UiSettingsTab = Window:AddTab("Ui Settings", "settings")
 	SaveManager:SetLibrary(Library)
 	SaveManager:SetFolder("Zynkore Hub/Sunky.MPEG The Evil")
 	SaveManager:BuildConfigSection(UiSettingsTab)
 	SaveManager:LoadAutoloadConfig()
-	ThemeManager:SetLibrary(Library)
 	
+	ThemeManager:SetLibrary(Library)
 	ThemeManager:SetFolder("Zynkore Hub/Sunky.MPEG The Evil")
 	ThemeManager:ApplyToTab(UiSettingsTab)
 	ThemeManager:LoadDefault()
