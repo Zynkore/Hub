@@ -698,6 +698,14 @@ if Library ~= nil then
 								Clear(false, true, true, true)
 							end
 						end
+						for _, plr in pairs(Players:GetChildren()) do
+							if plr.Character == nil then
+								local Pref = "Player_"
+								if Esps.Box.Inst.Survivor[Pref .. plr.Name] then
+									Esps.Box.Inst.Survivor[Pref .. plr.Name]:Destroy()
+								end
+							end
+						end
 					else
 						Clear(true, true, true, true)
 					end
