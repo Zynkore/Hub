@@ -135,7 +135,7 @@ if Library ~= nil then
 		Side = "Right",
 		Name = "Abilities"
 	})
-	local MainTab_TabBox_Tab_1 = MainTab_TabBox_1:AddTab("Options", "boxes")
+	local MainTab_TabBox_Tab_1 = MainTab_TabBox_1:AddTab("Abilities", "boxes")
 	local Notifys = {
 		Spam_tails_monitor = false,
 		Spam_amy_slam = {
@@ -265,7 +265,7 @@ if Library ~= nil then
 		Visible = true
 	}):AddKeyPicker("Spam_amy_slam_keybind", {
 		Text = "Press any key",
-		Default = "G",
+		Default = "R",
 		SyncToggleState = true,
 		NoUi = true,
 		ChangedCallback = function(Key)
@@ -582,22 +582,33 @@ if Library ~= nil then
 		Collapsed = false,
 		DisableCollapsing = false
 	})
-	EspTab_GroupBox_1:AddLabel("Not finished.", true)
+	EspTab_GroupBox_1:AddLabel("Not finished.\nDrawing method not implemented.", true)
+	local Esp_method = "Highlight"
+	local Esp_method_Dropdown = EspTab_GroupBox_1:AddDropdown("EspTab_GroupBox_1_Esp_method", {
+		Text = "Esp method",
+		Values = {
+			"Highlight"
+		},
+		Default = "Highlight",
+		Multi = false,
+		Callback = function(V)
+			Esp_method = V
+		end
+	})
 	local Esp_enabled = false
 	local Esp_enabled_Toggle = EspTab_GroupBox_1:AddToggle("EspTab_GroupBox_1_Enable_esp", {
 		Text = "Enable esp",
-		Default = false,
+		Default = Esp_enabled,
 		Callback = function(V)
 			Esp_enabled = V
 		end,
 		Risky = false,
 		Disabled = false,
-		DisabledToolTip = "You do not have access to the Drawing.new API.",
 		Visible = true
 	})
 	Esp_enabled_Toggle:AddKeyPicker("EspTab_GroupBox_1_Enable_esp_keybind", {
 		Text = "Press any key",
-		Default = "F",
+		Default = "C",
 		SyncToggleState = true,
 		NoUi = true,
 		ChangedCallback = function(Key)
@@ -608,14 +619,14 @@ if Library ~= nil then
 		Killer = true,
 		Survivor = true,
 		Box = {
-			Enabled = true,
+			Enabled = false,
 			Inst = {
 				Killer = {},
 				Survivor = {}
 			}
 		},
 		Lines = {
-			Enabled = true,
+			Enabled = false,
 			Inst = {
 				Killer = {},
 				Survivor = {}
@@ -623,100 +634,162 @@ if Library ~= nil then
 		},
 		Colors = {
 			Killer = {
-				Box = Color3.fromRGB(255, 0, 0),
-				Line = Color3.fromRGB(255, 255, 255)
+				Highlight = {
+					FillColor = Color3.fromRGB(255, 0, 0),
+					OutlineColor = Color3.fromRGB(230, 0, 0),
+					FillTransparency = 0.442,
+					OutlineTransparency = 0.1,
+					Line = {
+						Color = Color3.fromRGB(230, 0, 0)
+					}
+				},
+				Drawing = {
+					Box = Color3.fromRGB(255, 0, 0),
+					Line = Color3.fromRGB(255, 255, 255)
+				}
 			},
 			Survivor = {
-				Box = Color3.fromRGB(0, 255, 0),
-				Line = Color3.fromRGB(255, 255, 255)
+				Highlight = {
+					FillColor = Color3.fromRGB(0, 255, 0),
+					OutlineColor = Color3.fromRGB(0, 230, 0),
+					FillTransparency = 0.442,
+					OutlineTransparency = 0.1,
+					Line = {
+						Color = Color3.fromRGB(0, 230, 0)
+					}
+				},
+				Drawing = {
+					Box = Color3.fromRGB(0, 255, 0),
+					Line = Color3.fromRGB(255, 255, 255)
+				}
 			}
 		}
 	}
 	task.spawn(function()
-		function Clear(Killers, Survivors, Lines, Box)
-			if Killers and Box then
-				for plr, BoxEsp in pairs(Esps.Box.Inst.Killer) do
-					if BoxEsp ~= nil then
-						BoxEsp:Destroy()
-						Esps.Box.Inst.Killer[plr] = nil
-					end
-				end
-			end
-			if Killers and Lines then
-				for plr, LineEsp in pairs(Esps.Lines.Inst.Killer) do
-					if LineEsp ~= nil then
-						LineEsp:Destroy()
-						Esps.Lines.Inst.Killer[plr] = nil
-					end
-				end
-			end
-			if Survivors and Box then
-				for plr, BoxEsp in pairs(Esps.Box.Inst.Survivor) do
-					if BoxEsp ~= nil then
-						BoxEsp:Destroy()
-						Esps.Box.Inst.Survivor[plr] = nil
-					end
-				end
-			end
-			if Survivors and Lines then
-				for plr, LineEsp in pairs(Esps.Lines.Inst.Survivor) do
-					if LineEsp ~= nil then
-						LineEsp:Destroy()
-						Esps.Lines.Inst.Survivor[plr] = nil
-					end
-				end
-			end
-		end
-		if Drawing and Drawing.new then
-			RunService.PreRender:Connect(function()
-				if Esp_enabled then
-					if Character ~= nil then
-						for _, Player in pairs(players:GetChildren()) do
-							if Esps.Survivor then
-								if Player:GetAttribute("team") == "survivor" then
-									if Esps.Box.Enabled then
-										local Pref = "Player_"
-										local plr = Players:GetPlayerFromCharacter(Player)
-										if plr then
-											if not Esps.Box.Inst.Survivor[Pref .. plr.Name] then
-												local Draw = Drawing.new("Square")
-												Draw.Thickness = 2
-												Draw.Color = Esps.Colors.Survivor.Box
-												Esps.Box.Inst.Survivor[Pref .. plr.Name] = Draw
-											end
-											local p, w = CurrentCamera:WorldToViewportPoint(Player:GetPivot().Position)
-											local Draw = Esps.Box.Inst.Survivor[Pref .. plr.Name]
-											Draw.Position = Vector2.new(p.X, p.Y)
-											Draw.Size = Vector2.new(25, 25)
-											Draw.Visible = w
-										end
+		local DrawingAv = (Drawing and Drawing.new or false)
+		RunService.PreRender:Connect(function()
+			if Esp_enabled then
+				if Esp_method == "Highlight" then
+					if Esps.Killer == true then
+						for _, player in pairs(players:GetChildren()) do
+							if player ~= nil then
+								if player:GetAttribute("team") == "killer" then
+									if not player:FindFirstChild("Esp_killer") then
+										local hl = Instance.new("Highlight")
+										hl.Name = "Esp_killer"
+										hl.FillColor = Esps.Colors.Killer.Highlight.FillColor or Color3.fromRGB(0, 255, 0)
+										hl.OutlineColor = Esps.Colors.Killer.Highlight.OutlineColor or Color3.fromRGB(0, 230, 0)
+										hl.FillTransparency = Esps.Colors.Killer.Highlight.FillTransparency or 0.442
+										hl.OutlineTransparency = Esps.Colors.Killer.Highlight.OutlineTransparency or 0.1
+										hl.Parent = player
 									else
-										Clear(false, true, false, true)
+										local hl = player.Esp_killer
+										hl.Name = "Esp_killer"
+										hl.FillColor = Esps.Colors.Killer.Highlight.FillColor or Color3.fromRGB(0, 255, 0)
+										hl.OutlineColor = Esps.Colors.Killer.Highlight.OutlineColor or Color3.fromRGB(0, 230, 0)
+										hl.FillTransparency = Esps.Colors.Killer.Highlight.FillTransparency or 0.442
+										hl.OutlineTransparency = Esps.Colors.Killer.Highlight.OutlineTransparency or 0.1
 									end
-								end
-							else
-								Clear(false, true, true, true)
-							end
-						end
-						for _, plr in pairs(Players:GetChildren()) do
-							if plr.Character == nil then
-								local Pref = "Player_"
-								if Esps.Box.Inst.Survivor[Pref .. plr.Name] then
-									Esps.Box.Inst.Survivor[Pref .. plr.Name]:Destroy()
 								end
 							end
 						end
 					else
-						Clear(true, true, true, true)
+						for _, player in pairs(players:GetChildren()) do
+							if player ~= nil then
+								if player:GetAttribute("team") == "killer" then
+									if player:FindFirstChild("Esp_killer") then
+										player.Esp_killer:Destroy()
+									end
+								end
+							end
+						end
 					end
-				else
-					Clear(true, true, true, true)
+					if Esps.Survivor == true then
+						for _, player in pairs(players:GetChildren()) do
+							if player ~= nil then
+								if player:GetAttribute("team") == "survivor" then
+									if not player:FindFirstChild("Esp_survivor") then
+										local hl = Instance.new("Highlight")
+										hl.Name = "Esp_survivor"
+										hl.FillColor = Esps.Colors.Survivor.Highlight.FillColor or Color3.fromRGB(0, 255, 0)
+										hl.OutlineColor = Esps.Colors.Survivor.Highlight.OutlineColor or Color3.fromRGB(0, 230, 0)
+										hl.FillTransparency = Esps.Colors.Survivor.Highlight.FillTransparency or 0.442
+										hl.OutlineTransparency = Esps.Colors.Survivor.Highlight.OutlineTransparency or 0.1
+										hl.Parent = player
+									else
+										local hl = player.Esp_survivor
+										hl.Name = "Esp_survivor"
+										hl.FillColor = Esps.Colors.Survivor.Highlight.FillColor or Color3.fromRGB(0, 255, 0)
+										hl.OutlineColor = Esps.Colors.Survivor.Highlight.OutlineColor or Color3.fromRGB(0, 230, 0)
+										hl.FillTransparency = Esps.Colors.Survivor.Highlight.FillTransparency or 0.442
+										hl.OutlineTransparency = Esps.Colors.Survivor.Highlight.OutlineTransparency or 0.1
+									end
+								end
+							end
+						end
+					else
+						for _, player in pairs(players:GetChildren()) do
+							if player ~= nil then
+								if player:GetAttribute("team") == "survivor" then
+									if player:FindFirstChild("Esp_survivor") then
+										player.Esp_survivor:Destroy()
+									end
+								end
+							end
+						end
+					end
+				elseif Esp_method == "Drawing" then
+					
 				end
-			end)
-		else
-			Esp_enabled_Toggle:SetDisabled(true)
+			else
+				for _, player in pairs(players:GetChildren()) do
+					if player ~= nil then
+						if player:GetAttribute("team") == "killer" then
+							if player:FindFirstChild("Esp_killer") then
+								player.Esp_killer:Destroy()
+							end
+						end
+					end
+				end
+				for _, player in pairs(players:GetChildren()) do
+					if player ~= nil then
+						if player:GetAttribute("team") == "survivor" then
+							if player:FindFirstChild("Esp_survivor") then
+								player.Esp_survivor:Destroy()
+							end
+						end
+					end
+				end
+			end
+		end)
+		if DrawingAv then
+			Esp_method_Dropdown:SetValues({
+				"Highlight",
+				"Drawing"
+			})
 		end
 	end)
+	EspTab_GroupBox_1:AddDivider()
+	EspTab_GroupBox_1:AddToggle("EspTab_GroupBox_1_Esp_killer", {
+		Text = "Esp killer",
+		Default = Esps.Killer,
+		Callback = function(V)
+			Esps.Killer = V
+		end,
+		Risky = false,
+		Disabled = false,
+		Visible = true
+	})
+	EspTab_GroupBox_1:AddToggle("EspTab_GroupBox_1_Esp_survivor", {
+		Text = "Esp survivor",
+		Default = Esps.Survivor,
+		Callback = function(V)
+			Esps.Survivor = V
+		end,
+		Risky = false,
+		Disabled = false,
+		Visible = true
+	})
 	local UiSettingsTab = Window:AddTab("Ui Settings", "settings")
 	SaveManager:SetLibrary(Library)
 	SaveManager:SetFolder("Zynkore Hub/Sunky.MPEG The Evil")
