@@ -326,8 +326,25 @@ if Library ~= nil then
 			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
 		end
 	})
+	local Spam_shadow_bring = false
+	MainTab_TabBox_Tab_1:AddToggle("Spam_shadow_bring", {
+		Text = "Spam shadow bring",
+		Default = Spam_shadow_bring,
+		Callback = function(V)
+			Spam_shadow_bring = V
+			while Spam_shadow_bring do
+				if not Spam_shadow_bring then return end
+				if Character ~= nil and Character.Parent == players then
+					abilities:FireServer("doomsday")
+				end
+				task.wait()
+			end
+		end,
+		Risky = false,
+		Disabled = false,
+		Visible = true
+	})
 	MainTab_TabBox_Tab_1:AddDivider("Evil sonic")
-
 	local Spam_evil_sonic_hit_wait_time = 0
 	local Spam_evil_sonic_hit = false
 	MainTab_TabBox_Tab_1:AddToggle("Spam_evil_sonic_hit", {
@@ -925,11 +942,6 @@ if Library ~= nil then
 			"Highlight"
 		}
 	})
-	--[[
-	local Event = game:GetService("ReplicatedStorage"):FindFirstChild("remotes"):FindFirstChild("abilities")
-	Event:FireServer(
-		"doomsday"
-	)]]
 	local UiSettingsTab = Window:AddTab("Ui Settings", "settings")
 	SaveManager:SetLibrary(Library)
 	SaveManager:SetFolder("Zynkore Hub/Sunky.MPEG The Evil")
