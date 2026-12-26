@@ -55,9 +55,21 @@ if Library ~= nil then
 		Collapsed = false,
 		DisableCollapsing = false
 	})
-	MainTab_GroupBox_1:AddLabel("Select an character", true)
 	local SelectedCharacterLabel
 	local SelectedCharacter = "tlels"
+	MainTab_GroupBox_1:AddInput("MainTab_GroupBox_1_Custom_character", {
+		Text = "Custom character (Enter name)",
+		Numeric = false,
+		Finished = true,
+		ClearTextOnFocus = false,
+		PlaceHolder = "superSunky only in specific mode",
+		AllowEmpty = false,
+		EmptyReset = "superSunky",
+		Callback = function(V)
+			SelectedCharacter = V
+			SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
+		end
+	})
 	MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter", {
 		Text = "Characters",
 		Values = {
