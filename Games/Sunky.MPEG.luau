@@ -337,7 +337,7 @@ if Library ~= nil then
 				if Character ~= nil and Character.Parent == players then
 					abilities:FireServer("doomsday")
 				end
-				task.wait()
+				task.wait(0.5)
 			end
 		end,
 		Risky = false,
