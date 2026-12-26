@@ -326,6 +326,7 @@ if Library ~= nil then
 			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
 		end
 	})
+	local Spam_shadow_bring_time = 0.5
 	local Spam_shadow_bring = false
 	MainTab_TabBox_Tab_1:AddToggle("Spam_shadow_bring", {
 		Text = "Spam shadow bring",
@@ -337,7 +338,7 @@ if Library ~= nil then
 				if Character ~= nil and Character.Parent == players then
 					abilities:FireServer("doomsday")
 				end
-				task.wait(0.5)
+				task.wait(Spam_shadow_bring_time)
 			end
 		end,
 		Risky = false,
@@ -547,8 +548,7 @@ if Library ~= nil then
 					until Count > 14
 				end
 			end
-		end,
-		Icon = "warning"
+		end
 	})
 	local MainTab_TabBox_Tab_2 = MainTab_TabBox_1:AddTab("Settings", "settings")
 	MainTab_TabBox_Tab_2:AddDivider("Tails")
@@ -565,18 +565,18 @@ if Library ~= nil then
 	})
 	MainTab_TabBox_Tab_2:AddDivider("Others")
 	MainTab_TabBox_Tab_2:AddSlider("Spam_amy_slam_wait_time", {
-		Text = "Spam amy slam wait time",
+		Text = "Spam amy slam time",
 		Default = Spam_amy_slam_wait_time,
 		Min = 0,
 		Max = 1,
 		Step = 0.05,
-		Compact = false,
+		Compact = true,
 		Callback = function(V)
 			Spam_amy_slam_wait_time = V
 		end
 	})
 	MainTab_TabBox_Tab_2:AddSlider("Spam_knucles_Uppercut_wait_time", {
-		Text = "Spam knucles Uppercut wait time",
+		Text = "Spam knucles Uppercut time",
 		Default = Spam_knucles_Uppercut_wait_time,
 		Min = 0,
 		Max = 1,
@@ -584,6 +584,17 @@ if Library ~= nil then
 		Compact = false,
 		Callback = function(V)
 			Spam_knucles_Uppercut_wait_time = V
+		end
+	})
+	MainTab_TabBox_Tab_2:AddSlider("Spam_shadow_bring_time", {
+		Text = "Spam shadow bring time",
+		Default = Spam_shadow_bring_time,
+		Min = 0,
+		Max = 1,
+		Step = 0.05,
+		Compact = true,
+		Callback = function(V)
+			Spam_shadow_bring_time = V
 		end
 	})
 	MainTab_TabBox_Tab_2:AddDivider("Evils")
