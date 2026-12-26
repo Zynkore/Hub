@@ -117,7 +117,7 @@ if Library ~= nil then
 			elseif V == "funX" then
 				SelectedCharacter = "funX"
 			elseif V == "Evil tails" then
-				SelectedCharacter = "evilTlels"
+				SelectedCharacter = "EVILtlels"
 			else
 				SelectedCharacter = "tlels"
 			end
@@ -343,6 +343,14 @@ if Library ~= nil then
 		Risky = false,
 		Disabled = false,
 		Visible = true
+	}):AddKeyPicker("Spam_shadow_bring_keybind", {
+		Text = "Press any key",
+		Default = "C",
+		SyncToggleState = true,
+		NoUi = true,
+		ChangedCallback = function(Key)
+			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
+		end
 	})
 	MainTab_TabBox_Tab_1:AddDivider("Evil sonic")
 	local Spam_evil_sonic_hit_wait_time = 0
