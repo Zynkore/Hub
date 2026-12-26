@@ -1,6 +1,7 @@
 local Library = nil
 local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua"))()
 local ThemeManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua"))()
+local DrawModule = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/Drawing.luau"))()
 local FilePath = "Obsidian/Obsidian.luau"
 if isfile(FilePath) then
 	local Lib = loadstring(readfile(FilePath))()
@@ -23,6 +24,7 @@ if Library ~= nil then
 		AlwaysOnTop = true
 	})
 	local Toggles = Library.Toggles
+	local Dropdowns = Library.Options
 
 	local Workspace = game:GetService("Workspace")
 	local Players = game:GetService("Players")
@@ -67,6 +69,7 @@ if Library ~= nil then
 			"Crem",
 			"Silly",
 			"Sonic",
+			"Shadow",
 			Library:DropdownDivider("Evils"),
 			"Evil sonic",
 			"Evil tails",
@@ -90,6 +93,8 @@ if Library ~= nil then
 				SelectedCharacter = "silly"
 			elseif V == "Sonic" then
 				SelectedCharacter = "sunky"
+			elseif V == "Shadow" then
+				SelectedCharacter = "shidow"
 			elseif V == "Evil sonic" then
 				SelectedCharacter = "sunky.mpeg"
 			elseif V == "Evil tails" then
@@ -131,6 +136,9 @@ if Library ~= nil then
 			end
 		end
 	})
+	if LocalPlayer.Name == "ufurueueu_0" then
+		Library:Notify("Hello, " .. LocalPlayer.DisplayName .. " (" .. LocalPlayer.Name .. ")\nI'am basho879", 8)
+	end
 	local MainTab_TabBox_1 = MainTab:AddTabbox({
 		Side = "Right",
 		Name = "Abilities"
@@ -573,10 +581,11 @@ if Library ~= nil then
 		Disabled = false,
 		Visible = true
 	})
+	local DrawingAv = (Drawing and Drawing.new or false)
 	local EspTab = Window:AddTab("Esp", "eye")
 	local EspTab_GroupBox_1 = EspTab:AddGroupbox({
 		Side = "Left",
-		Name = "Esp config",
+		Name = "General",
 		IconName = "boxes",
 		Visible = true,
 		Collapsed = false,
@@ -586,9 +595,12 @@ if Library ~= nil then
 	local Esp_method = "Highlight"
 	local Esp_method_Dropdown = EspTab_GroupBox_1:AddDropdown("EspTab_GroupBox_1_Esp_method", {
 		Text = "Esp method",
-		Values = {
+		Values = (DrawingAv and {
+			"Highlight",
+			"Drawing"
+		} or {
 			"Highlight"
-		},
+		}),
 		Default = "Highlight",
 		Multi = false,
 		Callback = function(V)
@@ -626,7 +638,6 @@ if Library ~= nil then
 			}
 		},
 		Lines = {
-			Enabled = false,
 			Inst = {
 				Killer = {},
 				Survivor = {}
@@ -640,12 +651,18 @@ if Library ~= nil then
 					FillTransparency = 0.442,
 					OutlineTransparency = 0.1,
 					Line = {
+						Enabled = true,
+						Position = "Bottom",
 						Color = Color3.fromRGB(230, 0, 0)
 					}
 				},
 				Drawing = {
 					Box = Color3.fromRGB(255, 0, 0),
-					Line = Color3.fromRGB(255, 255, 255)
+					Line = {
+						Enabled = false,
+						Position = "Bottom",
+						Color = Color3.fromRGB(255, 255, 255)
+					}
 				}
 			},
 			Survivor = {
@@ -655,18 +672,23 @@ if Library ~= nil then
 					FillTransparency = 0.442,
 					OutlineTransparency = 0.1,
 					Line = {
+						Enabled = true,
+						Position = "Bottom",
 						Color = Color3.fromRGB(0, 230, 0)
 					}
 				},
 				Drawing = {
 					Box = Color3.fromRGB(0, 255, 0),
-					Line = Color3.fromRGB(255, 255, 255)
+					Line = {
+						Enabled = false,
+						Position = "Bottom",
+						Color = Color3.fromRGB(255, 255, 255)
+					}
 				}
 			}
 		}
 	}
 	task.spawn(function()
-		local DrawingAv = (Drawing and Drawing.new or false)
 		RunService.PreRender:Connect(function()
 			if Esp_enabled then
 				if Esp_method == "Highlight" then
@@ -677,18 +699,17 @@ if Library ~= nil then
 									if not player:FindFirstChild("Esp_killer") then
 										local hl = Instance.new("Highlight")
 										hl.Name = "Esp_killer"
-										hl.FillColor = Esps.Colors.Killer.Highlight.FillColor or Color3.fromRGB(0, 255, 0)
-										hl.OutlineColor = Esps.Colors.Killer.Highlight.OutlineColor or Color3.fromRGB(0, 230, 0)
-										hl.FillTransparency = Esps.Colors.Killer.Highlight.FillTransparency or 0.442
-										hl.OutlineTransparency = Esps.Colors.Killer.Highlight.OutlineTransparency or 0.1
+										hl.FillColor = Esps.Colors.Killer.Highlight.FillColor
+										hl.OutlineColor = Esps.Colors.Killer.Highlight.OutlineColor
+										hl.FillTransparency = Esps.Colors.Killer.Highlight.FillTransparency
+										hl.OutlineTransparency = Esps.Colors.Killer.Highlight.OutlineTransparency
 										hl.Parent = player
 									else
 										local hl = player.Esp_killer
-										hl.Name = "Esp_killer"
-										hl.FillColor = Esps.Colors.Killer.Highlight.FillColor or Color3.fromRGB(0, 255, 0)
-										hl.OutlineColor = Esps.Colors.Killer.Highlight.OutlineColor or Color3.fromRGB(0, 230, 0)
-										hl.FillTransparency = Esps.Colors.Killer.Highlight.FillTransparency or 0.442
-										hl.OutlineTransparency = Esps.Colors.Killer.Highlight.OutlineTransparency or 0.1
+										hl.FillColor = Esps.Colors.Killer.Highlight.FillColor
+										hl.OutlineColor = Esps.Colors.Killer.Highlight.OutlineColor
+										hl.FillTransparency = Esps.Colors.Killer.Highlight.FillTransparency
+										hl.OutlineTransparency = Esps.Colors.Killer.Highlight.OutlineTransparency
 									end
 								end
 							end
@@ -711,18 +732,17 @@ if Library ~= nil then
 									if not player:FindFirstChild("Esp_survivor") then
 										local hl = Instance.new("Highlight")
 										hl.Name = "Esp_survivor"
-										hl.FillColor = Esps.Colors.Survivor.Highlight.FillColor or Color3.fromRGB(0, 255, 0)
-										hl.OutlineColor = Esps.Colors.Survivor.Highlight.OutlineColor or Color3.fromRGB(0, 230, 0)
-										hl.FillTransparency = Esps.Colors.Survivor.Highlight.FillTransparency or 0.442
-										hl.OutlineTransparency = Esps.Colors.Survivor.Highlight.OutlineTransparency or 0.1
+										hl.FillColor = Esps.Colors.Survivor.Highlight.FillColor
+										hl.OutlineColor = Esps.Colors.Survivor.Highlight.OutlineColor
+										hl.FillTransparency = Esps.Colors.Survivor.Highlight.FillTransparency
+										hl.OutlineTransparency = Esps.Colors.Survivor.Highlight.OutlineTransparency
 										hl.Parent = player
 									else
 										local hl = player.Esp_survivor
-										hl.Name = "Esp_survivor"
-										hl.FillColor = Esps.Colors.Survivor.Highlight.FillColor or Color3.fromRGB(0, 255, 0)
-										hl.OutlineColor = Esps.Colors.Survivor.Highlight.OutlineColor or Color3.fromRGB(0, 230, 0)
-										hl.FillTransparency = Esps.Colors.Survivor.Highlight.FillTransparency or 0.442
-										hl.OutlineTransparency = Esps.Colors.Survivor.Highlight.OutlineTransparency or 0.1
+										hl.FillColor = Esps.Colors.Survivor.Highlight.FillColor
+										hl.OutlineColor = Esps.Colors.Survivor.Highlight.OutlineColor
+										hl.FillTransparency = Esps.Colors.Survivor.Highlight.FillTransparency
+										hl.OutlineTransparency = Esps.Colors.Survivor.Highlight.OutlineTransparency
 									end
 								end
 							end
@@ -738,8 +758,124 @@ if Library ~= nil then
 							end
 						end
 					end
+					for name, line in pairs(Esps.Lines.Inst.Killer) do
+						local plr = Players:FindFirstChild(name)
+						local char = plr and plr.Character
+						local hum = char and char:FindFirstChildOfClass("Humanoid")
+						if not char or not hum or hum.Health <= 0 or not char:FindFirstChild("HumanoidRootPart") then
+							line:Destroy()
+							Esps.Lines.Inst.Killer[name] = nil
+						end
+					end
+					if Esps.Colors.Killer.Highlight.Line.Enabled == true then
+						for _, player in pairs(players:GetChildren()) do
+							if player then
+								if player:GetAttribute("team") == "killer" then
+									local plr = Players:GetPlayerFromCharacter(player)
+									if plr then
+										local root = player:FindFirstChild("HumanoidRootPart")
+										local hum = player:FindFirstChildOfClass("Humanoid")
+										if root and hum and hum.Health > 0 then
+											local Position, OnScreen = CurrentCamera:WorldToViewportPoint(root.Position)
+											local YPos = CurrentCamera.ViewportSize.Y / 1.1
+											if Esps.Colors.Killer.Highlight.Line.Position == "Top" then
+												YPos = 1
+											elseif Esps.Colors.Killer.Highlight.Line.Position == "Center" then
+												YPos = CurrentCamera.ViewportSize.Y / 2
+											elseif Esps.Colors.Killer.Highlight.Line.Position == "Bottom" then
+												YPos = CurrentCamera.ViewportSize.Y / 1.1
+											end
+											if not Esps.Lines.Inst.Killer[plr.Name] then
+												local Line = DrawModule.new("Line")
+												Line.From = Vector2.new(CurrentCamera.ViewportSize.X / 2, YPos)
+												Line.To = Vector2.new(Position.X, Position.Y)
+												Line.Visible = OnScreen
+												Line.Color = Esps.Colors.Killer.Highlight.Line.Color
+												Esps.Lines.Inst.Killer[plr.Name] = Line
+											else
+												local Line = Esps.Lines.Inst.Killer[plr.Name]
+												Line.From = Vector2.new(CurrentCamera.ViewportSize.X / 2, YPos)
+												Line.To = Vector2.new(Position.X, Position.Y)
+												Line.Visible = OnScreen
+												Line.Color = Esps.Colors.Killer.Highlight.Line.Color
+											end
+										else
+											if player:FindFirstChild("Esp_killer") then
+												player.Esp_killer:Destroy()
+											end
+											if Esps.Lines.Inst.Killer[plr.Name] then
+												Esps.Lines.Inst.Killer[plr.Name]:Destroy()
+												Esps.Lines.Inst.Killer[plr.Name] = nil
+											end
+										end
+									end
+								end
+							end
+						end
+					else
+						for name, line in pairs(Esps.Lines.Inst.Killer) do
+							line:Destroy()
+							Esps.Lines.Inst.Killer[name] = nil
+						end
+					end
+					for name, line in pairs(Esps.Lines.Inst.Survivor) do
+						local plr = Players:FindFirstChild(name)
+						local char = plr and plr.Character
+						local hum = char and char:FindFirstChildOfClass("Humanoid")
+						if not char or not hum or hum.Health <= 0 or not char:FindFirstChild("HumanoidRootPart") then
+							line:Destroy()
+							Esps.Lines.Inst.Survivor[name] = nil
+						end
+					end
+					if Esps.Colors.Survivor.Highlight.Line.Enabled == true then
+						for _, player in pairs(players:GetChildren()) do
+							if player then
+								if player:GetAttribute("team") == "survivor" then
+									local plr = Players:GetPlayerFromCharacter(player)
+									if plr ~= nil then
+										local root = player:FindFirstChild("HumanoidRootPart")
+										local hum = player:FindFirstChildOfClass("Humanoid")
+										if root and hum and hum.Health > 0 then
+											local Position, OnScreen = CurrentCamera:WorldToViewportPoint(root.Position)
+											local YPos = CurrentCamera.ViewportSize.Y / 1.1
+											if Esps.Colors.Survivor.Highlight.Line.Position == "Top" then
+												YPos = 1
+											elseif Esps.Colors.Survivor.Highlight.Line.Position == "Center" then
+												YPos = CurrentCamera.ViewportSize.Y / 2
+											elseif Esps.Colors.Survivor.Highlight.Line.Position == "Bottom" then
+												YPos = CurrentCamera.ViewportSize.Y / 1.1
+											end
+											if not Esps.Lines.Inst.Survivor[plr.Name] then
+												local Line = Drawing.new("Line")
+												Line.From = Vector2.new(CurrentCamera.ViewportSize.X / 2, YPos)
+												Line.To = Vector2.new(Position.X, Position.Y)
+												Line.Visible = OnScreen
+												Line.Color = Esps.Colors.Survivor.Highlight.Line.Color
+												Esps.Lines.Inst.Survivor[plr.Name] = Line
+											else
+												local Line = Esps.Lines.Inst.Survivor[plr.Name]
+												Line.From = Vector2.new(CurrentCamera.ViewportSize.X / 2, YPos)
+												Line.To = Vector2.new(Position.X, Position.Y)
+												Line.Visible = OnScreen
+												Line.Color = Esps.Colors.Survivor.Highlight.Line.Color
+											end
+										else
+											if Esps.Lines.Inst.Survivor[plr.Name] then
+												Esps.Lines.Inst.Survivor[plr.Name]:Destroy()
+												Esps.Lines.Inst.Survivor[plr.Name] = nil
+											end
+										end
+									end
+								end
+							end
+						end
+					else
+						for name, line in pairs(Esps.Lines.Inst.Survivor) do
+							line:Destroy()
+							Esps.Lines.Inst.Survivor[name] = nil
+						end
+					end
 				elseif Esp_method == "Drawing" then
-					
 				end
 			else
 				for _, player in pairs(players:GetChildren()) do
@@ -760,14 +896,20 @@ if Library ~= nil then
 						end
 					end
 				end
+				for name, line in pairs(Esps.Lines.Inst.Killer) do
+					if line then
+						line:Destroy()
+					end
+					Esps.Lines.Inst.Killer[name] = nil
+				end
+				for name, line in pairs(Esps.Lines.Inst.Survivor) do
+					if line then
+						line:Destroy()
+					end
+					Esps.Lines.Inst.Survivor[name] = nil
+				end
 			end
 		end)
-		if DrawingAv then
-			Esp_method_Dropdown:SetValues({
-				"Highlight",
-				"Drawing"
-			})
-		end
 	end)
 	EspTab_GroupBox_1:AddDivider()
 	EspTab_GroupBox_1:AddToggle("EspTab_GroupBox_1_Esp_killer", {
@@ -790,6 +932,58 @@ if Library ~= nil then
 		Disabled = false,
 		Visible = true
 	})
+	local EspTab_TabBox_1 = EspTab:AddTabbox({
+		Side = "Right",
+		Name = "tabbox_1",
+		PopOut = false
+	})
+	local EspTab_TabBox_1_Tab_1 = EspTab_TabBox_1:AddTab("Color", "palette")
+	local EspTab_TabBox_1_Tab_1_DependencyBox = EspTab_TabBox_1_Tab_1:AddDependencyBox()
+	local EspTab_TabBox_1_Tab_1_Toggle_Killer = EspTab_TabBox_1_Tab_1_DependencyBox:AddToggle("EspTab_TabBox_1_Tab_1_Enable_Line_Killer", {
+		Text = "Enable line (Killer)",
+		Default = Esps.Colors.Killer.Highlight.Line.Enabled,
+		Callback = function(V)
+			Esps.Colors.Killer.Highlight.Line.Enabled = V
+		end,
+		Risky = false,
+		Disabled = false,
+		Visible = true
+	})
+	EspTab_TabBox_1_Tab_1_Toggle_Killer:AddColorPicker("EspTab_TabBox_1_Tab_1_Killer_color", {
+		Default = Esps.Colors.Killer.Highlight.Line.Color,
+		Text = "Line Color",
+		Callback = function(V)
+			Esps.Colors.Killer.Highlight.Line.Color = V
+		end
+	})
+	local EspTab_TabBox_1_Tab_1_Toggle_Survivor = EspTab_TabBox_1_Tab_1_DependencyBox:AddToggle("EspTab_TabBox_1_Tab_1_Enable_Line_Survivor", {
+		Text = "Enable line (Survivor)",
+		Default = Esps.Colors.Survivor.Highlight.Line.Enabled,
+		Callback = function(V)
+			Esps.Colors.Survivor.Highlight.Line.Enabled = V
+		end,
+		Risky = false,
+		Disabled = false,
+		Visible = true
+	})
+	EspTab_TabBox_1_Tab_1_Toggle_Survivor:AddColorPicker("EspTab_TabBox_1_Tab_1_Survivor_color", {
+		Default = Esps.Colors.Survivor.Highlight.Line.Color,
+		Text = "Line color",
+		Callback = function(V)
+			Esps.Colors.Survivor.Highlight.Line.Color = V
+		end
+	})
+	EspTab_TabBox_1_Tab_1_DependencyBox:SetupDependencies({
+		{
+			Dropdowns.EspTab_GroupBox_1_Esp_method,
+			"Highlight"
+		}
+	})
+	--[[
+	local Event = game:GetService("ReplicatedStorage"):FindFirstChild("remotes"):FindFirstChild("abilities")
+	Event:FireServer(
+		"doomsday"
+	)]]
 	local UiSettingsTab = Window:AddTab("Ui Settings", "settings")
 	SaveManager:SetLibrary(Library)
 	SaveManager:SetFolder("Zynkore Hub/Sunky.MPEG The Evil")
