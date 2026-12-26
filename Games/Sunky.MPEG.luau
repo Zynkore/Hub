@@ -632,7 +632,7 @@ if Library ~= nil then
 	})
 	Esp_enabled_Toggle:AddKeyPicker("EspTab_GroupBox_1_Enable_esp_keybind", {
 		Text = "Press any key",
-		Default = "C",
+		Default = "B",
 		SyncToggleState = true,
 		NoUi = true,
 		ChangedCallback = function(Key)
