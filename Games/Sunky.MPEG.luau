@@ -1,7 +1,6 @@
 local Library = nil
 local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua"))()
 local ThemeManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua"))()
-local DrawModule = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/Drawing.luau"))()
 local FilePath = "Obsidian/Obsidian.luau"
 if isfile(FilePath) then
 	local Lib = loadstring(readfile(FilePath))()
@@ -553,9 +552,9 @@ if Library ~= nil then
 	local MainTab_TabBox_Tab_2 = MainTab_TabBox_1:AddTab("Settings", "settings")
 	MainTab_TabBox_Tab_2:AddDivider("Tails")
 	MainTab_TabBox_Tab_2:AddSlider("Spam_tails_monitor_wait_time", {
-		Text = "Spam tails monitor wait time",
+		Text = "Spam tails monitor time",
 		Default = Spam_tails_monitor_wait_time,
-		Min = 0.05,
+		Min = 0,
 		Max = 1,
 		Step = 0.05,
 		Compact = false,
