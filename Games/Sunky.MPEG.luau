@@ -48,7 +48,7 @@ if Library ~= nil then
 	local MainTab = Window:AddTab("Main", "house")
 	local MainTab_GroupBox_1 = MainTab:AddGroupbox({
 		Side = "Left",
-		Name = "Characters (Selection screen)",
+		Name = "Characters",
 		IconName = "boxes",
 		Visible = true,
 		Collapsed = false,
@@ -152,6 +152,7 @@ if Library ~= nil then
 			end
 		end
 	})
+	MainTab_GroupBox_1:AddLabel("Only in Selection screen!", true)
 	if LocalPlayer.Name == "ufurueueu_0" then
 		Library:Notify("Hello, " .. LocalPlayer.DisplayName .. " (" .. LocalPlayer.Name .. ")\nI'am basho879", 8)
 	end
