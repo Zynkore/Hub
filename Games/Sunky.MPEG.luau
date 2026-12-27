@@ -767,13 +767,13 @@ if Library ~= nil then
 							if Esps.Colors.Killer.Highlight.Line.Enabled and Root then
 								ValidKiller[player] = true
 								local Position, OnScreen = CurrentCamera:WorldToViewportPoint(Root.Position)
-								local YPos = CurrentCamera.ViewportSize.Y / 1.1
+								local YPos = CurrentCamera.ViewportSize.Y
 								if Esps.Colors.LinePosition == "Top" then
 									YPos = 1
 								elseif Esps.Colors.LinePosition == "Center" then
 									YPos = CurrentCamera.ViewportSize.Y / 2
 								elseif Esps.Colors.LinePosition == "Bottom" then
-									YPos = CurrentCamera.ViewportSize.Y / 1.1
+									YPos = CurrentCamera.ViewportSize.Y
 								end
 								if not Esps.Lines.Inst.Killer[player] then
 									Esps.Lines.Inst.Killer[player] = Drawing.new("Line")
@@ -802,13 +802,13 @@ if Library ~= nil then
 							if Esps.Colors.Survivor.Highlight.Line.Enabled and Root then
 								ValidSurvivor[player] = true
 								local Position, OnScreen = CurrentCamera:WorldToViewportPoint(Root.Position)
-								local YPos = CurrentCamera.ViewportSize.Y / 1.1
+								local YPos = CurrentCamera.ViewportSize.Y
 								if Esps.Colors.LinePosition == "Top" then
 									YPos = 1
 								elseif Esps.Colors.LinePosition == "Center" then
 									YPos = CurrentCamera.ViewportSize.Y / 2
 								elseif Esps.Colors.LinePosition == "Bottom" then
-									YPos = CurrentCamera.ViewportSize.Y / 1.1
+									YPos = CurrentCamera.ViewportSize.Y
 								end
 								if not Esps.Lines.Inst.Survivor[player] then
 									Esps.Lines.Inst.Survivor[player] = Drawing.new("Line")
