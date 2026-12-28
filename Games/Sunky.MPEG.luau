@@ -69,6 +69,7 @@ if Library ~= nil then
 			SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
 		end
 	})
+	--[[
 	MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter", {
 		Text = "Characters",
 		Values = {
@@ -152,7 +153,8 @@ if Library ~= nil then
 			end
 		end
 	})
-	MainTab_GroupBox_1:AddLabel("Only in Selection screen!", true)
+	MainTab_GroupBox_1:AddLabel("Only in Selection screen!", true)]]
+	MainTab_GroupBox_1:AddLabel("Disabled.", true)
 	if LocalPlayer.Name == "ufurueueu_0" then
 		Library:Notify("Hello, " .. LocalPlayer.DisplayName .. " (" .. LocalPlayer.Name .. ")\nI'am basho879", 8)
 	end
