@@ -69,7 +69,6 @@ if Library ~= nil then
 			SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
 		end
 	})
-	--[[
 	MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter", {
 		Text = "Characters",
 		Values = {
@@ -81,13 +80,11 @@ if Library ~= nil then
 			"Crem",
 			"Silly",
 			"Sonic",
-			"Shadow",
 			Library:DropdownDivider("Evils"),
 			"Evil sonic",
 			"Tails.",
 			"And",
 			"funX",
-			"Evil tails"
 		},
 		Default = "Tails",
 		Multi = false,
@@ -106,8 +103,6 @@ if Library ~= nil then
 				SelectedCharacter = "silly"
 			elseif V == "Sonic" then
 				SelectedCharacter = "sunky"
-			elseif V == "Shadow" then
-				SelectedCharacter = "shidow"
 			elseif V == "Evil sonic" then
 				SelectedCharacter = "sunky.mpeg"
 			elseif V == "Tails." then
@@ -117,8 +112,6 @@ if Library ~= nil then
 			elseif V == "funX" then
 				SelectedCharacter = "funX"
 			elseif V == "Evil tails" then
-				SelectedCharacter = "EVILtlels"
-			else
 				SelectedCharacter = "tlels"
 			end
 			SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
@@ -135,26 +128,9 @@ if Library ~= nil then
 			)
 		end
 	})
-	local SpamSelectCharacter = false
-	MainTab_GroupBox_1:AddToggle("SpamSelectCharacter", {
-		Text = "Spam select character",
-		Callback = function(V)
-			SpamSelectCharacter = V
-			while SpamSelectCharacter do
-				if not SpamSelectCharacter then return end
-				if Character ~= nil and Character.Parent ~= players then
-					remotes:WaitForChild("pick"):FireServer(
-						SelectedCharacter,
-						true,
-						"myAwesomeKeetLuigiSponsoredPassword"
-					)
-				end
-				task.wait(0.05)
-			end
-		end
-	})
-	MainTab_GroupBox_1:AddLabel("Only in Selection screen!", true)]]
-	MainTab_GroupBox_1:AddLabel("Disabled.", true)
+	
+	MainTab_GroupBox_1:AddLabel("Only in Selection screen!", true)
+	MainTab_GroupBox_1:AddLabel("If you've already chosen a character and use this, you'll probably get kicked.", true)
 	if LocalPlayer.Name == "ufurueueu_0" then
 		Library:Notify("Hello, " .. LocalPlayer.DisplayName .. " (" .. LocalPlayer.Name .. ")\nI'am basho879", 8)
 	end
