@@ -1,4 +1,3 @@
-
 local Library = nil
 local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua"))()
 local ThemeManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua"))()
@@ -70,7 +69,6 @@ if Library ~= nil then
 			SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
 		end
 	})
-	--[[
 	MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter", {
 		Text = "Characters",
 		Values = {
@@ -82,13 +80,11 @@ if Library ~= nil then
 			"Crem",
 			"Silly",
 			"Sonic",
-			"Shadow",
 			Library:DropdownDivider("Evils"),
 			"Evil sonic",
 			"Tails.",
 			"And",
 			"funX",
-			"Evil tails"
 		},
 		Default = "Tails",
 		Multi = false,
@@ -107,8 +103,6 @@ if Library ~= nil then
 				SelectedCharacter = "silly"
 			elseif V == "Sonic" then
 				SelectedCharacter = "sunky"
-			elseif V == "Shadow" then
-				SelectedCharacter = "shidow"
 			elseif V == "Evil sonic" then
 				SelectedCharacter = "sunky.mpeg"
 			elseif V == "Tails." then
@@ -118,8 +112,6 @@ if Library ~= nil then
 			elseif V == "funX" then
 				SelectedCharacter = "funX"
 			elseif V == "Evil tails" then
-				SelectedCharacter = "EVILtlels"
-			else
 				SelectedCharacter = "tlels"
 			end
 			SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
@@ -136,26 +128,9 @@ if Library ~= nil then
 			)
 		end
 	})
-	local SpamSelectCharacter = false
-	MainTab_GroupBox_1:AddToggle("SpamSelectCharacter", {
-		Text = "Spam select character",
-		Callback = function(V)
-			SpamSelectCharacter = V
-			while SpamSelectCharacter do
-				if not SpamSelectCharacter then return end
-				if Character ~= nil and Character.Parent ~= players then
-					remotes:WaitForChild("pick"):FireServer(
-						SelectedCharacter,
-						true,
-						"myAwesomeKeetLuigiSponsoredPassword"
-					)
-				end
-				task.wait(0.05)
-			end
-		end
-	})
-	MainTab_GroupBox_1:AddLabel("Only in Selection screen!", true)]]
-	MainTab_GroupBox_1:AddLabel("Disabled.", true)
+	
+	MainTab_GroupBox_1:AddLabel("Only in Selection screen!", true)
+	MainTab_GroupBox_1:AddLabel("If you've already chosen a character and use this, you'll probably get kicked.", true)
 	if LocalPlayer.Name == "ufurueueu_0" then
 		Library:Notify("Hello, " .. LocalPlayer.DisplayName .. " (" .. LocalPlayer.Name .. ")\nI'am basho879", 8)
 	end
@@ -323,33 +298,6 @@ if Library ~= nil then
 	}):AddKeyPicker("Spam_knucles_Uppercut_keybind", {
 		Text = "Press any key",
 		Default = "E",
-		SyncToggleState = true,
-		NoUi = true,
-		ChangedCallback = function(Key)
-			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
-		end
-	})
-	local Spam_shadow_bring_time = 0.5
-	local Spam_shadow_bring = false
-	MainTab_TabBox_Tab_1:AddToggle("Spam_shadow_bring", {
-		Text = "Spam shadow bring",
-		Default = Spam_shadow_bring,
-		Callback = function(V)
-			Spam_shadow_bring = V
-			while Spam_shadow_bring do
-				if not Spam_shadow_bring then return end
-				if Character ~= nil and Character.Parent == players then
-					abilities:FireServer("doomsday")
-				end
-				task.wait(Spam_shadow_bring_time)
-			end
-		end,
-		Risky = false,
-		Disabled = false,
-		Visible = true
-	}):AddKeyPicker("Spam_shadow_bring_keybind", {
-		Text = "Press any key",
-		Default = "C",
 		SyncToggleState = true,
 		NoUi = true,
 		ChangedCallback = function(Key)
@@ -587,17 +535,6 @@ if Library ~= nil then
 		Compact = false,
 		Callback = function(V)
 			Spam_knucles_Uppercut_wait_time = V
-		end
-	})
-	MainTab_TabBox_Tab_2:AddSlider("Spam_shadow_bring_time", {
-		Text = "Spam shadow bring time",
-		Default = Spam_shadow_bring_time,
-		Min = 0,
-		Max = 1,
-		Step = 0.05,
-		Compact = true,
-		Callback = function(V)
-			Spam_shadow_bring_time = V
 		end
 	})
 	MainTab_TabBox_Tab_2:AddDivider("Evils")
