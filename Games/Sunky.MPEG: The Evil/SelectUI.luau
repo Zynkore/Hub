@@ -48,10 +48,10 @@ if ScreenGui then
 		writefile(Path .. "/Assets/Images/ObsidianPreview.jpg", game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Games/Sunky.MPEG%3A%20The%20Evil/Images/ObsidianPreview.jpg"))
 		Image1 = getcustomasset(Path .. "/Assets/Images/ObsidianPreview.jpg")
 	end
-	if isfile(Path .. "/Assets/Images/LinoriaPreview.jpg") then
-		Image2 = getcustomasset(Path .. "/Assets/Images/LinoriaPreview.jpg")
+	if isfile(Path .. "/Assets/Images/LinoriaPreview.png") then
+		Image2 = getcustomasset(Path .. "/Assets/Images/LinoriaPreview.png")
 	else
-		writefile(Path .. "/Assets/Images/ObsidianPreview.jpg", game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Games/Sunky.MPEG%3A%20The%20Evil/Images/LinoriaPreview.pnh"))
+		writefile(Path .. "/Assets/Images/ObsidianPreview.png", game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Games/Sunky.MPEG%3A%20The%20Evil/Images/LinoriaPreview.png"))
 		Image2 = getcustomasset(Path .. "/Assets/Images/LinoriaPreview.png")
 	end
 	local TweenService = game:GetService("TweenService")
