@@ -304,33 +304,6 @@ if Library ~= nil then
 			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
 		end
 	})
-	local Spam_shadow_bring_time = 0.5
-	local Spam_shadow_bring = false
-	MainTab_TabBox_Tab_1:AddToggle("Spam_shadow_bring", {
-		Text = "Spam shadow bring",
-		Default = Spam_shadow_bring,
-		Callback = function(V)
-			Spam_shadow_bring = V
-			while Spam_shadow_bring do
-				if not Spam_shadow_bring then return end
-				if Character ~= nil and Character.Parent == players then
-					abilities:FireServer("doomsday")
-				end
-				task.wait(Spam_shadow_bring_time)
-			end
-		end,
-		Risky = false,
-		Disabled = false,
-		Visible = true
-	}):AddKeyPicker("Spam_shadow_bring_keybind", {
-		Text = "Press any key",
-		Default = "C",
-		SyncToggleState = true,
-		NoUi = true,
-		ChangedCallback = function(Key)
-			Library:Notify("Key changed!\nNew key: " .. tostring(Key), 4)
-		end
-	})
 	MainTab_TabBox_Tab_1:AddDivider("Evil sonic")
 	local Spam_evil_sonic_hit_wait_time = 0
 	local Spam_evil_sonic_hit = false
@@ -562,17 +535,6 @@ if Library ~= nil then
 		Compact = false,
 		Callback = function(V)
 			Spam_knucles_Uppercut_wait_time = V
-		end
-	})
-	MainTab_TabBox_Tab_2:AddSlider("Spam_shadow_bring_time", {
-		Text = "Spam shadow bring time",
-		Default = Spam_shadow_bring_time,
-		Min = 0,
-		Max = 1,
-		Step = 0.05,
-		Compact = true,
-		Callback = function(V)
-			Spam_shadow_bring_time = V
 		end
 	})
 	MainTab_TabBox_Tab_2:AddDivider("Evils")
