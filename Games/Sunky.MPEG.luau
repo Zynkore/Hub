@@ -7,11 +7,11 @@ if isfile(FilePath) then
 	if Lib:GetVersion() == "Mod_1.0.3" then
 		Library = Lib
 	else
-		writefile(FilePath, game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/ObsidianMod.luau"))
+		writefile(FilePath, game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Obsidian.luau"))
 		Library = loadstring(readfile(FilePath))()
 	end
 else
-	writefile(FilePath, game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/ObsidianMod.luau"))
+	writefile(FilePath, game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Obsidian.luau"))
 	Library = loadstring(readfile(FilePath))()
 end
 if Library ~= nil then
