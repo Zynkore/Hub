@@ -1,18 +1,25 @@
+function LoadCache(Path, url)
+	if isfile(Path) then
+		return loadstring(readfile(Path))()
+	else
+		writefile(Path, game:HttpGet(url))
+		return loadstring(readfile(Path))()
+	end
+end
 local Library = nil
-local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua"))()
-local ThemeManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua"))()
-local FilePath = "Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian"
-if isfile(FilePath .. "Obsidian.luau") then
-	local Lib = loadstring(readfile(FilePath .. "Obsidian.luau"))()
+local SaveManager = LoadCache("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian/addons/SaveManager.luau", "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua")
+local ThemeManager = LoadCache("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian/addons/ThemeManager.luau", "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua")
+if isfile("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian/Obsidian.luau") then
+	local Lib = loadstring(readfile("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian/Obsidian.luau"))()
 	if Lib:GetVersion() == "Mod_1.0.3" then
 		Library = Lib
 	else
-		writefile(FilePath .. "Obsidian.luau", game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Obsidian.luau"))
-		Library = loadstring(readfile(FilePath .. "Obsidian.luau"))()
+		writefile("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian/Obsidian.luau", game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Obsidian.luau"))
+		Library = loadstring(readfile("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian/Obsidian.luau"))()
 	end
 else
-	writefile(FilePath .. "Obsidian.luau", game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Obsidian.luau"))
-	Library = loadstring(readfile(FilePath .. "Obsidian.luau"))()
+	writefile("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian/Obsidian.luau", game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Obsidian.luau"))
+	Library = loadstring(readfile("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian/Obsidian.luau"))()
 end
 local GameFolder = "Zynkore Hub/Sunky.MPEG The Evil"
 if Library ~= nil then
