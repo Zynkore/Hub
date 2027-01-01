@@ -142,7 +142,7 @@ if Library ~= nil then
 		end
 	})
 	local Spam_selected_character = false
-	MainTab_Groupbox_1:AddToggle("Spam_selected_character", {
+	MainTab_GroupBox_1:AddToggle("Spam_selected_character", {
 		Text = "Spam selected character",
 		Default = false,
 		Callback = function(V)
