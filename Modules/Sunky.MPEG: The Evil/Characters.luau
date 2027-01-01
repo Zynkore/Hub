@@ -13,6 +13,8 @@ function Module:GetCharacters(IsLinoria, IsKVersion)
 				"Sonic",
 				"Metal sonic",
 				"Metal knucles",
+				"Trap",
+				"Kaboom",
 				"  <--- Evils --->",
 				"Evil sonic",
 				"Tails.",
