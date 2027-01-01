@@ -161,7 +161,9 @@ if Library ~= nil then
 				task.wait()
 			end
 		end,
-		Risky = false
+		Risky = false,
+		Disabled = false,
+		Visible = true
 	})
 	MainTab_GroupBox_1:AddLabel("Only in Selection screen!", true)
 	if LocalPlayer.Name == "ufurueueu_0" then
