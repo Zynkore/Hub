@@ -21,6 +21,7 @@ else
 	writefile("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian/Obsidian.luau", game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Obsidian.luau"))
 	Library = loadstring(readfile("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian/Obsidian.luau"))()
 end
+local IsKUpdt = true
 local GameFolder = "Zynkore Hub/Sunky.MPEG The Evil"
 if Library ~= nil then
 	Library:Notify("Loading hub...", 4)
@@ -79,7 +80,7 @@ if Library ~= nil then
 	})
 	MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter", {
 		Text = "Characters",
-		Values = {
+		Values = (IsKUpdate and {
 			Library:DropdownDivider("Normals"),
 			"Tails",
 			"Knucles",
@@ -93,39 +94,80 @@ if Library ~= nil then
 			"Tails.",
 			"And",
 			"funX",
-		},
+		} or {
+			Library:DropdownDivider("Normals"),
+			"Tails",
+			"Knucles",
+			"Robotnik",
+			"Amy",
+			"Crem",
+			"Silly",
+			"Sonic",
+			Library:DropdownDivider("Evils"),
+			"Evil sonic",
+			"Tails.",
+			"And",
+			"funX",
+		}),
 		Default = "Tails",
 		Multi = false,
 		Callback = function(V)
-			if V == "Tails" then
-				SelectedCharacter = "tlels"
-			elseif V == "Knucles" then
-				SelectedCharacter = "knicknacks"
-			elseif V == "Robotnik" then
-				SelectedCharacter = "robotnik"
-			elseif V == "Amy" then
-				SelectedCharacter = "eemie"
-			elseif V == "Crem" then
-				SelectedCharacter = "crem"
-			elseif V == "Silly" then
-				SelectedCharacter = "silly"
-			elseif V == "Sonic" then
-				SelectedCharacter = "sunky"
-			elseif V == "Evil sonic" then
-				SelectedCharacter = "sunky.mpeg"
-			elseif V == "Tails." then
-				SelectedCharacter = "tlelsMerchandise"
-			elseif V == "And" then
-				SelectedCharacter = "and"
-			elseif V == "funX" then
-				SelectedCharacter = "funX"
-			elseif V == "Evil tails" then
-				SelectedCharacter = "tlels"
+			if IsKUpdate then
+				if V == "Tails" then
+					SelectedCharacter = "tlels"
+				elseif V == "Knucles" then
+					SelectedCharacter = "knicknacks"
+				elseif V == "Robotnik" then
+					SelectedCharacter = "robotnik"
+				elseif V == "Amy" then
+					SelectedCharacter = "eemie"
+				elseif V == "Crem" then
+					SelectedCharacter = "crem"
+				elseif V == "Silly" then
+					SelectedCharacter = "silly"
+				elseif V == "Sonic" then
+					SelectedCharacter = "sunky"
+				elseif V == "Evil sonic" then
+					SelectedCharacter = "sunky.mpeg"
+				elseif V == "Tails." then
+					SelectedCharacter = "tlelsMerchandise"
+				elseif V == "And" then
+					SelectedCharacter = "and"
+				elseif V == "funX" then
+					SelectedCharacter = "funX"
+				elseif V == "Evil tails" then
+					SelectedCharacter = "tlels"
+				end
+			else
+				if V == "Tails" then
+					SelectedCharacter = "tlels"
+				elseif V == "Knucles" then
+					SelectedCharacter = "knicknacks"
+				elseif V == "Robotnik" then
+					SelectedCharacter = "robotnik"
+				elseif V == "Amy" then
+					SelectedCharacter = "eemie"
+				elseif V == "Crem" then
+					SelectedCharacter = "crem"
+				elseif V == "Silly" then
+					SelectedCharacter = "silly"
+				elseif V == "Sonic" then
+					SelectedCharacter = "sunky"
+				elseif V == "Evil sonic" then
+					SelectedCharacter = "sunky.mpeg"
+				elseif V == "Tails." then
+					SelectedCharacter = "tlelsMerchandise"
+				elseif V == "And" then
+					SelectedCharacter = "and"
+				elseif V == "funX" then
+					SelectedCharacter = "funX"
+				elseif V == "Evil tails" then
+					SelectedCharacter = "tlels"
+				end
 			end
 			SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
 		end
 	})
-	local IsKUpdt = true
 	SelectedCharacterLabel = MainTab_GroupBox_1:AddLabel("Selected character: " .. tostring(SelectedCharacter), true)
 	MainTab_GroupBox_1:AddButton({
 		Text = "Set selected character", 
