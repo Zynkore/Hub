@@ -39,7 +39,7 @@ local ScreenGui = New("ScreenGui", {
 	Parent = Base
 })
 if ScreenGui then
-	local Path = "Zynkore Hub"
+	local Path = "Zynkore Hub/Sunky.MPEG The Evil"
 	local Image1 = ""
 	local Image2 = ""
 	if isfile(Path .. "/Assets/Images/ObsidianPreview.jpg") then
