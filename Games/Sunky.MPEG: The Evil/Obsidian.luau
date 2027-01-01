@@ -21,6 +21,7 @@ else
 	writefile("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian/Obsidian.luau", game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Obsidian.luau"))
 	Library = loadstring(readfile("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian/Obsidian.luau"))()
 end
+local CharactersModule = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zynkore/Hub/refs/heads/main/Modules/Sunky.MPEG%3A%20The%20Evil/Characters.luau"))()
 local IsKUpdate = true
 local GameFolder = "Zynkore Hub/Sunky.MPEG The Evil"
 if Library ~= nil then
@@ -65,6 +66,12 @@ if Library ~= nil then
 	})
 	local SelectedCharacterLabel
 	local SelectedCharacter = "tlels"
+	local func = {
+		UpdateSelectedCharacter = function(Text)
+			SelectedCharacter = Text
+			SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
+		end
+	}
 	MainTab_GroupBox_1:AddInput("MainTab_GroupBox_1_Custom_character", {
 		Text = "Custom character (Enter name)",
 		Numeric = false,
@@ -80,102 +87,10 @@ if Library ~= nil then
 	})
 	MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter", {
 		Text = "Characters",
-		Values = (IsKUpdate and {
-			Library:DropdownDivider("Normals"),
-			"Tails",
-			"Knucles",
-			"Robotnik",
-			"Amy",
-			"Crem",
-			"Silly",
-			"Sonic",
-			"Metal sonic",
-			Library:DropdownDivider("Evils"),
-			"Evil sonic",
-			"Tails.",
-			"ynuks",
-			"And",
-			"funX",
-			"kolossus"
-		} or {
-			Library:DropdownDivider("Normals"),
-			"Tails",
-			"Knucles",
-			"Robotnik",
-			"Amy",
-			"Crem",
-			"Silly",
-			"Sonic",
-			Library:DropdownDivider("Evils"),
-			"Evil sonic",
-			"Tails.",
-			"And",
-			"funX",
-		}),
+		Values = CharactersModule:GetCharacters(Library, false, IsKUpdate),
 		Default = "Tails",
 		Multi = false,
-		Callback = function(V)
-			if IsKUpdate then
-				if V == "Tails" then
-					SelectedCharacter = "tlels"
-				elseif V == "Knucles" then
-					SelectedCharacter = "knicknacks"
-				elseif V == "Robotnik" then
-					SelectedCharacter = "robotnik"
-				elseif V == "Amy" then
-					SelectedCharacter = "eemie"
-				elseif V == "Crem" then
-					SelectedCharacter = "crem"
-				elseif V == "Silly" then
-					SelectedCharacter = "silly"
-				elseif V == "Sonic" then
-					SelectedCharacter = "sunky"
-				elseif V == "Metal sonic" then
-					SelectedCharacter = "metulSunky"
-				elseif V == "Evil sonic" then
-					SelectedCharacter = "sunky.mpeg"
-				elseif V == "Tails." then
-					SelectedCharacter = "tlelsMerchandise"
-				elseif V == "ynuks" then
-					SelectedCharacter = "ynuks"
-				elseif V == "And" then
-					SelectedCharacter = "and"
-				elseif V == "funX" then
-					SelectedCharacter = "funX"
-				elseif V == "Kolossus" then
-					SelectedCharacter = "kolossus"
-				else
-					SelectedCharacter = "tlels"
-				end
-			else
-				if V == "Tails" then
-					SelectedCharacter = "tlels"
-				elseif V == "Knucles" then
-					SelectedCharacter = "knicknacks"
-				elseif V == "Robotnik" then
-					SelectedCharacter = "robotnik"
-				elseif V == "Amy" then
-					SelectedCharacter = "eemie"
-				elseif V == "Crem" then
-					SelectedCharacter = "crem"
-				elseif V == "Silly" then
-					SelectedCharacter = "silly"
-				elseif V == "Sonic" then
-					SelectedCharacter = "sunky"
-				elseif V == "Evil sonic" then
-					SelectedCharacter = "sunky.mpeg"
-				elseif V == "Tails." then
-					SelectedCharacter = "tlelsMerchandise"
-				elseif V == "And" then
-					SelectedCharacter = "and"
-				elseif V == "funX" then
-					SelectedCharacter = "funX"
-				else
-					SelectedCharacter = "tlels"
-				end
-			end
-			SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
-		end
+		Callback = CharactersModule:GetCharacterCallback(IsKUpdate, func)
 	})
 	SelectedCharacterLabel = MainTab_GroupBox_1:AddLabel("Selected character: " .. tostring(SelectedCharacter), true)
 	MainTab_GroupBox_1:AddButton({
@@ -185,7 +100,7 @@ if Library ~= nil then
 				pick:FireServer(
 					SelectedCharacter,
 					true,
-					(IsKUpdate == true and "youwontguessmyshitBOZO" or "myAwesomeKeetLuigiSponsoredPassword")
+					(IsKUpdate and "youwontguessmyshitBOZO" or "myAwesomeKeetLuigiSponsoredPassword")
 				)
 			else
 				Library:Notify("Goto lobby first!", 4)
@@ -323,7 +238,7 @@ if Library ~= nil then
 						end
 					end
 				end
-				if Character:GetAttribute("team") == "survivor" then
+				if Character and Character:GetAttribute("team") == "survivor" then
 					if Character.Name == "eemie" then
 						Notifys.Spam_amy_slam.Name = false
 						abilities:FireServer("eemieHammerSlam")
@@ -417,7 +332,7 @@ if Library ~= nil then
 						end
 					end
 				end
-				if Character:GetAttribute("team") == "killer" then
+				if Character and Character:GetAttribute("team") == "killer" then
 					abilities:FireServer(
 						"sunkympegAttack"
 					)
@@ -442,34 +357,41 @@ if Library ~= nil then
 		PlayerInstanceList = {}
 	}
 	local SelectedPlayersToSpam1 = nil
-	local SelectPlayerToSpam1_Dropdown = MainTab_TabBox_Tab_1:AddDropdown("SelectedPlayerToSpam1", {
-		Text = "Select target",
-		Values = {},
-		Default = 1,
-		Multi = false,
-		Callback = function(V)
-			if typeof(V) == "table" then
-				local Instances = {}
-				for _, Name in ipairs(V) do
-					local Char = PlayersToSpam1.PlayerInstanceList[Name]
-					if Char then
-						table.insert(Instances, Char)
+	local SelectPlayerToSpam1_Dropdown
+	local Spam_evil_sonic_tp_effect_multi = false
+	local Spam_evil_sonic_tp_effect_wait_time = 0.1
+	local Spam_evil_sonic_tp_effect = false
+	if not IsKUpdate then
+		SelectPlayerToSpam1_Dropdown = MainTab_TabBox_Tab_1:AddDropdown("SelectedPlayerToSpam1", {
+			Text = "Select target",
+			Values = {},
+			Default = 1,
+			Multi = false,
+			Callback = function(V)
+				if typeof(V) == "table" then
+					local Instances = {}
+					for _, Name in ipairs(V) do
+						local Char = PlayersToSpam1.PlayerInstanceList[Name]
+						if Char then
+							table.insert(Instances, Char)
+						end
 					end
+					SelectedPlayersToSpam1 = Instances
+				else
+					SelectedPlayersToSpam1 = PlayersToSpam1.PlayerInstanceList[V]
 				end
-				SelectedPlayersToSpam1 = Instances
-			else
-				SelectedPlayersToSpam1 = PlayersToSpam1.PlayerInstanceList[V]
 			end
-		end
-	})
-	task.spawn(function()
-		while true do
+		})
+		local LastSignature = ""
+		local function RefreshPlayerList()
 			local NewTable = {}
+			local Signature = {}
 			PlayersToSpam1.PlayerList = {}
 			PlayersToSpam1.PlayerInstanceList = {}
 			if Character and Character.Parent == players then
 				local Counts = {}
 				table.insert(NewTable, Library:DropdownDivider("Survivors"))
+				table.insert(Signature, "S")
 				for _, Char in ipairs(players:GetChildren()) do
 					if Char:GetAttribute("team") == "survivor" then
 						local Count = (Counts[Char.Name] or 0) + 1
@@ -478,9 +400,11 @@ if Library ~= nil then
 						PlayersToSpam1.PlayerInstanceList[Key] = Char
 						table.insert(PlayersToSpam1.PlayerList, Key)
 						table.insert(NewTable, Key)
+						table.insert(Signature, Key)
 					end
 				end
 				table.insert(NewTable, Library:DropdownDivider("Killers"))
+				table.insert(Signature, "K")
 				for _, Char in ipairs(players:GetChildren()) do
 					if Char:GetAttribute("team") == "killer" then
 						local Count = (Counts[Char.Name] or 0) + 1
@@ -489,25 +413,57 @@ if Library ~= nil then
 						PlayersToSpam1.PlayerInstanceList[Key] = Char
 						table.insert(PlayersToSpam1.PlayerList, Key)
 						table.insert(NewTable, Key)
+						table.insert(Signature, Key)
 					end
 				end
 			elseif Character then
 				table.insert(NewTable, Library:DropdownDivider("Join game first"))
+				table.insert(Signature, "J")
 			end
-			SelectPlayerToSpam1_Dropdown:SetValues(NewTable)
-			task.wait(0.1)
+			local SignatureText = table.concat(Signature, "\0")
+			if SignatureText ~= LastSignature then
+				LastSignature = SignatureText
+				SelectPlayerToSpam1_Dropdown:SetValues(NewTable)
+			end
 		end
-	end)
-	local Spam_evil_sonic_tp_effect_multi = false
-	local Spam_evil_sonic_tp_effect_wait_time = 0.1
-	local Spam_evil_sonic_tp_effect = false
-	MainTab_TabBox_Tab_1:AddToggle("Spam_evil_sonic_tp_effect", {
-		Text = "Spam evil sonic tp effect",
-		Default = false,
-		Callback = function(V)
-			Spam_evil_sonic_tp_effect = V
-			while Spam_evil_sonic_tp_effect do
-				if not Spam_evil_sonic_tp_effect then return end
+		players.ChildAdded:Connect(RefreshPlayerList)
+		players.ChildRemoved:Connect(RefreshPlayerList)
+		RefreshPlayerList()
+		MainTab_TabBox_Tab_1:AddToggle("Spam_evil_sonic_tp_effect", {
+			Text = "Spam evil sonic tp effect",
+			Default = false,
+			Callback = function(V)
+				Spam_evil_sonic_tp_effect = V
+				while Spam_evil_sonic_tp_effect do
+					if not Spam_evil_sonic_tp_effect then return end
+					if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayersToSpam1) == "table" then
+						for _, plr in ipairs(SelectedPlayersToSpam1) do
+							if typeof(plr) == "Instance" and plr.Parent == players then
+								abilities:FireServer(
+									"occasionallySunk",
+									plr
+								)
+							end
+						end
+					else
+						local Player = SelectedPlayersToSpam1
+						if typeof(Player) == "Instance" and Player.Parent == players then
+							abilities:FireServer(
+								"occasionallySunk",
+								Player
+							)
+						end
+					end
+					task.wait(Spam_evil_sonic_tp_effect_wait_time)
+				end
+			end,
+			Risky = false,
+			Disabled = false,
+			Visible = true
+		})
+		MainTab_TabBox_Tab_1:AddButton({
+			Text = "Apply tp effect to target",
+			Func = function(V)
 				if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayersToSpam1) == "table" then
 					for _, plr in ipairs(SelectedPlayersToSpam1) do
 						if typeof(plr) == "Instance" and plr.Parent == players then
@@ -526,67 +482,41 @@ if Library ~= nil then
 						)
 					end
 				end
-				task.wait(Spam_evil_sonic_tp_effect_wait_time)
 			end
-		end,
-		Risky = false,
-		Disabled = false,
-		Visible = true
-	})
-	MainTab_TabBox_Tab_1:AddButton({
-		Text = "Apply tp effect to target",
-		Func = function(V)
-			if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayersToSpam1) == "table" then
-				for _, plr in ipairs(SelectedPlayersToSpam1) do
-					if typeof(plr) == "Instance" and plr.Parent == players then
-						abilities:FireServer(
-							"occasionallySunk",
-							plr
-						)
+		})
+		MainTab_TabBox_Tab_1:AddButton({
+			Text = "Delete selected target",
+			Func = function()
+				if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayersToSpam1) == "table" then
+					for _, plr in ipairs(SelectedPlayersToSpam1) do
+						if typeof(plr) == "Instance" and plr.Parent == players then
+							local Count = 0
+							repeat
+								abilities:FireServer(
+									"occasionallySunk",
+									plr
+								)
+								Count += 1
+							until Count > 14
+						end
 					end
-				end
-			else
-				local Player = SelectedPlayersToSpam1
-				if typeof(Player) == "Instance" and Player.Parent == players then
-					abilities:FireServer(
-						"occasionallySunk",
-						Player
-					)
-				end
-			end
-		end
-	})
-	MainTab_TabBox_Tab_1:AddButton({
-		Text = "Delete selected target",
-		Func = function()
-			if Spam_evil_sonic_tp_effect_multi and typeof(SelectedPlayersToSpam1) == "table" then
-				for _, plr in ipairs(SelectedPlayersToSpam1) do
-					if typeof(plr) == "Instance" and plr.Parent == players then
+				else
+					local Player = SelectedPlayersToSpam1
+					if typeof(Player) == "Instance" and Player.Parent == players then
 						local Count = 0
 						repeat
 							abilities:FireServer(
 								"occasionallySunk",
-								plr
+								Player
 							)
 							Count += 1
 						until Count > 14
 					end
 				end
-			else
-				local Player = SelectedPlayersToSpam1
-				if typeof(Player) == "Instance" and Player.Parent == players then
-					local Count = 0
-					repeat
-						abilities:FireServer(
-							"occasionallySunk",
-							Player
-						)
-						Count += 1
-					until Count > 14
-				end
 			end
-		end
-	})
+		})
+	else
+	end
 	local MainTab_TabBox_Tab_2 = MainTab_TabBox_1:AddTab("Settings", "settings")
 	MainTab_TabBox_Tab_2:AddDivider("Tails")
 	MainTab_TabBox_Tab_2:AddSlider("Spam_tails_monitor_wait_time", {
@@ -635,31 +565,34 @@ if Library ~= nil then
 			Spam_evil_sonic_hit_wait_time = V
 		end
 	})
-	MainTab_TabBox_Tab_2:AddSlider("Spam_evil_sonic_tp_effect_wait_time", {
-		Text = "Spam evil sonic tp effect wait time",
-		Default = Spam_evil_sonic_tp_effect_wait_time,
-		Min = 0.1,
-		Max = 1,
-		Step = 0.05,
-		Compact = false,
-		Callback = function(V)
-			Spam_evil_sonic_tp_effect_wait_time = V
-		end
-	})
-	MainTab_TabBox_Tab_2:AddToggle("Spam_evil_sonic_tp_effect_multi", {
-		Text = "Multi target",
-		Default = false,
-		Callback = function(V)
-			Spam_evil_sonic_tp_effect_multi = V
-			SelectPlayerToSpam1_Dropdown:SetMulti(V)
-			if not V then
-				SelectedPlayersToSpam1 = nil
+	if not IsKUpdate then
+		MainTab_TabBox_Tab_2:AddSlider("Spam_evil_sonic_tp_effect_wait_time", {
+			Text = "Spam evil sonic tp effect wait time",
+			Default = Spam_evil_sonic_tp_effect_wait_time,
+			Min = 0.1,
+			Max = 1,
+			Step = 0.05,
+			Compact = false,
+			Callback = function(V)
+				Spam_evil_sonic_tp_effect_wait_time = V
 			end
-		end,
-		Risky = false,
-		Disabled = false,
-		Visible = true
-	})
+		})
+		MainTab_TabBox_Tab_2:AddToggle("Spam_evil_sonic_tp_effect_multi", {
+			Text = "Multi target",
+			Default = false,
+			Callback = function(V)
+				Spam_evil_sonic_tp_effect_multi = V
+				SelectPlayerToSpam1_Dropdown:SetMulti(V)
+				if not V then
+					SelectedPlayersToSpam1 = nil
+				end
+			end,
+			Risky = false,
+			Disabled = false,
+			Visible = true
+		})
+	else
+	end
 	local DrawingAv = (Drawing and Drawing.new or false)
 	local EspTab = Window:AddTab("Esp", "eye")
 	local EspTab_GroupBox_1 = EspTab:AddGroupbox({
@@ -807,7 +740,7 @@ if Library ~= nil then
 								local Line = Esps.Lines.Inst.Killer[player]
 								Line.From = Vector2.new(CurrentCamera.ViewportSize.X / 2, YPos)
 								Line.To = Vector2.new(Position.X, Position.Y)
-								Line.Visible = true and Position.Z > 0
+								Line.Visible = Position.Z > 0
 								Line.Color = Esps.Colors.Killer.Highlight.Line.Color
 							end
 						elseif player:FindFirstChild("Esp_killer") then
@@ -842,7 +775,7 @@ if Library ~= nil then
 								local Line = Esps.Lines.Inst.Survivor[player]
 								Line.From = Vector2.new(CurrentCamera.ViewportSize.X / 2, YPos)
 								Line.To = Vector2.new(Position.X, Position.Y)
-								Line.Visible = true and Position.Z > 0
+								Line.Visible = Position.Z > 0
 								Line.Color = Esps.Colors.Survivor.Highlight.Line.Color
 							end
 						elseif player:FindFirstChild("Esp_survivor") then
