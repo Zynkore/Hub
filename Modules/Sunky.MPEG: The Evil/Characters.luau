@@ -1,20 +1,49 @@
 local Module = {}
-function Module:GetCharacters(Lib, IsLinoria, IsKVersion)
-	if Lib ~= nil then
-		if IsLinoria then
-			if IsKVersion then
-				return {}
-			else
-				return {}
-			end
+function Module:GetCharacters(IsLinoria, IsKVersion)
+	if IsLinoria then
+		if IsKVersion then
+			return {
+				"  <--- Normals --->",
+				"Tails",
+				"Knucles",
+				"Robotnik",
+				"Amy",
+				"Crem",
+				"Silly",
+				"Sonic",
+				"Metal sonic",
+				"Metal knucles",
+				"  <--- Evils --->",
+				"Evil sonic",
+				"Tails.",
+				"ynuks",
+				"And",
+				"funX",
+				"kolossus"
+			}
 		else
-			if IsKVersion then
-				return {}
-			else
-				return {}
-			end
+			return {
+				"  <--- Normals --->",
+				"Tails",
+				"Knucles",
+				"Robotnik",
+				"Amy",
+				"Crem",
+				"Silly",
+				"Sonic",
+				"  <--- Evils --->",
+				"Evil sonic",
+				"Tails.",
+				"And",
+				"funX"
+			}
+		end
+	else
+		if IsKVersion then
+			return {}
+		else
+			return {}
 		end
 	end
-	return {"Error"}
 end
 return Module
