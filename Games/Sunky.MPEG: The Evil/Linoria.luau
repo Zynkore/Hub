@@ -124,9 +124,33 @@ if Library ~= nil then
 			end
 		end
 	})
-	
+	local Spam_selected_character = false
+	MainTab_Groupbox_1:AddToggle("Spam_selected_character", {
+		Text = "Spam selected character",
+		Default = false,
+		Callback = function(V)
+			Spam_selected_character = V
+			while Spam_selected_character do
+				if not Spam_selected_character then return end
+				if SelectedCharacter ~= "<--- Normals --->" and SelectedCharacter ~= "<--- Evils --->" then
+					if Character and Character.Parent ~= players then
+						pick:FireServer(
+							SelectedCharacter,
+							true,
+							(IsKUpdt and "youwontguessmyshitBOZO" or "myAwesomeKeetLuigiSponsoredPassword")
+						)
+					else
+						Library:Notify("Goto lobby first!", 4)
+					end
+				else
+					Library:Notify("Select a valid character.")
+				end
+				task.wait()
+			end
+		end,
+		Risky = false
+	})
 	MainTab_GroupBox_1:AddLabel("Only in Selection screen!", true)
-	MainTab_GroupBox_1:AddLabel("If you've already chosen a character and use this, you'll probably get kicked.", true)
 	if LocalPlayer.Name == "ufurueueu_0" then
 		Library:Notify("Hello, " .. LocalPlayer.DisplayName .. " (" .. LocalPlayer.Name .. ")\nI'am basho879", 8)
 	end
