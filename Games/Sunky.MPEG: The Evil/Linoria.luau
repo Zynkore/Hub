@@ -10,7 +10,7 @@ local Library = LoadCache("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Linoria/Lino
 local SaveManager = LoadCache("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Linoria/addons/SaveManager.luau", "https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Linoria/addons/SaveManager.luau")
 local ThemeManager = LoadCache("Zynkore Hub/Sunky.MPEG The Evil/Librarys/Linoria/addons/ThemeManager.luau", "https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Linoria/addons/ThemeManager.luau")
 
-local IsKUpdt = true
+local IsKUpdate = true
 local GameFolder = "Zynkore Hub/Sunky.MPEG The Evil"
 if Library ~= nil then
 	Library:Notify("Loading hub...", 4)
@@ -61,7 +61,7 @@ if Library ~= nil then
 	})
 	MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter", {
 		Text = "Characters",
-		Values = (IsKUpdt and {
+		Values = (IsKUpdate and {
 			"  <--- Normals --->",
 			"Tails",
 			"Knucles",
@@ -96,7 +96,7 @@ if Library ~= nil then
 		Default = "Tails",
 		Multi = false,
 		Callback = function(V)
-			if IsKUpdt then
+			if IsKUpdate then
 				if V == "Tails" then
 					SelectedCharacter = "tlels"
 				elseif V == "Knucles" then
@@ -166,7 +166,7 @@ if Library ~= nil then
 					pick:FireServer(
 						SelectedCharacter,
 						true,
-						(IsKUpdt == true and "youwontguessmyshitBOZO" or "myAwesomeKeetLuigiSponsoredPassword")
+						(IsKUpdate == true and "youwontguessmyshitBOZO" or "myAwesomeKeetLuigiSponsoredPassword")
 					)
 				else
 					Library:Notify("Goto lobby first!", 4)
@@ -189,7 +189,7 @@ if Library ~= nil then
 						pick:FireServer(
 							SelectedCharacter,
 							true,
-							(IsKUpdt and "youwontguessmyshitBOZO" or "myAwesomeKeetLuigiSponsoredPassword")
+							(IsKUpdate and "youwontguessmyshitBOZO" or "myAwesomeKeetLuigiSponsoredPassword")
 						)
 					else
 						Library:Notify("Goto lobby first!", 4)
