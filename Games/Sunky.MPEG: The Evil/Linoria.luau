@@ -1,9 +1,8 @@
 local Library = nil
 local ThemeManager = nil
 local SaveManager = nil
--- Backup
 local repo = "https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Linoria"
-local Path = "Zynkore Hub/Librarys/Linoria"
+local Path = "Zynkore Hub/Sunky.MPEG The Evil/Librarys/Linoria"
 if isfile(Path .. "/Linoria.luau") then
 	Library = loadstring(readfile(Path .. "/Linoria.luau"))()
 else
@@ -22,7 +21,7 @@ else
 	writefile(Path .. "/addons/SaveManager.luau", game:HttpGet(repo .. "/addons/SaveManager.luau"))
 	SaveManager = loadstring(readfile(Path .. "/addons/SaveManager.luau"))
 end
-
+local GameFolder = "Zynkore Hub/Sunky.MPEG The Evil"
 if Library ~= nil then
 	Library:Notify("Loading hub...", 4)
 	local Window = Library:CreateWindow({
@@ -876,12 +875,16 @@ if Library ~= nil then
 			"Highlight"
 		}
 	})
-	local UiSettings_Tab = Window:AddTab("Ui Settings")
-	ThemeManager:SetLibrary(Library)
-	ThemeManager:ApplyToTab(UiSettings_Tab)
-	
+	local UiSettingsTab = Window:AddTab("Ui Settings")
 	SaveManager:SetLibrary(Library)
-	SaveManager:BuildConfigSection(UiSettings_Tab)
+	SaveManager:SetFolder(GameFolder .. "/Linoria")
+	SaveManager:BuildConfigSection(UiSettingsTab)
+	SaveManager:LoadAutoloadConfig()
+	
+	ThemeManager:SetLibrary(Library)
+	ThemeManager:SetFolder(GameFolder .. "/Linoria")
+	ThemeManager:ApplyToTab(UiSettingsTab)
+	ThemeManager:LoadDefault()
 	Library:Notify("Hub loaded!", 4)
 else
 	warn("Library not found!")
