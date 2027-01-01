@@ -2,7 +2,7 @@ local Library = nil
 local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua"))()
 local ThemeManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua"))()
 local FilePath = "Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian"
-if isfile(FilePath) then
+if isfile(FilePath .. "Obsidian.luau") then
 	local Lib = loadstring(readfile(FilePath .. "Obsidian.luau"))()
 	if Lib:GetVersion() == "Mod_1.0.3" then
 		Library = Lib
