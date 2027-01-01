@@ -61,7 +61,7 @@ if Library ~= nil then
 	})
 	MainTab_GroupBox_1:AddDropdown("MainTab_GroupBox_1_SelectedCharacter", {
 		Text = "Characters",
-		Values = (IsKUpdate and {
+		Values = (IsKUpdt and {
 			"  <--- Normals --->",
 			"Tails",
 			"Knucles",
@@ -70,11 +70,14 @@ if Library ~= nil then
 			"Crem",
 			"Silly",
 			"Sonic",
+			"Metal sonic",
 			"  <--- Evils --->",
 			"Evil sonic",
 			"Tails.",
+			"ynuks",
 			"And",
 			"funX",
+			"kolossus"
 		} or {
 			"  <--- Normals --->",
 			"Tails",
@@ -93,7 +96,7 @@ if Library ~= nil then
 		Default = "Tails",
 		Multi = false,
 		Callback = function(V)
-			if IsKUpdate then
+			if IsKUpdt then
 				if V == "Tails" then
 					SelectedCharacter = "tlels"
 				elseif V == "Knucles" then
@@ -108,15 +111,21 @@ if Library ~= nil then
 					SelectedCharacter = "silly"
 				elseif V == "Sonic" then
 					SelectedCharacter = "sunky"
+				elseif V == "Metal sonic" then
+					SelectedCharacter = "metulSunky"
 				elseif V == "Evil sonic" then
 					SelectedCharacter = "sunky.mpeg"
 				elseif V == "Tails." then
 					SelectedCharacter = "tlelsMerchandise"
+				elseif V == "ynuks" then
+					SelectedCharacter = "ynuks"
 				elseif V == "And" then
 					SelectedCharacter = "and"
 				elseif V == "funX" then
 					SelectedCharacter = "funX"
-				elseif V == "Evil tails" then
+				elseif V == "Kolossus" then
+					SelectedCharacter = "kolossus"
+				else
 					SelectedCharacter = "tlels"
 				end
 			else
@@ -142,7 +151,7 @@ if Library ~= nil then
 					SelectedCharacter = "and"
 				elseif V == "funX" then
 					SelectedCharacter = "funX"
-				elseif V == "Evil tails" then
+				else
 					SelectedCharacter = "tlels"
 				end
 			end
@@ -157,7 +166,7 @@ if Library ~= nil then
 					pick:FireServer(
 						SelectedCharacter,
 						true,
-						(IsKUpdt and "youwontguessmyshitBOZO" or "myAwesomeKeetLuigiSponsoredPassword")
+						(IsKUpdt == true and "youwontguessmyshitBOZO" or "myAwesomeKeetLuigiSponsoredPassword")
 					)
 				else
 					Library:Notify("Goto lobby first!", 4)
