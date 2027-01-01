@@ -83,4 +83,7 @@ function Module:GetCharacters(Library, IsLinoria, IsKVersion)
 		end
 	end
 end
+function Module:GetCharacterCallback(V)
+
+end
 return Module
