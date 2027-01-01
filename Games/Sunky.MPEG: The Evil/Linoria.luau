@@ -39,6 +39,7 @@ if Library ~= nil then
 	
 	local abilities = remotes:WaitForChild("abilities")
 	local pick = remotes:WaitForChild("pick")
+	
 	local MainTab = Window:AddTab("Main")
 	local MainTab_GroupBox_1 = MainTab:AddLeftGroupbox("Characters")
 	local SelectedCharacterLabel
@@ -104,16 +105,20 @@ if Library ~= nil then
 			SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
 		end
 	})
-	SelectedCharacterLabel = MainTab_GroupBox_1:AddLabel("Selected character: " .. tostring(SelectedCharacter), true)
+	local IsKUpdt = true
 	MainTab_GroupBox_1:AddButton({
 		Text = "Set selected character", 
 		Func = function()
 			if SelectedCharacter ~= "<--- Normals --->" and SelectedCharacter ~= "<--- Evils --->" then
-				remotes:WaitForChild("pick"):FireServer(
-					SelectedCharacter,
-					true,
-					"myAwesomeKeetLuigiSponsoredPassword"
-				)
+				if Character and Character.Parent ~= players then
+					pick:FireServer(
+						SelectedCharacter,
+						true,
+						(IsKUpdt and "youwontguessmyshitBOZO" or "myAwesomeKeetLuigiSponsoredPassword")
+					)
+				else
+					Library:Notify("Goto lobby first!", 4)
+				end
 			else
 				Library:Notify("Select a valid character.")
 			end
