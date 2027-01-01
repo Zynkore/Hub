@@ -1,5 +1,5 @@
 local Module = {}
-function Module:GetCharacters(IsLinoria, IsKVersion)
+function Module:GetCharacters(Library, IsLinoria, IsKVersion)
 	if IsLinoria then
 		if IsKVersion then
 			return {
@@ -41,10 +41,45 @@ function Module:GetCharacters(IsLinoria, IsKVersion)
 			}
 		end
 	else
+		if Library == nil then warn("Lib not found") return {"Error, lib not found"} end
 		if IsKVersion then
-			return {}
+			return {
+				Library:DropdownDivider("Normals"),
+				"Tails",
+				"Knucles",
+				"Robotnik",
+				"Amy",
+				"Crem",
+				"Silly",
+				"Sonic",
+				"Metal sonic",
+				"Metal knucles",
+				"Trap",
+				"Kaboom",
+				Library:DropdownDivider("Evils"),
+				"Evil sonic",
+				"Tails.",
+				"ynuks",
+				"And",
+				"funX",
+				"kolossus"
+			}
 		else
-			return {}
+			return {
+				Library:DropdownDivider("Normals"),
+				"Tails",
+				"Knucles",
+				"Robotnik",
+				"Amy",
+				"Crem",
+				"Silly",
+				"Sonic",
+				Library:DropdownDivider("Evils"),
+				"Evil sonic",
+				"Tails.",
+				"And",
+				"funX",
+			}
 		end
 	end
 end
