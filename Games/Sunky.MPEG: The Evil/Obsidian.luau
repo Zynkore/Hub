@@ -1,19 +1,20 @@
 local Library = nil
 local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua"))()
 local ThemeManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua"))()
-local FilePath = "Obsidian/Obsidian.luau"
+local FilePath = "Zynkore Hub/Sunky.MPEG The Evil/Librarys/Obsidian"
 if isfile(FilePath) then
-	local Lib = loadstring(readfile(FilePath))()
+	local Lib = loadstring(readfile(FilePath .. "Obsidian.luau"))()
 	if Lib:GetVersion() == "Mod_1.0.3" then
 		Library = Lib
 	else
-		writefile(FilePath, game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Obsidian.luau"))
-		Library = loadstring(readfile(FilePath))()
+		writefile(FilePath .. "Obsidian.luau", game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Obsidian.luau"))
+		Library = loadstring(readfile(FilePath .. "Obsidian.luau"))()
 	end
 else
-	writefile(FilePath, game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Obsidian.luau"))
-	Library = loadstring(readfile(FilePath))()
+	writefile(FilePath .. "Obsidian.luau", game:HttpGet("https://raw.githubusercontent.com/Zynkore/Librarys/refs/heads/main/User/Sunky.MPEG%20The%20Evil/Obsidian.luau"))
+	Library = loadstring(readfile(FilePath .. "Obsidian.luau"))()
 end
+local GameFolder = "Zynkore Hub/Sunky.MPEG The Evil"
 if Library ~= nil then
 	Library:Notify("Loading hub...", 4)
 	local Window = Library:CreateWindow({
@@ -903,12 +904,12 @@ if Library ~= nil then
 	})
 	local UiSettingsTab = Window:AddTab("Ui Settings", "settings")
 	SaveManager:SetLibrary(Library)
-	SaveManager:SetFolder("Zynkore Hub/Sunky.MPEG The Evil")
+	SaveManager:SetFolder(GameFolder .. "/Obsidian")
 	SaveManager:BuildConfigSection(UiSettingsTab)
 	SaveManager:LoadAutoloadConfig()
 	
 	ThemeManager:SetLibrary(Library)
-	ThemeManager:SetFolder("Zynkore Hub/Sunky.MPEG The Evil")
+	ThemeManager:SetFolder(GameFolder .. "/Obsidian")
 	ThemeManager:ApplyToTab(UiSettingsTab)
 	ThemeManager:LoadDefault()
 	Library:Notify("Hub loaded!", 4)
