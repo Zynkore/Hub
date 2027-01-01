@@ -125,18 +125,22 @@ if Library ~= nil then
 			SelectedCharacterLabel:SetText("Selected character: " .. tostring(SelectedCharacter))
 		end
 	})
+	local IsKUpdt = true
 	SelectedCharacterLabel = MainTab_GroupBox_1:AddLabel("Selected character: " .. tostring(SelectedCharacter), true)
 	MainTab_GroupBox_1:AddButton({
 		Text = "Set selected character", 
 		Func = function()
-			remotes:WaitForChild("pick"):FireServer(
-				SelectedCharacter,
-				true,
-				"myAwesomeKeetLuigiSponsoredPassword"
-			)
+			if Character and Character.Parent ~= players then
+				pick:FireServer(
+					SelectedCharacter,
+					true,
+					(IsKUpdt and "youwontguessmyshitBOZO" or "myAwesomeKeetLuigiSponsoredPassword")
+				)
+			else
+				Library:Notify("Goto lobby first!", 4)
+			end
 		end
 	})
-	
 	MainTab_GroupBox_1:AddLabel("Only in Selection screen!", true)
 	MainTab_GroupBox_1:AddLabel("If you've already chosen a character and use this, you'll probably get kicked.", true)
 	if LocalPlayer.Name == "ufurueueu_0" then
