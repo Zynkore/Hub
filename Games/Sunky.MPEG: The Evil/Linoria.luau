@@ -255,9 +255,7 @@ if Library ~= nil then
 				task.wait(Spam_amy_slam_wait_time)
 			end
 		end,
-		Risky = false,
-		Disabled = false,
-		Visible = true
+		Risky = false
 	}):AddKeyPicker("Spam_amy_slam_keybind", {
 		Text = "Press any key",
 		Default = "R",
@@ -284,9 +282,7 @@ if Library ~= nil then
 				task.wait(Spam_knucles_Uppercut_wait_time)
 			end
 		end,
-		Risky = false,
-		Disabled = false,
-		Visible = true
+		Risky = false
 	}):AddKeyPicker("Spam_knucles_Uppercut_keybind", {
 		Text = "Press any key",
 		Default = "E",
@@ -338,9 +334,7 @@ if Library ~= nil then
 				task.wait(Spam_evil_sonic_hit_wait_time)
 			end
 		end,
-		Risky = false,
-		Disabled = false,
-		Visible = true
+		Risky = false
 	}):AddKeyPicker("Spam_evil_sonic_hit_keybind", {
 		Text = "Press any key",
 		Default = "Q",
