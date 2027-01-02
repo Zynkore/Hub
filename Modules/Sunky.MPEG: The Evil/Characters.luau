@@ -3,7 +3,7 @@ function Module:GetCharacters(Library, IsLinoria, IsKVersion)
 	if IsLinoria then
 		if IsKVersion then
 			return {
-				"  <--- Normals --->",
+				"     <--- Normals --->",
 				"Tails",
 				"Knucles",
 				"Robotnik",
@@ -15,7 +15,7 @@ function Module:GetCharacters(Library, IsLinoria, IsKVersion)
 				"Metal knucles",
 				"Trap",
 				"Kaboom",
-				"  <--- Evils --->",
+				"     <--- Evils --->",
 				"Evil sonic",
 				"Tails.",
 				"ynuks",
@@ -25,7 +25,7 @@ function Module:GetCharacters(Library, IsLinoria, IsKVersion)
 			}
 		else
 			return {
-				"  <--- Normals --->",
+				"     <--- Normals --->",
 				"Tails",
 				"Knucles",
 				"Robotnik",
@@ -33,7 +33,7 @@ function Module:GetCharacters(Library, IsLinoria, IsKVersion)
 				"Crem",
 				"Silly",
 				"Sonic",
-				"  <--- Evils --->",
+				"     <--- Evils --->",
 				"Evil sonic",
 				"Tails.",
 				"And",
