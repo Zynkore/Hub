@@ -971,6 +971,23 @@ if Library ~= nil then
 		}
 	})
 	local UiSettingsTab = Window:AddTab("Ui Settings", "settings")
+	local CacheAndOthers = UiSettingsTab:AddGroupbox({
+		Side = "Left",
+		Name = "Cache & others",
+		IconName = "boxes"
+	})
+	CacheAndOthers:AddButton({
+		Text = "Clear all script cache",
+		Func = function()
+			if isfolder(GameFolder .. "/Assets") then
+				delfolder(GameFolder .. "/Assets")
+			end
+			if isfolder(GameFolder .. "/Librarys") then
+				delfolder(GameFolder .. "/Librarys")
+			end
+			Library:Notify("Done!", 4)
+		end
+	})
 	SaveManager:SetLibrary(Library)
 	SaveManager:SetFolder(GameFolder .. "/Obsidian")
 	SaveManager:BuildConfigSection(UiSettingsTab)
