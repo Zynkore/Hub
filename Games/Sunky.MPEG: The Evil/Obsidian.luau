@@ -64,6 +64,12 @@ if Library ~= nil then
 		Collapsed = false,
 		DisableCollapsing = false
 	})
+	function GetTeam(Char: Character)
+		if Char ~= nil then
+			return (Char:GetAttribute("team") ~= nil and Char:GetAttribute("team") or "none")
+		end
+		return "none"
+	end
 	local SelectedCharacterLabel
 	local SelectedCharacter = "tlels"
 	local func = {
@@ -132,9 +138,6 @@ if Library ~= nil then
 		Visible = true
 	})
 	MainTab_GroupBox_1:AddLabel("Only in Selection screen!", true)
-	if LocalPlayer.Name == "ufurueueu_0" then
-		Library:Notify("Hello, " .. LocalPlayer.DisplayName .. " (" .. LocalPlayer.Name .. ")\nI'am basho879", 8)
-	end
 	local MainTab_TabBox_1 = MainTab:AddTabbox({
 		Side = "Right",
 		Name = "Abilities"
@@ -241,7 +244,14 @@ if Library ~= nil then
 				if Character and Character:GetAttribute("team") == "survivor" then
 					if Character.Name == "eemie" then
 						Notifys.Spam_amy_slam.Name = false
-						abilities:FireServer("eemieHammerSlam")
+						if IsKUpdate then
+							abilities:FireServer(
+								"eemieHammerSlam",
+								"TheUltraCoolLuigipasswordIJustMade"
+							)
+						else
+							abilities:FireServer("eemieHammerSlam")
+						end
 					else
 						if Notifys.Spam_amy_slam.Name == false then
 							Notifys.Spam_amy_slam.Name = true
@@ -333,9 +343,16 @@ if Library ~= nil then
 					end
 				end
 				if Character and Character:GetAttribute("team") == "killer" then
-					abilities:FireServer(
-						"sunkympegAttack"
-					)
+					if IsKUpdate then
+						abilities:FireServer(
+							"sunkympegAttack",
+							"TheUltraCoolLuigipasswordIJustMade"
+						)
+					else
+						abilities:FireServer(
+							"sunkympegAttack"
+						)
+					end
 				end
 				task.wait(Spam_evil_sonic_hit_wait_time)
 			end
@@ -358,6 +375,8 @@ if Library ~= nil then
 	}
 	local SelectedPlayersToSpam1 = nil
 	local SelectPlayerToSpam1_Dropdown
+	local Spam_evil_sonic_occasionally_Sunk_time = 0.1
+	local Spam_evil_sonic_occasionally_Sunk = false
 	local Spam_evil_sonic_tp_effect_multi = false
 	local Spam_evil_sonic_tp_effect_wait_time = 0.1
 	local Spam_evil_sonic_tp_effect = false
@@ -516,6 +535,26 @@ if Library ~= nil then
 			end
 		})
 	else
+		MainTab_TabBox_Tab_1:AddToggle("Spam_evil_sonic_occasionally_Sunk", {
+			Text = "Spam occasionally Sunk",
+			Default = false,
+			Callback = function(V)
+				Spam_evil_sonic_occasionally_Sunk = V
+				while Spam_evil_sonic_occasionally_Sunk do
+					if not Spam_evil_sonic_occasionally_Sunk then return end
+					if GetTeam(Character) == "killer" then
+						abilities:FireServer(
+							"occasionallySunkRework",
+							"TheUltraCoolLuigipasswordIJustMade"
+						)
+					end
+					task.wait(Spam_evil_sonic_occasionally_Sunk_time)
+				end
+			end,
+			Risky = false,
+			Disabled = false,
+			Visible = true
+		})
 	end
 	local MainTab_TabBox_Tab_2 = MainTab_TabBox_1:AddTab("Settings", "settings")
 	MainTab_TabBox_Tab_2:AddDivider("Tails")
@@ -553,9 +592,9 @@ if Library ~= nil then
 			Spam_knucles_Uppercut_wait_time = V
 		end
 	})
-	MainTab_TabBox_Tab_2:AddDivider("Evils")
+	MainTab_TabBox_Tab_2:AddDivider("Evil sonic")
 	MainTab_TabBox_Tab_2:AddSlider("Spam_evil_sonic_hit_wait_time", {
-		Text = "Spam evil sonic hit wait time",
+		Text = "Spam hit wait time",
 		Default = Spam_evil_sonic_hit_wait_time,
 		Min = 0,
 		Max = 1,
@@ -567,7 +606,7 @@ if Library ~= nil then
 	})
 	if not IsKUpdate then
 		MainTab_TabBox_Tab_2:AddSlider("Spam_evil_sonic_tp_effect_wait_time", {
-			Text = "Spam evil sonic tp effect wait time",
+			Text = "Spam tp effect wait time",
 			Default = Spam_evil_sonic_tp_effect_wait_time,
 			Min = 0.1,
 			Max = 1,
@@ -592,6 +631,17 @@ if Library ~= nil then
 			Visible = true
 		})
 	else
+		MainTab_TabBox_Tab_2:AddSlider("Spam_evil_sonic_occasionally_Sunk_time", {
+			Text = "Spam occasionally Sunk time",
+			Default = Spam_evil_sonic_occasionally_Sunk_time,
+			Min = 0.1,
+			Max = 1,
+			Step = 0.05,
+			Compact = false,
+			Callback = function(V)
+				Spam_evil_sonic_occasionally_Sunk_time = V
+			end
+		})
 	end
 	local DrawingAv = (Drawing and Drawing.new or false)
 	local EspTab = Window:AddTab("Esp", "eye")
