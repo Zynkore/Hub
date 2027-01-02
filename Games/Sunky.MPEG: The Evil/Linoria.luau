@@ -319,7 +319,7 @@ if Library ~= nil then
 						end
 					end
 				end
-				if Character and Character:GetAttribute("team") == "killer" then
+				if Character then
 					if IsKUpdate then
 						abilities:FireServer(
 							"sunkympegAttack",
@@ -927,6 +927,19 @@ if Library ~= nil then
 		}
 	})
 	local UiSettingsTab = Window:AddTab("Ui Settings")
+	local CacheAndOthers = UiSettingsTab:AddLeftGroupbox("Cache & others")
+	CacheAndOthers:AddButton({
+		Text = "Clear all script cache",
+		Func = function()
+			if isfolder(GameFolder .. "/Assets") then
+				delfolder(GameFolder .. "/Assets")
+			end
+			if isfolder(GameFolder .. "/Librarys") then
+				delfolder(GameFolder .. "/Librarys")
+			end
+			Library:Notify("Done!", 4)
+		end
+	})
 	SaveManager:SetLibrary(Library)
 	SaveManager:SetFolder(GameFolder .. "/Linoria")
 	SaveManager:BuildConfigSection(UiSettingsTab)
