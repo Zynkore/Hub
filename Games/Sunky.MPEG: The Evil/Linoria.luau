@@ -77,7 +77,7 @@ if Library ~= nil then
 	MainTab_GroupBox_1:AddButton({
 		Text = "Set selected character", 
 		Func = function()
-			if SelectedCharacter ~= "<--- Normals --->" and SelectedCharacter ~= "<--- Evils --->" then
+			if SelectedCharacter ~= "     <--- Normals --->" and SelectedCharacter ~= "     <--- Evils --->" then
 				if Character and Character.Parent ~= players then
 					pick:FireServer(
 						SelectedCharacter,
@@ -225,7 +225,14 @@ if Library ~= nil then
 				if Character and Character:GetAttribute("team") == "survivor" then
 					if Character.Name == "eemie" then
 						Notifys.Spam_amy_slam.Name = false
-						abilities:FireServer("eemieHammerSlam")
+						if IsKUpdate then
+							abilities:FireServer(
+								"eemieHammerSlam",
+								"TheUltraCoolLuigipasswordIJustMade"
+							)
+						else
+							abilities:FireServer("eemieHammerSlam")
+						end
 					else
 						if Notifys.Spam_amy_slam.Name == false then
 							Notifys.Spam_amy_slam.Name = true
@@ -248,7 +255,9 @@ if Library ~= nil then
 				task.wait(Spam_amy_slam_wait_time)
 			end
 		end,
-		Risky = false
+		Risky = false,
+		Disabled = false,
+		Visible = true
 	}):AddKeyPicker("Spam_amy_slam_keybind", {
 		Text = "Press any key",
 		Default = "R",
@@ -275,7 +284,9 @@ if Library ~= nil then
 				task.wait(Spam_knucles_Uppercut_wait_time)
 			end
 		end,
-		Risky = false
+		Risky = false,
+		Disabled = false,
+		Visible = true
 	}):AddKeyPicker("Spam_knucles_Uppercut_keybind", {
 		Text = "Press any key",
 		Default = "E",
@@ -313,14 +324,23 @@ if Library ~= nil then
 					end
 				end
 				if Character and Character:GetAttribute("team") == "killer" then
-					abilities:FireServer(
-						"sunkympegAttack"
-					)
+					if IsKUpdate then
+						abilities:FireServer(
+							"sunkympegAttack",
+							"TheUltraCoolLuigipasswordIJustMade"
+						)
+					else
+						abilities:FireServer(
+							"sunkympegAttack"
+						)
+					end
 				end
 				task.wait(Spam_evil_sonic_hit_wait_time)
 			end
 		end,
-		Risky = false
+		Risky = false,
+		Disabled = false,
+		Visible = true
 	}):AddKeyPicker("Spam_evil_sonic_hit_keybind", {
 		Text = "Press any key",
 		Default = "Q",
@@ -336,6 +356,8 @@ if Library ~= nil then
 	}
 	local SelectedPlayersToSpam1 = nil
 	local SelectPlayerToSpam1_Dropdown
+	local Spam_evil_sonic_occasionally_Sunk_time = 0.1
+	local Spam_evil_sonic_occasionally_Sunk = false
 	local Spam_evil_sonic_tp_effect_multi = false
 	local Spam_evil_sonic_tp_effect_wait_time = 0.1
 	local Spam_evil_sonic_tp_effect = false
@@ -360,14 +382,16 @@ if Library ~= nil then
 				end
 			end
 		})
-		local LastValues = ""
+		local LastSignature = ""
 		local function RefreshPlayerList()
 			local NewTable = {}
+			local Signature = {}
 			PlayersToSpam1.PlayerList = {}
 			PlayersToSpam1.PlayerInstanceList = {}
 			if Character and Character.Parent == players then
 				local Counts = {}
-				table.insert(NewTable, "<--- Survivors --->")
+				table.insert(NewTable, "     <--- Survivors --->")
+				table.insert(Signature, "S")
 				for _, Char in ipairs(players:GetChildren()) do
 					if Char:GetAttribute("team") == "survivor" then
 						local Count = (Counts[Char.Name] or 0) + 1
@@ -376,9 +400,11 @@ if Library ~= nil then
 						PlayersToSpam1.PlayerInstanceList[Key] = Char
 						table.insert(PlayersToSpam1.PlayerList, Key)
 						table.insert(NewTable, Key)
+						table.insert(Signature, Key)
 					end
 				end
-				table.insert(NewTable, "<--- Killers --->")
+				table.insert(NewTable, "     <--- Killers --->")
+				table.insert(Signature, "K")
 				for _, Char in ipairs(players:GetChildren()) do
 					if Char:GetAttribute("team") == "killer" then
 						local Count = (Counts[Char.Name] or 0) + 1
@@ -387,14 +413,16 @@ if Library ~= nil then
 						PlayersToSpam1.PlayerInstanceList[Key] = Char
 						table.insert(PlayersToSpam1.PlayerList, Key)
 						table.insert(NewTable, Key)
+						table.insert(Signature, Key)
 					end
 				end
 			elseif Character then
-				table.insert(NewTable, "Join game first")
+				table.insert(NewTable, "Join game first!")
+				table.insert(Signature, "J")
 			end
-			local Values = table.concat(NewTable, "\0")
-			if Values ~= LastValues then
-				LastValues = Values
+			local SignatureText = table.concat(Signature, "\0")
+			if SignatureText ~= LastSignature then
+				LastSignature = SignatureText
 				SelectPlayerToSpam1_Dropdown:SetValues(NewTable)
 			end
 		end
@@ -486,8 +514,26 @@ if Library ~= nil then
 			end
 		})
 	else
+		MainTab_TabBox_Tab_1:AddToggle("Spam_evil_sonic_occasionally_Sunk", {
+			Text = "Spam occasionally Sunk",
+			Default = false,
+			Callback = function(V)
+				Spam_evil_sonic_occasionally_Sunk = V
+				while Spam_evil_sonic_occasionally_Sunk do
+					if not Spam_evil_sonic_occasionally_Sunk then return end
+					if GetTeam(Character) == "killer" then
+						abilities:FireServer(
+							"occasionallySunkRework",
+							"TheUltraCoolLuigipasswordIJustMade"
+						)
+					end
+					task.wait(Spam_evil_sonic_occasionally_Sunk_time)
+				end
+			end,
+			Risky = false
+		})
 	end
-	local MainTab_TabBox_Tab_2 = MainTab_TabBox_1:AddTab("Settings")
+	local MainTab_TabBox_Tab_2 = MainTab_TabBox_1:AddTab("Settings", "settings")
 	MainTab_TabBox_Tab_2:AddDivider("Tails")
 	MainTab_TabBox_Tab_2:AddSlider("Spam_tails_monitor_wait_time", {
 		Text = "Spam tails monitor time",
@@ -520,15 +566,15 @@ if Library ~= nil then
 		Min = 0,
 		Max = 1,
 		Step = 0.05,
-		Compact = false,
 		Rounding = 0,
+		Compact = false,
 		Callback = function(V)
 			Spam_knucles_Uppercut_wait_time = V
 		end
 	})
-	MainTab_TabBox_Tab_2:AddDivider("Evils")
+	MainTab_TabBox_Tab_2:AddDivider("Evil sonic")
 	MainTab_TabBox_Tab_2:AddSlider("Spam_evil_sonic_hit_wait_time", {
-		Text = "Spam evil sonic hit wait time",
+		Text = "Spam hit wait time",
 		Default = Spam_evil_sonic_hit_wait_time,
 		Min = 0,
 		Max = 1,
@@ -541,7 +587,7 @@ if Library ~= nil then
 	})
 	if not IsKUpdate then
 		MainTab_TabBox_Tab_2:AddSlider("Spam_evil_sonic_tp_effect_wait_time", {
-			Text = "Spam evil sonic tp effect wait time",
+			Text = "Spam tp effect wait time",
 			Default = Spam_evil_sonic_tp_effect_wait_time,
 			Min = 0.1,
 			Max = 1,
@@ -562,9 +608,23 @@ if Library ~= nil then
 					SelectedPlayersToSpam1 = nil
 				end
 			end,
-			Risky = false
+			Risky = false,
+			Disabled = false,
+			Visible = true
 		})
 	else
+		MainTab_TabBox_Tab_2:AddSlider("Spam_evil_sonic_occasionally_Sunk_time", {
+			Text = "Spam occasionally Sunk time",
+			Default = Spam_evil_sonic_occasionally_Sunk_time,
+			Min = 0.1,
+			Max = 1,
+			Step = 0.05,
+			Rounding = 0,
+			Compact = false,
+			Callback = function(V)
+				Spam_evil_sonic_occasionally_Sunk_time = V
+			end
+		})
 	end
 	local DrawingAv = (Drawing and Drawing.new or false)
 	local EspTab = Window:AddTab("Esp")
